@@ -1,0 +1,69 @@
+# Vesperia Map Tools
+
+See what is still missing in your save of **Tales of Vesperia: Definitive Edition** (PC).
+
+### ▶ [Dog Map Viewer](https://escquire.github.io/vesperia-map-tools/dogmap-viewer.html)
+
+Which of the 75 field areas belong to Repede, which to Little Wolf, and which are still unmarked. Also shows places, the
+party, Myorzo and the parts of the map you have not explored yet.
+
+### ▶ [Save Point Viewer](https://escquire.github.io/vesperia-map-tools/savepoint-viewer.html)
+
+Which of the 89 save points for the achievement "Back Up Plan" you have used, where the others are, and which of them can
+be missed.
+
+Both run directly in the browser and are available in the 11 languages of the game.
+
+## How to use them
+
+1. Open one of the tools in a current Edge, Chrome or Firefox on your PC.
+2. Drop one or more save files on the page. You find them in your Steam folder under
+   `userdata\<your Steam ID>\738540\remote`. The files are numbered from 0, the game counts from 1: `TLSaveData0_00` is
+   save 1.
+3. If you like, add the illustrated world map from your own copy of the game: in Steam, right-click the game, then
+   *Manage* and *Browse local files*, and choose `Data64\UI.svo` on the page. The browser reads only a small part of
+   this large file and remembers the map for your next visit.
+
+**Your files stay on your computer.** Nothing is uploaded, and the pages are not even allowed to connect to other
+servers. To use them offline, save a page with Ctrl+S.
+
+## Known limits
+
+- Only saves of the PC version can be read.
+- The drift ice near Zopheir always has the same shape, although it changes in the game.
+- A few places are only marked approximately, for example Aspio and the Necropolis of Nostalgia.
+- Saves made on the field, outside of towns and dungeons, have not been tested.
+- The Dog Map scene at 95 % is based on reports by players.
+
+## Development
+
+You need Node.js 22 or newer, there is nothing to install.
+
+```
+npm run build          # writes the finished pages to dist/
+npm test               # parser, data and texts
+npm run test:browser   # both pages in a headless Edge or Chrome
+```
+
+| Folder | Content |
+|---|---|
+| `src/shared/` | save parser, map import, map view, page frame, styles |
+| `src/dogmap/`, `src/savepoints/` | what is specific to each tool |
+| `src/i18n/` | texts, one file per language |
+| `data/` | areas, places, names and save points |
+| `docs/` | [what is known about the save format](docs/save-format.md) |
+| `test/` | tests, including a generator for fake save files |
+
+The sources are ES modules. `build.mjs` joins them into one HTML file per tool; it only supports named imports and needs
+top-level names to be unique across all modules. Every push to `main` is tested and, if the repository is public,
+published with GitHub Pages.
+
+With `VESPERIA_SAVES` (a folder with save files) and `VESPERIA_DIR` (the game folder) the tests also use real files.
+`BROWSER_PATH` selects another Chromium browser.
+
+Corrections are welcome, especially from native speakers: the interface texts were translated by an AI.
+
+## License
+
+The project's own work is available under the [MIT License](LICENSE). This is an unofficial fan project, not affiliated
+with or endorsed by Bandai Namco; see the [notice](NOTICE.md) for what comes from the game.

@@ -1,0 +1,15 @@
+{
+  "name": "vesperia-map-tools",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Browser tools for Tales of Vesperia: Definitive Edition saves: Dog Map and save point viewer",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "pretest:browser": "node build.mjs",
+    "test:browser": "node test/browser.mjs"
+  }
+}

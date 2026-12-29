@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<!--
+  {{title}}, part of Vesperia Map Tools. Copyright (c) 2026 ESCquire, MIT License.
+  Unofficial fan project, not affiliated with or endorsed by Bandai Namco. Names and area outlines from
+  "Tales of Vesperia: Definitive Edition" belong to their owners and are not covered by the MIT License.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="{{description}}">
+<title>{{title}} – Tales of Vesperia: Definitive Edition</title>
+<style>
+{{styles}}
+</style>
+</head>
+<body>
+<main id="map">
+  <svg id="svg" viewBox="0 0 1000 800" role="img" data-label="file">
+    <defs><filter id="blur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="5"/></filter></defs>
+    <g id="artwork"></g>
+{{layers}}
+  </svg>
+  <div id="zoom"><button id="zi" data-label="zin">+</button><button id="zo" data-label="zout">−</button><button id="zr" data-text="fullMap"></button></div>
+  <div id="legend">
+{{legend}}
+  </div>
+  <div id="tip"></div>
+</main>
+<aside>
+  <header><h1>{{title}}</h1><select id="lang" data-label="lang"></select></header>
+  <div class="dim" id="sub">{{subtitle}}Tales of Vesperia: Definitive Edition</div>
+  <label id="drop"><input type="file" id="file" multiple><span><b data-text="drop1"></b><small data-text="drop2"></small></span></label>
+  <div id="msg" role="alert"></div>
+  <div id="pick"><button id="prev" data-label="older">‹</button><select id="saves" data-label="file"></select><button id="next" data-label="newer">›</button></div>
+  <div id="info"></div>
+  <div id="hint" class="dim"><span data-text="where"></span><br><code>userdata\&lt;Steam ID&gt;\738540\remote</code><br><span id="naming"></span></div>
+  <div id="tabs"><button data-tab="missing" aria-pressed="true"></button><button data-tab="all" aria-pressed="false" data-text="all"></button></div>
+  <ol id="list"></ol>
+  <section id="mapbox">
+    <div><b data-text="art"></b><span id="mapstate" class="dim" role="status"></span></div>
+    <div><label><input type="file" id="mapfile" accept=".svo"><span class="btn" id="mapbtn" data-text="choose"></span></label><button id="mapdel" data-text="remove" hidden></button></div>
+    <span class="dim" id="maphint"></span>
+  </section>
+  <footer data-text="notice"></footer>
+</aside>
+<script type="application/json" id="page-data">{{data}}</script>
+<script>
+{{script}}
+</script>
+</body>
+</html>

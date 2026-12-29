@@ -1,0 +1,24 @@
+:root { --chip-good: #2c62ad; }
+#fog { fill: #b7a482; pointer-events: none; }
+.area.repede { fill: var(--good); fill-opacity: .27; }
+.area.wolf { fill: var(--bad); fill-opacity: .72; }
+.area.unmarked { fill: var(--open); fill-opacity: .72; }
+.area.wolf, .area.unmarked { stroke: var(--outline); stroke-opacity: 1; stroke-width: 2; }
+/* early saves: keep the map readable although almost everything is missing */
+.many .area.unmarked { fill-opacity: .26; stroke-width: 1.2; stroke-opacity: .7; }
+.many .area.wolf { fill-opacity: .45; stroke-width: 1.2; }
+.area:hover, .many .area:hover { fill-opacity: .85; }
+#selection { fill: none; stroke: #fff; stroke-width: 4; vector-effect: non-scaling-stroke; pointer-events: none; filter: drop-shadow(0 0 2px #000); }
+
+#places .dot { fill: #fff8e6; stroke: var(--outline); stroke-width: 1.5; }
+#places .dungeon .dot { fill: #d9c39a; }
+#places .town text { font-weight: 600; font-size: 13px; }
+#places .undiscovered .dot { fill: #6b6358; }
+#places .undiscovered text { fill: #cfc6b6; }
+.party path { fill: #35c46f; stroke: #0d2a19; stroke-width: 1.5; }
+.party circle { fill: #fff; }
+#overlay .party text { font-weight: 700; font-size: 13px; }
+.ship path { fill: #fff; stroke: var(--outline); stroke-width: 1.5; }
+.pin { pointer-events: none; }
+.pin circle { fill: var(--outline); stroke: #fff; stroke-width: 1.5; }
+#overlay .pin text { fill: #fff; stroke: none; font-weight: 700; font-size: 13px; text-anchor: middle; }

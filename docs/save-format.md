@@ -1,0 +1,91 @@
+# Save format
+
+PC version, all numbers little endian. "Certainty" says how well a meaning is supported. The basic structure and the
+block names come from
+[HyoutaTools](https://github.com/AdmiralCurtiss/HyoutaTools/tree/master/HyoutaToolsLib/Tales/Vesperia/SaveData).
+
+## Header
+
+Offsets from the start of the file.
+
+| Offset | Type | Meaning |
+|---|---|---|
+| 0x14 | uint32 | play time in frames, 60 per second |
+| 0x18 | uint32 | time of saving, Unix time |
+| 0x20 | uint32 | Gald |
+| 0x24 | uint32 | level |
+| 0x29 | text | string ID of the location name: 70xxx for single maps, 330xxx for places and field areas with 8 IDs each |
+| 0x228 | text | `TO8SAVE`, start of the actual save |
+
+## Block table
+
+Offsets from 0x228, all uint32.
+
+| Offset | Meaning |
+|---|---|
+| 0x20 | start of the table |
+| 0x24 | number of blocks |
+| 0x28 | start of the data |
+| 0x2C | start of the block names |
+
+Each table entry has 0x20 bytes and begins with name offset, data offset and size.
+
+## Blocks
+
+| Block | Offset | Meaning | Certainty |
+|---|---|---|---|
+| `FIELD_SAVE` | 0x000 | explored parts of the world map, 32 x 32 bytes, 1 = explored | high |
+| `FIELD_SAVE` | 0x404 | Dog Map, 76 x uint16 | high |
+| `SavePoint` | 0x000 | used save points, one byte each, 89 in total | high |
+| `PARTY_DATA` | 0x038 | item counts, uint32 per item ID | high |
+| `PARTY_DATA` | 0x3038 | items ever owned, one bit per item ID | high |
+| `PARTY_DATA` | 0x47BC | discovered locations, one bit per location ID | high |
+| `Scenario` | 0x004 | position of the party on the current map, 3 floats | medium |
+| `Scenario` | 0x040 | name of the current map, text | high |
+| `Scenario` | 0x100 | progress of the story, uint32 | high |
+| `FieldCar` | 0x004 | where the ship or Ba'ul is parked, 3 floats | high |
+| `FieldGadget` | 0x00C | position of Myorzo, 3 floats | high |
+
+### Dog Map
+
+The low byte is 0 for unmarked, 1 for Repede and 2 for Little Wolf. Index 0 is unused. Index 1 to 75 is the location ID
+minus 41, which is **not** the order of the Field list in the game; `data/areas.json` has both.
+
+### Save points
+
+The order is given in `data/savepoints.json`. Guides count 91 save points, because two flags stand for two spots each:
+the cabin of the Fiertia (2) and Baction B2F (38).
+
+## World coordinates
+
+The world has 100000 x 80000 units with the origin in the centre, x to the east and z to the north. The map texture
+covers exactly this rectangle: `u = (x + 50000) / 100000`, `v = (40000 - z) / 80000`.
+
+## Map artwork
+
+`UI.svo` contains `WORLDMAP.TXV` uncompressed: 24 DDS textures in BC7. Texture 0 is the map with 2048 x 2048 pixels, the
+others lie on top of it. Positions are in pixels of that map.
+
+| Texture | Position | Content |
+|---|---|---|
+| 1 | 1248, 784 | Laulyse Island, nearly identical to the map |
+| 2 | 1632, 400 | mountains near Tarqaron, nearly identical to the map |
+| 3 | 1088, 1728 | dried-up lake on an island south of Hypionia |
+| 4 | 240, 528 | mountains around the Labyrinth of Memories with open paths |
+| 5 | 336, 816 | dried-up Niffel Lake |
+| 6, 7, 8 | 1536, 48 | drift ice near Zopheir, three states |
+| 9 to 14 | 1264, 0 | Erealumen crystals, growing |
+| 15 | 896, 896 | Zaude |
+| 16 | 32, 48 | Nam Cobanda Isle |
+
+The tools use 0, 4, 8, 14, 15 and 16.
+
+## Open questions
+
+- **Explored parts of the map:** rows from north to south and columns from west to east are inferred. A save from early
+  in the game, with most of the map still hidden, would confirm it.
+- **Dog Map:** the high byte of an entry is sometimes 1, the meaning is unknown.
+- **Saves made on the field:** it is assumed that `Scenario` 0x004 then holds world coordinates.
+- **`FieldGadget` 0x000:** the position of something that circles the inner ocean.
+- **Drift ice and lakes:** it is unknown how a save tells which state the game shows.
+- **Last Dog Map scene in Zaphias:** players report that it needs 95 % of the areas.

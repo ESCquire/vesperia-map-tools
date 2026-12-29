@@ -1,0 +1,9 @@
+:root { --good: #35b36a; --chip-good: #24804a; }
+.area { pointer-events: none; }
+.marker { cursor: pointer; }
+.marker .dot { stroke: var(--outline); stroke-width: 2; fill: var(--good); }
+.marker.open .dot { fill: var(--open); }
+.marker .ring { fill: none; stroke: #fff; stroke-width: 3; }
+#overlay .marker text { font-size: 12.5px; font-weight: 600; }
+#overlay .marker .count { fill: var(--outline); stroke: none; font-weight: 700; font-size: 12px; text-anchor: middle; }
+.missable { color: #ff9d7a; }

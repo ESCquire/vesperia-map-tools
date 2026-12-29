@@ -1,0 +1,18 @@
+# Notice
+
+Vesperia Map Tools is an unofficial fan project. It is not affiliated with or endorsed by Bandai Namco. "Tales of
+Vesperia" and the names from the game belong to their respective owners.
+
+**Our own work.** The code, the interface texts and the documentation were made for this project. You may use them
+freely under the [MIT License](LICENSE).
+
+**From the game.** To describe a save file, the tools have to call things by their names. The project therefore contains
+the names of areas, places and save points, official terms such as "Dog Map" or "Little Wolf", and the outlines
+of the field areas. These remain the property of their owners, and the MIT License does not apply to them.
+
+**From your copy of the game.** The illustrated world map is not part of this project. If you want to see it, the tools
+load it from your own installation, and it stays on your computer.
+
+**Thanks to** [HyoutaTools](https://github.com/AdmiralCurtiss/HyoutaTools) by AdmiralCurtiss, whose documentation of the
+file formats made this possible, and to eruciform, whose
+[checklist](https://eruciform.com/games/tales-of-vesperia-save-point-checklist/) shows which save points can be missed.

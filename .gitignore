@@ -1,0 +1,7 @@
+node_modules/
+dist/
+
+# never commit game files or personal saves
+*.svo
+*.TXV
+TLSaveData*
