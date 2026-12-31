@@ -102,6 +102,11 @@ try {
       assert.ok(hidden > 0 && named >= 40, `${named} ${hidden}`);
       assert.equal(named + hidden, expected.rows);
       assert.doesNotMatch(await page.evaluate("$('list').textContent"), /Tarqaron|Necropolis|Duke/);
+      // what can be missed is announced while it is hidden, and comes first with a mark once it is shown
+      assert.match(await page.evaluate("$('hidden').innerText"), /\d+ of them missable/);
+      await page.evaluate("$('show-undiscovered').click()");
+      assert.ok(await page.evaluate("document.querySelector('#list li').matches('.groupNow') && !!document.querySelector('#list button .missable')"));
+      await page.evaluate("$('show-undiscovered').click()");
       // a spot on the map limits the list to its monsters, the filter to the Giganto Monsters
       await page.evaluate("setFocus(spotByKey['zaphias'])");
       assert.ok(await page.evaluate("[...document.querySelectorAll('#list small')].every((e) => /Zaphias/.test(e.textContent))"));

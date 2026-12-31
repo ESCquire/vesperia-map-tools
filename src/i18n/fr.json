@@ -148,6 +148,7 @@
     "groupLost": "Manqués",
     "gone": "seulement des manqués",
     "rematch": "revanche sur l’île de Nam Cobanda",
-    "lostHelp": "D’après les guides, ceux-ci ne peuvent être examinés que dans une Nouvelle partie +. Il faut pour cela conserver le Livre des monstres dans le Magasin points."
+    "lostHelp": "D’après les guides, ceux-ci ne peuvent être examinés que dans une Nouvelle partie +. Il faut pour cela conserver le Livre des monstres dans le Magasin points.",
+    "hiddenMiss": "dont {m} manquables"
   }
 }

@@ -148,6 +148,7 @@
     "groupLost": "Missed",
     "gone": "only missed ones left",
     "rematch": "rematch on Nam Cobanda Isle",
-    "lostHelp": "According to guides, these can only be examined in a New Game Plus. The Monster Book has to be carried over in the Grade Shop for that."
+    "lostHelp": "According to guides, these can only be examined in a New Game Plus. The Monster Book has to be carried over in the Grade Shop for that.",
+    "hiddenMiss": "{m} of them missable"
   }
 }

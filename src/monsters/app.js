@@ -132,7 +132,8 @@ function drawPanel() {
   if (focus) $('info').append(h('div', { id: 'focus' }, h('b', {}, spotName(focus, DATA.placeNames.full)), h('button', { onclick: () => setFocus(null) }, tr('everywhere'))));
   $('tabs').children[0].textContent = `${tr('missing')} (${missing.length})`;
   $('tabs').children[1].textContent = tr('all').replace(ALL.length, total);
-  hiddenBox(spoilers.length, tr('hiddenN', { n: spoilers.length }));
+  const missable = spoilers.filter((m) => isMissable(m) && !isLost(m)).length;
+  hiddenBox(spoilers.length, tr('hiddenN', { n: spoilers.length }), missable && tr('hiddenMiss', { m: missable }));
 
   const row = (m) => {
     const state = status(m);

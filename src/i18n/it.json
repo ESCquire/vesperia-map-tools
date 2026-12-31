@@ -148,6 +148,7 @@
     "groupLost": "Persi",
     "gone": "restano solo quelli persi",
     "rematch": "rivincita sull’isola di Nam Cobanda",
-    "lostHelp": "Secondo le guide, questi si possono esaminare solo in un New Game Plus. Per farlo bisogna mantenere il Bestiario nel Negozio dei gradi."
+    "lostHelp": "Secondo le guide, questi si possono esaminare solo in un New Game Plus. Per farlo bisogna mantenere il Bestiario nel Negozio dei gradi.",
+    "hiddenMiss": "{m} dei quali perdibili"
   }
 }

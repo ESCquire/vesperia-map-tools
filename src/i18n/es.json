@@ -148,6 +148,7 @@
     "groupLost": "Perdidos",
     "gone": "solo quedan perdidos",
     "rematch": "revancha en la isla de Nam Cobanda",
-    "lostHelp": "Según las guías, estos solo se pueden examinar en una Nueva partida +. Para ello hay que conservar el Libro de monstruos en la Tienda de rangos."
+    "lostHelp": "Según las guías, estos solo se pueden examinar en una Nueva partida +. Para ello hay que conservar el Libro de monstruos en la Tienda de rangos.",
+    "hiddenMiss": "{m} de ellos perdibles"
   }
 }
