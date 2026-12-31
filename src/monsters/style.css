@@ -1,5 +1,6 @@
 :root { --good: #35b36a; --chip-good: #24804a; }
 h1 { font-size: 17px; white-space: nowrap; }
+#lang { flex: 0 1 150px; min-width: 0; } /* gives way where the font is wider */
 .area { cursor: pointer; }
 .area.open { fill: var(--open); fill-opacity: .22; }
 .area.done { fill: var(--good); fill-opacity: .16; }
