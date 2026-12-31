@@ -29,7 +29,7 @@ h1 { font-size: 17px; white-space: nowrap; }
 #tip .portraits-row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
 #tip .portrait { --size: 30px; }
 body:not(.portraits) #tip .portraits-row { display: none; }
-#list button { grid-template-columns: 0 1fr auto; }
+#list button { grid-template-columns: 1fr auto; } /* a hidden portrait takes no column */
 .portraits #list button { grid-template-columns: 36px 1fr auto; }
 .chip.unseen { background: #5d5347; }
 #list .group { padding: 12px 8px 4px; font-size: 13px; font-weight: 600; color: var(--dim); }

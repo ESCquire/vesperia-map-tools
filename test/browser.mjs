@@ -162,8 +162,11 @@ try {
     assert.ok(await page.evaluate(`${cados}.filter((e) => e.querySelector('text')).length`) <= 1);
     assert.equal(await page.evaluate("document.querySelectorAll('.tunnel').length"), 1);
 
+    // the name gets most of the width of a row, with and without artwork
+    const narrow = "[...document.querySelectorAll('#list li > button')].filter((b) => [...b.children].find((e) => e.querySelector('small')).clientWidth < b.clientWidth * 0.4 && b.clientWidth).length";
     for (const code of await page.evaluate('Object.keys(LANGS)')) {
       await page.evaluate(`setLanguage('${code}'); setTab('all')`);
+      assert.equal(await page.evaluate(narrow), 0, `${file} ${code}: names are squeezed`);
       assert.equal(await page.evaluate("document.querySelectorAll('#list button').length"), expected.all, code);
       assert.deepEqual(await page.evaluate(problems), [], `${file} ${code}`);
     }
@@ -181,6 +184,7 @@ try {
       for (const code of await page.evaluate('Object.keys(LANGS)')) {
         await page.evaluate(`setLanguage('${code}')`);
         assert.deepEqual(await page.evaluate(problems), [], `${file} ${code} with artwork`);
+        assert.equal(await page.evaluate(narrow), 0, `${file} ${code}: names are squeezed with artwork`);
       }
       await page.evaluate("setLanguage('en')");
       if (file.includes('monster')) {
