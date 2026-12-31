@@ -157,6 +157,7 @@ function drawPanel() {
     const groupOf = (m) => (isLost(m) ? 'groupLost' : isMissable(m) ? 'groupNow' : status(m) === 'seen' ? 'groupSeen' : 'groupNew');
     for (const key of ['groupNow', 'groupSeen', 'groupNew', 'groupLost']) {
       const group = rows.filter((m) => groupOf(m) === key);
+      if (key === 'groupNow') group.sort((a, b) => (a.until ?? Infinity) - (b.until ?? Infinity) || 0); // what is gone first
       if (!group.length) continue;
       $('list').append(h('li', { className: `group ${key}` }, `${tr(key)} (${group.length})`));
       if (key === 'groupLost') $('list').append(h('li', { className: 'note' }, tr('lostHelp')));

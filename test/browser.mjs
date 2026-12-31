@@ -106,6 +106,8 @@ try {
       assert.match(await page.evaluate("$('hidden').innerText"), /\d+ of them missable/);
       await page.evaluate("$('show-undiscovered').click()");
       assert.ok(await page.evaluate("document.querySelector('#list li').matches('.groupNow') && !!document.querySelector('#list button .missable')"));
+      const limits = await page.evaluate("[...document.querySelectorAll('#list button')].slice(0, 10).map((b) => DATA.monsters[b.dataset.index].until)");
+      assert.deepEqual(limits, [...limits].sort((a, b) => a - b));
       await page.evaluate("$('show-undiscovered').click()");
       // a spot on the map limits the list to its monsters, the filter to the Giganto Monsters
       await page.evaluate("setFocus(spotByKey['zaphias'])");
