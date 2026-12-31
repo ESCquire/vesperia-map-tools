@@ -13,7 +13,7 @@ Offsets from the start of the file.
 | 0x14 | uint32 | play time in frames, 60 per second |
 | 0x18 | uint32 | time of saving, Unix time |
 | 0x20 | uint32 | Gald |
-| 0x24 | uint32 | a record that only grows, also in `PARTY_DATA` 0x3A80. Probably the highest combo, **not** the level |
+| 0x24 | uint32 | highest combo so far, also in `PARTY_DATA` 0x3A80. **Not** the level |
 | 0x29 | text | string ID of the location name: 70xxx for single maps, 330xxx for places and field areas with 8 IDs each |
 | 0x228 | text | `TO8SAVE`, start of the actual save |
 
