@@ -117,7 +117,9 @@ function pinned(at, monster, SIZE) {
 function drawMap() {
   $('search').placeholder = tr('search');
   $('search').setAttribute('aria-label', tr('search'));
-  $('search').hidden = !current;
+  $('searchbox').hidden = !current;
+  $('clear').hidden = !$('search').value;
+  $('clear').setAttribute('aria-label', tr('remove'));
   for (const o of $('weather').options) o.textContent = o.value ? `${glyph(o.value)} ${tr(o.value)}` : tr('anyWeather');
   $('overlay').replaceChildren();
   drawFog(current);
@@ -294,7 +296,19 @@ for (const id of ['only-giganto', 'weather', 'show-undiscovered']) {
     draw();
   });
 }
-$('tabs').before(h('input', { id: 'search', type: 'search', autocomplete: 'off', oninput: () => { search($('search').value); selected = null; draw(); } }));
+function onSearch() {
+  search($('search').value);
+  selected = null;
+  draw();
+}
+function clearSearch() {
+  $('search').value = '';
+  onSearch();
+  $('search').focus();
+}
+$('tabs').before(h('div', { id: 'searchbox' },
+  h('input', { id: 'search', type: 'search', autocomplete: 'off', oninput: onSearch, onkeydown: (e) => { if (e.key === 'Escape') clearSearch(); } }),
+  h('button', { id: 'clear', onclick: clearSearch }, '×')));
 start({
   summary: (save) => `${ALL.filter((m) => save.scanned.has(m.id)).length}/${ALL.length}`,
   drawMap,

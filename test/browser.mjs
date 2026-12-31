@@ -143,7 +143,10 @@ try {
       assert.ok(await page.evaluate("document.documentElement.scrollHeight <= innerHeight")); // only the panel scrolls
       await page.evaluate("$('search').value = 'xyz'; $('search').oninput()");
       assert.match(await page.evaluate("$('list').innerText"), /No monster found/);
-      await page.evaluate("$('search').value = ''; $('search').oninput(); setTab('missing')");
+      assert.equal(await page.evaluate("getComputedStyle($('clear')).display !== 'none'"), true);
+      await page.evaluate("$('clear').click()");
+      assert.deepEqual(await page.evaluate("[$('search').value, hits, getComputedStyle($('clear')).display, document.activeElement.id]"), ['', null, 'none', 'search']);
+      await page.evaluate("setTab('missing')");
       // the weather filter works on the list and the map
       await page.evaluate("$('weather').value = 'snow'; $('weather').onchange()");
       const snow = await page.evaluate("[$('info').querySelector('.big').textContent, document.querySelectorAll('.sky').length, [...document.querySelectorAll('.sky text')].every((e) => e.textContent.startsWith('❄')), document.querySelectorAll('#list button').length, document.querySelectorAll('#list .weather').length]");

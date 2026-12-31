@@ -47,8 +47,13 @@ body:not(.portraits) #tip .portraits-row { display: none; }
 body { grid-template-rows: minmax(0, 1fr); }
 aside { position: relative; overflow-y: auto; } /* relative: the hidden file input at the bottom must not stretch the page */
 #list { flex: 1 0 280px; }
-#search { width: 100%; padding: 5px 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; }
-#search[hidden] { display: none; }
+#searchbox { position: relative; }
+#search { width: 100%; padding: 5px 34px 5px 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; }
+/* the browsers' own button is missing in Firefox and hidden most of the time in the others */
+#search::-webkit-search-cancel-button { display: none; }
+#clear { position: absolute; right: 3px; top: 3px; bottom: 3px; width: 28px; padding: 0; border: 0; background: none; color: var(--dim); font-size: 20px; line-height: 1; }
+#clear:hover { color: var(--ink); background: var(--hover); }
+#searchbox[hidden], #clear[hidden] { display: none; }
 #list .loot-hit { color: var(--open); }
 #loot { padding: 2px 8px 10px; font-size: 13px; }
 .portraits #loot { padding-left: 52px; }
