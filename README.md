@@ -4,13 +4,13 @@ See what is still missing in your save of **Tales of Vesperia: Definitive Editio
 
 ### ▶ [Dog Map Viewer](https://escquire.github.io/vesperia-map-tools/dogmap-viewer.html)
 
-Which of the 75 field areas belong to Repede, which to Little Wolf, and which are still unmarked. Also shows places, the
+Which of the 75 field areas belong to Repede, which to Little Wolf, which are still unmarked, and where the quest goes on. Also shows places, the
 party, Myorzo and the parts of the map you have not explored yet.
 
 ### ▶ [Save Point Viewer](https://escquire.github.io/vesperia-map-tools/savepoint-viewer.html)
 
 Which of the 89 save points for the achievement "Back Up Plan" you have used, where the others are, and which of them can
-be missed.
+be missed. No spoilers: places you have not discovered yet stay hidden until you ask for them.
 
 Both run directly in the browser and are available in the 11 languages of the game.
 
@@ -31,9 +31,8 @@ servers. To use them offline, save a page with Ctrl+S.
 
 - Only saves of the PC version can be read.
 - The drift ice near Zopheir always has the same shape, although it changes in the game.
-- A few places are only marked approximately, for example Aspio and the Necropolis of Nostalgia.
+- The Necropolis of Nostalgia is only marked approximately. The Heracles is not shown while it is under way in the story.
 - Saves made on the field, outside of towns and dungeons, have not been tested.
-- The Dog Map scene at 95 % is based on reports by players.
 
 ## Development
 

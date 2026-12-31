@@ -1,15 +1,25 @@
 // Dog Map Viewer: which field areas belong to Repede, which to Little Wolf, and which are still unmarked.
 import { $, el, h, joined } from '../shared/dom.js';
 import { formatPercent, lang, tr } from '../shared/i18n.js';
-import { fixedSize, LabelPlacer, onMap, placePosition, placeOfMap, PLACES, rememberedCheckbox, setView, textWidth, toMap, unitsPerPixel, updateLayers } from '../shared/map-view.js';
-import { current, englishName, locationName, named, progressBar, saveDetails, start, tab } from '../shared/app-shell.js';
+import { drawFog, fixedSize, LabelPlacer, onMap, placePosition, placeOfMap, PLACES, rememberedCheckbox, setView, textWidth, toMap, tunnel, unitsPerPixel, updateContinents, updateLayers } from '../shared/map-view.js';
+import { current, draw, englishName, hiddenBox, locationName, named, progressBar, saveDetails, start, tab } from '../shared/app-shell.js';
+import { cellsOf, isExplored } from '../shared/explored.js';
 import { DATA } from '../shared/page-data.js';
 
 const REPEDE = 1;
 const STATES = ['unmarked', 'repede', 'wolf'];
 const CHIPS = ['open', '', 'bad'];
-const GOAL = 0.95; // share of areas that the last scene in Zaphias reportedly needs
 const TOTAL = DATA.areas.length;
+// The scenes of the quest, in the order of `dogScenes` in the save. `goal` is the share of areas that has to be marked,
+// `label` the string ID of a more exact name.
+const SCENES = [
+  { place: 'capua-torim', goal: 0, start: true },
+  { place: 'zaphias', label: 70468, goal: 0 },
+  { place: null, goal: 0.5 },
+  { place: 'dahngrest', goal: 0.5 },
+  { place: 'aurnion', goal: 0.85 },
+  { place: 'zaphias', label: 70468, goal: 0.95 },
+];
 
 const AREAS = DATA.areas; // sorted like the Field list in the game; `index` is the position in the save
 const areaName = (a, code) => named(DATA.areaNames, a.menu - 1, code);
@@ -20,6 +30,13 @@ for (const a of AREAS) $('areas').append(shapes[a.index] = el('path', { d: a.pat
 
 let selected = 0;
 const missingAreas = () => (current ? AREAS.filter((a) => current.areas[a.index] !== REPEDE) : []);
+const showsAll = () => $('show-undiscovered').checked;
+// No spoilers: areas under the fog get no outline and no name unless they are wanted.
+const cellsByIndex = Object.fromEntries(AREAS.map((a) => [a.index, cellsOf(a.path)]));
+const isSpoiler = (a) => current?.areas[a.index] !== REPEDE && !isExplored(cellsByIndex[a.index], current);
+const isNamed = (a) => showsAll() || !isSpoiler(a);
+// A scene that was missed does not matter any more once a later one has been seen.
+const nextScene = () => (current ? SCENES[current.dogScenes.lastIndexOf(true) + 1] : null);
 const isDiscovered = (place) => !!current && current.discovered.has(place.id);
 
 // On the field: the party's own coordinates. In a town or dungeon: that place. Otherwise: where the ship or Ba'ul is parked.
@@ -34,19 +51,13 @@ function partyPosition(save) {
   return onMap(ship) ? { at: ship, approximate: true } : null;
 }
 
-function drawFog() {
-  // cells are drawn slightly larger so that neighbours merge and the blur does not eat them
-  const cell = (i) => `M${(i % 32) * 31.25 - 3},${(i >> 5) * 25 - 3}h37.25v31h-37.25z`;
-  $('fog').setAttribute('d', current && $('show-fog').checked ? current.fog.map(cell).join('') : '');
-}
-
 function drawAreas() {
   const onlyMissing = $('only-missing').checked;
-  $('areas').setAttribute('class', missingAreas().length > 15 ? 'many' : '');
   for (const a of AREAS) {
     const state = current?.areas[a.index];
     const colored = current && !(onlyMissing && state === REPEDE);
     shapes[a.index].setAttribute('class', colored ? `area ${STATES[state]}` : 'area');
+    shapes[a.index].style.display = isNamed(a) ? '' : 'none';
   }
 }
 
@@ -58,7 +69,8 @@ function drawMarkers() {
   places.replaceChildren();
   const labels = new LabelPlacer();
   const zoom = 1 / unitsPerPixel();
-  const missing = missingAreas();
+  const missing = missingAreas().filter(isNamed);
+  const target = nextScene()?.place;
   for (const a of missing) labels.block(a.center, 11, 11);
 
   if (current) {
@@ -80,13 +92,18 @@ function drawMarkers() {
   if ($('show-places').checked) {
     const visible = PLACES
       .map((place) => ({ place, at: placePosition(place, current), town: place.kind === 'town' }))
-      .filter(({ place, at, town }) => at && (town || zoom > 0.6) && (isDiscovered(place) || $('show-undiscovered').checked));
-    for (const { at, town } of visible) labels.block(at, town ? 4 : 3, town ? 4 : 3);
+      .filter(({ place, at, town }) => at && (town || zoom > 0.6) && (isDiscovered(place) || showsAll() || place.key === target));
+    for (const { place, at, town } of visible) {
+      for (const p of place.second ? [at, place.second] : [at]) labels.block(p, town ? 4 : 3, town ? 4 : 3);
+      if (place.second) places.append(tunnel(place));
+    }
     for (const { place, at, town } of visible) {
       const name = named(DATA.placeNames.short, place.index);
       const label = zoom > (town ? 0.45 : 1.5) ? labels.place(at, name, town, 8) : null;
-      places.append(el('g', { transform: fixedSize(at), 'data-place': place.index, class: `${place.kind}${isDiscovered(place) ? '' : ' undiscovered'}` },
-        el('circle', { r: 9, fill: 'transparent' }), el('circle', { class: 'dot', r: town ? 4.5 : 3.5 }), ...(label ? [el('text', label, name)] : [])));
+      const marker = (p, ...text) => el('g', { transform: fixedSize(p), 'data-place': place.index, class: `${place.kind}${isDiscovered(place) ? '' : ' undiscovered'}` },
+        el('circle', { r: 9, fill: 'transparent' }), el('circle', { class: 'dot', r: town ? 4.5 : 3.5 }), ...text);
+      places.append(marker(at, ...(place.key === target ? [el('circle', { class: 'target', r: 10 })] : []), ...(label ? [el('text', label, name)] : [])));
+      if (place.second) places.append(marker(place.second));
     }
   }
   missing.forEach((a, i) => overlay.append(el('g', { class: 'pin', transform: fixedSize(a.center) },
@@ -94,35 +111,49 @@ function drawMarkers() {
 }
 
 function drawMap() {
-  drawFog();
+  drawFog(current);
+  updateContinents(current, showsAll());
   drawAreas();
-  updateLayers((location) => !current || current.discovered.has(location) || $('show-undiscovered').checked);
+  updateLayers((location) => current?.discovered.has(location) || showsAll());
   drawMarkers();
+}
+
+// Where the quest goes on, without telling what happens there.
+function questBox(marked) {
+  const scene = nextScene();
+  if (!scene) return h('div', { id: 'quest' }, h('b', {}, tr('done')));
+  const needed = Math.max(0, Math.ceil(TOTAL * scene.goal) - marked);
+  const hint = scene.start ? tr('start') : needed ? tr('need', { p: formatPercent(scene.goal), n: needed }) : tr('ready');
+  const place = PLACES.find((p) => p.key === scene.place);
+  const label = DATA.labels.ids.indexOf(scene.label);
+  const name = !place ? tr('world') : label >= 0 ? named(DATA.labels.names, label) : named(DATA.placeNames.short, place.index);
+  const content = [h('small', {}, tr('next')), h('b', {}, name), h('span', {}, hint)];
+  if (!place) return h('div', { id: 'quest' }, ...content);
+  return h('button', { id: 'quest', onclick: () => setView([place.x - 130, place.y - 104, 260]) }, ...content);
 }
 
 function drawPanel() {
   const count = [0, 0, 0];
   for (const a of AREAS) count[current.areas[a.index]]++;
   const [unmarked, repede, wolf] = count;
-  const needed = Math.max(0, Math.ceil(TOTAL * GOAL) - repede);
+  const spoilers = missingAreas().filter(isSpoiler);
+  const hiddenIn = (state) => spoilers.filter((a) => current.areas[a.index] === state).length;
   const colon = lang === 'fr' ? '\u00a0: ' : ': ';
   $('info').append(
     h('div', { className: 'big' }, tr('of', { n: repede, m: TOTAL })),
     h('div', {}, tr('own', { p: formatPercent(repede / TOTAL) })),
-    progressBar([repede / TOTAL, 'good'], [wolf / TOTAL, 'bad'], [unmarked / TOTAL, 'open']));
+    progressBar([repede / TOTAL, 'good'], [(wolf - hiddenIn(2)) / TOTAL, 'bad'], [(unmarked - hiddenIn(0)) / TOTAL, 'open'], [spoilers.length / TOTAL, 'unknown']));
   if (repede === TOTAL) $('info').append(h('div', {}, tr('complete')));
-  else {
-    $('info').append(
-      h('div', {}, joined(`${tr('unmarked')}${colon}${unmarked}`, `${tr('wolf')}${colon}${wolf}`)),
-      h('div', {}, needed ? tr('left', { n: needed }) : tr('reached')));
-  }
+  else $('info').append(h('div', {}, joined(`${tr('unmarked')}${colon}${unmarked}`, `${tr('wolf')}${colon}${wolf}`)));
+  $('info').append(questBox(repede));
+  hiddenBox(spoilers.length, tr('hiddenN', { n: spoilers.length }));
   const explored = Math.floor((1024 - current.fog.length) / 1.024) / 1000;
   const details = saveDetails(current);
   details.append(h('br'), tr('found', { n: PLACES.filter(isDiscovered).length, m: PLACES.length }), h('br'), tr('explored', { p: formatPercent(explored) }));
   $('info').append(details);
 
   $('tabs').children[0].textContent = `${tr('missing')} (${unmarked + wolf})`;
-  const rows = tab === 'missing' ? missingAreas() : AREAS;
+  const rows = (tab === 'missing' ? missingAreas() : AREAS).filter(isNamed);
   rows.forEach((a, i) => {
     const state = current.areas[a.index];
     const inList = tr('no', { n: a.menu });
@@ -133,7 +164,7 @@ function drawPanel() {
     button.dataset.index = a.index;
     $('list').append(h('li', {}, button));
   });
-  if (!rows.length) $('list').append(h('li', { className: 'note' }, tr('none')));
+  if (!rows.length && !spoilers.length) $('list').append(h('li', { className: 'note' }, tr('none')));
   select(selected, false);
 }
 
@@ -165,7 +196,11 @@ function tooltip(target) {
 }
 
 rememberedCheckbox('show-places', 'vesperia-places', drawMarkers);
-for (const id of ['show-undiscovered', 'show-fog', 'only-missing']) rememberedCheckbox(id, null, drawMap);
+for (const id of ['show-fog', 'only-missing']) rememberedCheckbox(id, null, drawMap);
+rememberedCheckbox('show-undiscovered', null, () => {
+  if (selected && !isNamed(byIndex[selected])) select(0);
+  draw();
+});
 start({
   summary: (save) => `${save.areas.filter((state, i) => i && state === REPEDE).length}/${TOTAL}`,
   drawMap,

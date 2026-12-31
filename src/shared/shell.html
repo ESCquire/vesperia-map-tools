@@ -8,9 +8,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; base-uri 'none'; form-action 'none'">
 <meta name="description" content="{{description}}">
 <title>{{title}} – Tales of Vesperia: Definitive Edition</title>
+<link rel="icon" href="{{icon}}">
 <style>
 {{styles}}
 </style>
@@ -26,6 +27,7 @@
   <div id="legend">
 {{legend}}
   </div>
+  <div id="empty" data-text="drop1"></div>
   <div id="tip"></div>
 </main>
 <aside>
@@ -37,6 +39,7 @@
   <div id="info"></div>
   <div id="hint" class="dim"><span data-text="where"></span><br><code>userdata\&lt;Steam ID&gt;\738540\remote</code><br><span id="naming"></span></div>
   <div id="tabs"><button data-tab="missing" aria-pressed="true"></button><button data-tab="all" aria-pressed="false" data-text="all"></button></div>
+  <div id="hidden" hidden></div>
   <ol id="list"></ol>
   <section id="mapbox">
     <div><b data-text="art"></b><span id="mapstate" class="dim" role="status"></span></div>

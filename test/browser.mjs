@@ -33,12 +33,66 @@ try {
     await page.bringToFront();
     await page.evaluate("setLanguage('en')");
 
+    // without a save nothing is given away, but the switches work
+    const visible = "[[...$('areas').children, ...$('continents').children].filter((e) => e.style.display !== 'none').length, document.querySelectorAll('[data-place]').length, $('fog').getAttribute('d').split('M').length - 1, $('empty').hidden]";
+    assert.deepEqual(await page.evaluate(visible), [0, 0, 1024, false]);
+    await page.evaluate("$('show-undiscovered').click(); $('show-fog').click()");
+    const [outlines, places, fog, noHint] = await page.evaluate(visible);
+    assert.ok(outlines === 81 && places > 25 && fog === 0 && noHint, `${outlines} ${places} ${fog} ${noHint}`);
+    await page.evaluate("$('show-undiscovered').click(); $('show-fog').click()");
+
     await page.setFiles('#file', files);
     await page.waitFor('saves.length === 2');
     assert.match(await page.evaluate("$('msg').textContent"), /notes\.txt: not a save file/);
     assert.ok((await page.evaluate(text('info'))).startsWith(expected.big), await page.evaluate(text('info')));
     assert.match(await page.evaluate(text('info')), /Save 12 .* 2:05 h · Level 42/);
-    assert.equal(await page.evaluate("document.querySelectorAll('#list button').length"), expected.rows);
+
+    // undiscovered places are hidden by default, the fog is shown for the save that has unexplored parts
+    const shown = "new Set([...document.querySelectorAll('[data-place]')].map((e) => e.dataset.place)).size";
+    const discovered = await page.evaluate(shown);
+    assert.ok(discovered <= 4, // three discovered ones and the next place of the quest
+       `${discovered} places shown`);
+    await page.evaluate("$('prev').click()");
+    assert.ok(await page.evaluate("$('fog').getAttribute('d').length > 0"));
+    await page.evaluate("$('show-fog').click()");
+    assert.equal(await page.evaluate("$('fog').getAttribute('d')"), '');
+    await page.evaluate("$('show-fog').click(); $('next').click()");
+
+    // Weasand of Cados has two entrances, but only one name and number
+    const cados = "[...document.querySelectorAll('[data-place]')].filter((e) => PLACES.find((p) => p.key === 'cados' && [p.key, String(p.index)].includes(e.dataset.place)))";
+    if (file.includes('dogmap')) {
+      const quest = "$('quest').innerText.replace(/\\s+/g, ' ')";
+      const at = (scenes, marked) => `current.dogScenes = ${JSON.stringify(scenes)}; current.areas = [0, ...Array(75).keys()].map((i, k) => (k && i < ${marked} ? 1 : 0)); draw(); ${quest}`;
+      assert.match(await page.evaluate(at([], 0)), /Capua Torim The quest starts here/);
+      assert.match(await page.evaluate(at([true], 3)), /Zaphias.* Available now/);
+      assert.match(await page.evaluate(at([true, true], 30)), /World map.* From 50%. Areas left: 8/);
+      assert.match(await page.evaluate(at([true, false, true], 40)), /Dahngrest Available now/);
+      assert.match(await page.evaluate(at([true, true, true, true], 60)), /Aurnion From 85%. Areas left: 4/);
+      assert.match(await page.evaluate(at([true, true, true, true, true], 72)), /Zaphias.* Available now/);
+      assert.match(await page.evaluate(at([true, true, true, true, true, true], 72)), /All Dog Map scenes are done/);
+      // a map that is completely covered shows no area
+      const names = await page.evaluate("current.fog = [...Array(1024).keys()]; current.areas = Array(76).fill(0); draw(); [document.querySelectorAll('#list button').length, $('hidden').innerText, [...$('areas').children].filter((e) => e.style.display !== 'none').length]");
+      assert.equal(names[0], 0);
+      assert.match(names[1], /75 more in unexplored areas/);
+      assert.equal(names[2], 0);
+      await page.setFiles('#file', files);
+      await page.waitFor("current.fog.length === 0");
+    }
+    // without spoilers: save points at undiscovered places are only counted, not named
+    const rows = "document.querySelectorAll('#list button').length";
+    if (file.includes('savepoint')) {
+      const named = await page.evaluate(rows);
+      const hidden = +(await page.evaluate("$('hidden').textContent")).match(/\d+/)[0];
+      assert.ok(hidden > 0);
+      assert.equal(named + hidden, expected.rows);
+      assert.doesNotMatch(await page.evaluate("$('list').textContent"), /Tarqaron|Necropolis/);
+    }
+    await page.evaluate("$('show-undiscovered').click()");
+    assert.equal(await page.evaluate(rows), expected.rows);
+    assert.ok(await page.evaluate(shown) > 25);
+    assert.equal(await page.evaluate(`${cados}.length`), 2);
+    assert.ok(await page.evaluate(`${cados}.filter((e) => e.querySelector('text')).length`) <= 1);
+    assert.equal(await page.evaluate("document.querySelectorAll('.tunnel').length"), 1);
 
     for (const code of await page.evaluate('Object.keys(LANGS)')) {
       await page.evaluate(`setLanguage('${code}'); setTab('all')`);

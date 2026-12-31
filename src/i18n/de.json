@@ -31,13 +31,19 @@
     "eNoMap": "diese Datei enthält die Weltkarte nicht. Wähle UI.svo aus dem Ordner Data64",
     "eTex": "die Kartentextur hat ein unerwartetes Format",
     "eGL": "dieser Browser kann die Kartentextur nicht entpacken (WebGL mit BC7 fehlt). Nimm am PC ein aktuelles Chrome, Edge oder Firefox",
+    "undisc": "auch unentdeckte",
+    "notyet": "noch nicht entdeckt",
+    "fog": "Nebel",
     "tolbyccia": "Tolbyccia",
     "ilyccia": "Ilyccia",
     "weccea": "Weccea",
     "hypionia": "Hypionia",
     "desier": "Desier",
     "yurzorea": "Yurzorea",
-    "notice": "Inoffizielles Fanprojekt ohne Verbindung zu Bandai Namco. „Tales of Vesperia“ und die Namen aus dem Spiel gehören ihren jeweiligen Rechteinhabern."
+    "notice": "Inoffizielles Fanprojekt ohne Verbindung zu Bandai Namco. „Tales of Vesperia“ und die Namen aus dem Spiel gehören ihren jeweiligen Rechteinhabern.",
+    "show": "Anzeigen",
+    "hide": "Ausblenden",
+    "shownToo": "Unentdeckte werden angezeigt"
   },
   "dogmap": {
     "dogmap": "Hundekarte",
@@ -49,19 +55,21 @@
     "ship": "Ba’ul / Schiff",
     "own": "{p} gehören Repede",
     "complete": "Alle Gebiete sind markiert!",
-    "left": "Letzte Szene in Zaphias, angeblich ab 95 %. Fehlende Gebiete: {n}",
-    "reached": "Die angeblich nötigen 95 % für die letzte Szene in Zaphias sind erreicht.",
     "no": "Feldliste Nr. {n}",
     "none": "Keine Gebiete mehr offen.",
     "places": "Orte",
     "party": "Gruppe",
     "approx": "ungefähre Position",
-    "undisc": "auch unentdeckte",
     "found": "Entdeckte Orte: {n} von {m}",
-    "notyet": "noch nicht entdeckt",
     "atSave": "Position beim Speichern",
-    "fog": "Nebel",
-    "explored": "Karte erkundet: {p}"
+    "explored": "Karte erkundet: {p}",
+    "hiddenN": "{n} weitere noch unerkundet",
+    "next": "Nächste Szene",
+    "start": "Hier beginnt die Quest.",
+    "world": "Weltkarte, startet von selbst",
+    "ready": "Jetzt verfügbar",
+    "need": "Ab {p}. Fehlende Gebiete: {n}",
+    "done": "Alle Szenen der Hundekarte sind erledigt."
   },
   "savepoints": {
     "inn": "Gasthaus",
@@ -102,6 +110,8 @@
     "full": "vollständig",
     "part": "hier fehlt etwas",
     "none": "Keine Speicherpunkte mehr offen.",
-    "about": "Auszeichnung: „Back Up Plan“. Guides zählen 91 Stellen, das Spiel speichert 89, weil sich zwei Paare je eine Markierung teilen."
+    "about": "Auszeichnung: „Back Up Plan“. Guides zählen 91 Stellen, das Spiel speichert 89, weil sich zwei Paare je eine Markierung teilen.",
+    "hiddenN": "{n} weitere an unentdeckten Orten",
+    "hiddenMiss": "{m} davon verpassbar"
   }
 }

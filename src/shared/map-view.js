@@ -1,5 +1,6 @@
 // The zoomable world map: SVG with viewBox 0 0 1000 800, north up. World coordinates are 100000 x 80000 units.
 import { $, el } from './dom.js';
+import { isExplored } from './explored.js';
 import { recall, remember, tr } from './i18n.js';
 import { decodeMapLayers, LAYERS, mapStore, readMapTextures } from './map-texture.js';
 import { DATA } from './page-data.js';
@@ -8,12 +9,21 @@ export const toMap = ([x, z]) => [(x + 50000) / 100, (40000 - z) / 100];
 export const onMap = (p) => p && p[0] > 0 && p[0] < 1000 && p[1] > 0 && p[1] < 800;
 
 export const PLACES = DATA.places.map((place, index) => ({ ...place, index }));
-// Myorzo flies around, so its position comes from the save.
+// Some places move. `moving` is either the field of the save that holds the position, or a list of positions that
+// depend on the progress of the story.
 export function placePosition(place, save) {
   if (place.x != null) return [place.x, place.y];
-  const p = save?.myorzo && toMap(save.myorzo);
+  if (!save) return null;
+  if (Array.isArray(place.moving)) {
+    const stop = place.moving.find((s) => save.story >= s.from && save.story <= s.until);
+    return stop ? [stop.x, stop.y] : null;
+  }
+  const p = save[place.moving]?.some(Boolean) && toMap(save[place.moving]); // 0, 0: not set yet
   return onMap(p) ? p : null;
 }
+
+// Dashed line between the two entrances of a place whose entrances are far apart (`second`).
+export const tunnel = ({ x, y, second }) => el('path', { d: `M${x} ${y}L${second}`, class: 'tunnel' });
 
 export const placeOfMap = (map) => PLACES.find((p) => p.maps.some((prefix) => map.toLowerCase().startsWith(prefix)));
 
@@ -131,6 +141,23 @@ export async function importArtwork(file) {
 
 export function drawContinents() {
   $('continents').replaceChildren(...DATA.continents.map(({ x, y, name }) => el('text', { x, y, 'font-size': 20 }, tr(name).toLocaleUpperCase())));
+}
+
+// Covers the parts of the map that are not explored yet, without a save all of it.
+export function drawFog(save) {
+  // cells are drawn slightly larger so that neighbours merge and the blur does not eat them
+  const cell = (i) => `M${(i % 32) * 31.25 - 3},${(i >> 5) * 25 - 3}h37.25v31h-37.25z`;
+  $('fog').setAttribute('d', $('show-fog').checked ? (save?.fog ?? [...Array(1024).keys()]).map(cell).join('') : '');
+}
+
+// Names of continents that are still completely covered would give them away.
+export function updateContinents(save, showAll) {
+  [...$('continents').children].forEach((label, k) => {
+    const { x, y } = DATA.continents[k];
+    const near = (i) => Math.abs(((i % 32) + 0.5) * 31.25 - x) < 90 && Math.abs(((i >> 5) + 0.5) * 25 - y) < 70;
+    const cells = [...Array(1024).keys()].filter(near);
+    label.style.display = showAll || isExplored(cells, save) ? '' : 'none';
+  });
 }
 
 // ---- input ----

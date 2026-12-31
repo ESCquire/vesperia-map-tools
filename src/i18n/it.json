@@ -31,13 +31,19 @@
     "eNoMap": "questo file non contiene la mappa del mondo. Scegli UI.svo dalla cartella Data64",
     "eTex": "la texture della mappa ha un formato imprevisto",
     "eGL": "questo browser non può decodificare la texture della mappa (manca WebGL con BC7). Usa una versione recente di Chrome, Edge o Firefox su PC",
+    "undisc": "anche quelli non scoperti",
+    "notyet": "non ancora scoperto",
+    "fog": "nebbia",
     "tolbyccia": "Tolbyccia",
     "ilyccia": "Ilyccia",
     "weccea": "Weccea",
     "hypionia": "Hypionia",
     "desier": "Desier",
     "yurzorea": "Yurzorea",
-    "notice": "Progetto amatoriale non ufficiale, non affiliato a Bandai Namco né approvato da essa. “Tales of Vesperia” e i nomi tratti dal gioco appartengono ai rispettivi proprietari."
+    "notice": "Progetto amatoriale non ufficiale, non affiliato a Bandai Namco né approvato da essa. “Tales of Vesperia” e i nomi tratti dal gioco appartengono ai rispettivi proprietari.",
+    "show": "Mostra",
+    "hide": "Nascondi",
+    "shownToo": "Gli elementi non scoperti sono visibili"
   },
   "dogmap": {
     "dogmap": "Territorio canino",
@@ -49,19 +55,21 @@
     "ship": "Ba’ul / nave",
     "own": "{p} appartiene a Repede",
     "complete": "Tutte le zone sono marcate!",
-    "left": "Ultima scena a Zaphias, a quanto pare dal 95%. Zone mancanti: {n}",
-    "reached": "Il 95% a quanto pare necessario per l’ultima scena a Zaphias è raggiunto.",
     "no": "Elenco Mondo esterno n. {n}",
     "none": "Nessuna zona da marcare.",
     "places": "luoghi",
     "party": "Gruppo",
     "approx": "posizione approssimativa",
-    "undisc": "anche quelli non scoperti",
     "found": "Luoghi scoperti: {n} su {m}",
-    "notyet": "non ancora scoperto",
     "atSave": "posizione al momento del salvataggio",
-    "fog": "nebbia",
-    "explored": "Mappa esplorata: {p}"
+    "explored": "Mappa esplorata: {p}",
+    "hiddenN": "Altre {n} in zone inesplorate",
+    "next": "Prossima scena",
+    "start": "La missione inizia qui.",
+    "world": "Mappa del mondo, parte da sola",
+    "ready": "Disponibile ora",
+    "need": "Dal {p}. Zone mancanti: {n}",
+    "done": "Tutte le scene della mappa canina sono completate."
   },
   "savepoints": {
     "inn": "locanda",
@@ -102,6 +110,8 @@
     "full": "completo",
     "part": "manca qualcosa",
     "none": "Nessun punto di salvataggio mancante.",
-    "about": "Obiettivo: Back Up Plan. Le guide contano 91 punti, il gioco ne registra 89 perché due coppie condividono un indicatore."
+    "about": "Obiettivo: Back Up Plan. Le guide contano 91 punti, il gioco ne registra 89 perché due coppie condividono un indicatore.",
+    "hiddenN": "Altri {n} in luoghi non scoperti",
+    "hiddenMiss": "{m} dei quali perdibili"
   }
 }

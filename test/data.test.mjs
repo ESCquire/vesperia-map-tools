@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { buildPage } from '../build.mjs';
+import { buildPage, buildStartPage } from '../build.mjs';
 
 const json = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'));
 const LANGUAGES = readdirSync(new URL('../src/i18n', import.meta.url)).map((f) => f.slice(0, -5)).sort();
@@ -45,6 +45,26 @@ test('there are 89 save points, 21 of them missable, all at known places', () =>
   }
 });
 
+test('every place has a position or a rule how it moves', () => {
+  const onMap = ({ x, y }) => x > 0 && x < 1000 && y > 0 && y < 800;
+  for (const place of json('data/places.json').places) {
+    if (place.second) assert.ok(onMap({ x: place.second[0], y: place.second[1] }), place.key);
+    if (!place.moving) assert.ok(onMap(place), place.key);
+    else if (typeof place.moving === 'string') assert.ok(['myorzo', 'ghostShip'].includes(place.moving), place.key);
+    else {
+      place.moving.forEach((stop, i, all) => {
+        assert.ok(onMap(stop) && stop.from <= stop.until, place.key);
+        if (i) assert.ok(all[i - 1].until < stop.from, `${place.key}: overlapping story ranges`);
+      });
+    }
+  }
+});
+
+test('no map belongs to two places', () => {
+  const prefixes = json('data/places.json').places.flatMap((p) => p.maps);
+  for (const a of prefixes) assert.equal(prefixes.filter((b) => b.startsWith(a)).length, 1, a);
+});
+
 test('only names that are needed are included', () => {
   // The repository should not turn into a copy of the game's texts, see NOTICE.md.
   const { points, labels } = json('data/savepoints.json');
@@ -68,13 +88,23 @@ test('all languages have the same texts and placeholders', () => {
   }
 });
 
+function assertOnlyOwnIcon(html) {
+  assert.match(html, /<link rel="icon" href="data:image\/svg\+xml,[^"]+">/);
+  assert.doesNotMatch(html.replace(/<link rel="icon" href="data:image\/svg\+xml,[^"]+">/, ''), /data:image|<link|<script[^>]+src=/);
+}
+
+test('the start page has an icon and loads nothing', () => {
+  assertOnlyOwnIcon(buildStartPage());
+  assert.doesNotMatch(buildStartPage(), /\{\{\w+\}\}/);
+});
+
 test('the pages are self-contained and ship no artwork', () => {
   for (const page of ['dogmap', 'savepoints']) {
     const { html } = buildPage(page);
     assert.doesNotMatch(html, /\{\{\w+\}\}/);
     assert.match(html, /Content-Security-Policy" content="default-src 'none'/); // no connections to any server
     assert.match(html, /not affiliated with or endorsed by Bandai Namco/);
-    assert.doesNotMatch(html, /data:image|<link|<script[^>]+src=/);
+    assertOnlyOwnIcon(html);
     assert.doesNotMatch(html, /https?:\/\/(?!www\.w3\.org)/);
   }
 });

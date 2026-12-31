@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { parseSave } from '../src/shared/save-parser.js';
+import { cellsOf, isExplored } from '../src/shared/explored.js';
 import { fakeSave } from './fake-save.mjs';
 
 test('reads areas, save points, discovered places and fog', () => {
@@ -24,8 +25,41 @@ test('reads the header and the current map', () => {
   assert.deepEqual(save.ship, [-6000, 25500]);
 });
 
+test('reads the story counter and the moving places', () => {
+  const save = parseSave(fakeSave({ story: 3650050, ghostShip: [-7512, -2856], myorzo: [36860, 30110] }).buffer);
+  assert.equal(save.story, 3650050);
+  assert.deepEqual([save.ghostShip, save.myorzo], [[-7512, -2856], [36860, 30110]]);
+});
+
+test('reads the scenes of the Dog Map quest', () => {
+  for (const dogScenes of [[false, false, false, false, false, false], [true, true, false, true, false, false], [true, false, true, true, true, true]]) {
+    assert.deepEqual(parseSave(fakeSave({ dogScenes }).buffer).dogScenes, dogScenes);
+  }
+});
+
 test('ignores the flag in the high byte of an area', () => {
   assert.equal(parseSave(fakeSave({ areas: { 10: 0x100 } }).buffer).areas[10], 0);
+});
+
+test('there is no ship at the start of the game', () => {
+  assert.equal(parseSave(fakeSave({ ship: [-400, -400] }).buffer).ship, null);
+});
+
+test('the explored grid has rows from the north and columns from the west', () => {
+  // The cells of a real save at Deidon Hold, after walking there from Zaphias.
+  const seen = [[12, 26], [13, 25], [13, 26], [14, 25], [14, 26], [15, 24], [15, 25], [16, 24], [16, 25]].map(([row, column]) => row * 32 + column);
+  const { places } = JSON.parse(readFileSync(new URL('../data/places.json', import.meta.url), 'utf8'));
+  const cellOf = (key) => { const { x, y } = places.find((p) => p.key === key); return Math.floor(y / 25) * 32 + Math.floor(x / 31.25); };
+  assert.ok(seen.includes(cellOf('zaphias')) && seen.includes(cellOf('deidon-hold')));
+  assert.ok(!seen.includes(cellOf('halure')) && !seen.includes(cellOf('capua-nor')));
+});
+
+test('an area is explored as soon as one of its cells is', () => {
+  const cells = cellsOf('M0,0L70,0L70,50L0,50Z');
+  assert.deepEqual(cells, [0, 1, 32, 33]);
+  assert.deepEqual(cellsOf('M32,1L33,1L33,2Z'), [1]); // smaller than a cell
+  assert.equal(isExplored(cells, { fog: [0, 1, 32] }), true);
+  assert.equal(isExplored(cells, { fog: [0, 1, 32, 33] }), false);
 });
 
 test('rejects other files', () => {

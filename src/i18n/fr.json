@@ -31,13 +31,19 @@
     "eNoMap": "ce fichier ne contient pas la carte du monde. Choisissez UI.svo dans le dossier Data64",
     "eTex": "la texture de la carte a un format inattendu",
     "eGL": "ce navigateur ne peut pas décoder la texture de la carte (WebGL avec BC7 absent). Utilisez une version récente de Chrome, Edge ou Firefox sur PC",
+    "undisc": "aussi les non découverts",
+    "notyet": "pas encore découvert",
+    "fog": "brouillard",
     "tolbyccia": "Tolbyccia",
     "ilyccia": "Ilyccia",
     "weccea": "Weccea",
     "hypionia": "Hypionia",
     "desier": "Desier",
     "yurzorea": "Yurzorea",
-    "notice": "Projet de fan non officiel, sans lien avec Bandai Namco ni approbation de sa part. « Tales of Vesperia » et les noms issus du jeu appartiennent à leurs propriétaires respectifs."
+    "notice": "Projet de fan non officiel, sans lien avec Bandai Namco ni approbation de sa part. « Tales of Vesperia » et les noms issus du jeu appartiennent à leurs propriétaires respectifs.",
+    "show": "Afficher",
+    "hide": "Masquer",
+    "shownToo": "Les éléments non découverts sont affichés"
   },
   "dogmap": {
     "dogmap": "Carte chien",
@@ -49,19 +55,21 @@
     "ship": "Ba’ul / bateau",
     "own": "{p} appartiennent à Repede",
     "complete": "Toutes les zones sont marquées !",
-    "left": "Dernière scène à Zaphias, apparemment dès 95 %. Zones restantes : {n}",
-    "reached": "Les 95 % apparemment nécessaires pour la dernière scène à Zaphias sont atteints.",
     "no": "Liste Terrain n° {n}",
     "none": "Plus aucune zone à marquer.",
     "places": "lieux",
     "party": "Groupe",
     "approx": "position approximative",
-    "undisc": "aussi les non découverts",
     "found": "Lieux découverts : {n} sur {m}",
-    "notyet": "pas encore découvert",
     "atSave": "position au moment de la sauvegarde",
-    "fog": "brouillard",
-    "explored": "Carte explorée : {p}"
+    "explored": "Carte explorée : {p}",
+    "hiddenN": "{n} de plus dans des zones inexplorées",
+    "next": "Prochaine scène",
+    "start": "La quête commence ici.",
+    "world": "Carte du monde, se lance toute seule",
+    "ready": "Disponible maintenant",
+    "need": "Dès {p}. Zones restantes : {n}",
+    "done": "Toutes les scènes de la carte canine sont terminées."
   },
   "savepoints": {
     "inn": "auberge",
@@ -102,6 +110,8 @@
     "full": "complet",
     "part": "incomplet",
     "none": "Plus aucun point de sauvegarde à utiliser.",
-    "about": "Succès : Back Up Plan. Les guides comptent 91 endroits, le jeu en enregistre 89 car deux paires partagent un indicateur."
+    "about": "Succès : Back Up Plan. Les guides comptent 91 endroits, le jeu en enregistre 89 car deux paires partagent un indicateur.",
+    "hiddenN": "{n} de plus dans des lieux non découverts",
+    "hiddenMiss": "dont {m} manquables"
   }
 }

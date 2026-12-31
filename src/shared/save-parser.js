@@ -53,12 +53,21 @@ export function parseSave(buffer) {
   }
 
   const scenario = blocks.Scenario;
+  // Scenes of the Dog Map quest in their order, true = seen. The second one is known from its reward.
+  const FUR_BALL = 1529;
+  const seen = (bit) => !!scenario && scenario.size > 0x11d8 && !!((bytes[scenario.at + 0x11d8] >> bit) & 1);
+  const furBall = !!party && party.size >= 0x47cc && !!((bytes[party.at + 0x3038 + (FUR_BALL >> 3)] >> (FUR_BALL & 7)) & 1);
+  const dogScenes = [seen(3), furBall, seen(4), seen(5), seen(6), seen(7)];
   const vehicle = blocks.FieldCar;
   const gadget = blocks.FieldGadget;
+  const ship = vehicle ? [f32(vehicle.at + 4), f32(vehicle.at + 12)] : null;
+  const NO_SHIP = -400; // both coordinates, as long as the party has no ship
+  const story = scenario ? u32(scenario.at + 0x100) : 0;
   return {
     areas,
     fog,
     savePoints,
+    dogScenes,
     discovered,
     seconds: u32(0x14) / 60,
     time: u32(0x18),
@@ -66,7 +75,9 @@ export function parseSave(buffer) {
     location: text(0x29, 12), // string ID of the name shown in the save menu
     map: scenario ? text(scenario.at + 0x40, 16) : '',
     position: scenario ? [f32(scenario.at + 4), f32(scenario.at + 12)] : null,
-    ship: vehicle ? [f32(vehicle.at + 4), f32(vehicle.at + 12)] : null,
+    ship: ship?.every((v) => v === NO_SHIP) ? null : ship,
+    story,
+    ghostShip: gadget ? [f32(gadget.at), f32(gadget.at + 8)] : null,
     myorzo: gadget ? [f32(gadget.at + 12), f32(gadget.at + 20)] : null,
   };
 }

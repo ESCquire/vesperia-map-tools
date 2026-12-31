@@ -1,5 +1,5 @@
 // Builds one self-contained HTML file per tool into dist/, plus the start page. No dependencies.
-import { copyFileSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -36,6 +36,10 @@ function texts(page) {
   }));
 }
 
+// The icon is part of the page, so that a saved copy keeps it.
+const icon = (...path) => `data:image/svg+xml,${encodeURIComponent(read(...path).replace(/\n/g, ''))}`;
+export const buildStartPage = () => read('src/index.html').replace('{{icon}}', icon('src/icon.svg'));
+
 const pick = (names, indices) => Object.fromEntries(Object.entries(names).map(([code, list]) => [code, indices.map((i) => list[i])]));
 function pageData(page) {
   const { areas, names: areaNames } = readJson('data/areas.json');
@@ -59,6 +63,7 @@ export function buildPage(page) {
   const slots = {
     title,
     description,
+    icon: icon('src', page, 'icon.svg'),
     subtitle: subtitle ? `<span data-text="${subtitle}"></span> · ` : '',
     styles: `${read('src/shared/base.css')}\n${read('src', page, 'style.css')}`.trim(),
     layers: read('src', page, 'layers.html').trimEnd(),
@@ -72,7 +77,7 @@ export function buildPage(page) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   mkdirSync(join(ROOT, 'dist'), { recursive: true });
-  copyFileSync(join(ROOT, 'src/index.html'), join(ROOT, 'dist/index.html'));
+  writeFileSync(join(ROOT, 'dist/index.html'), buildStartPage());
   for (const page of ['dogmap', 'savepoints']) {
     const { output, html } = buildPage(page);
     writeFileSync(join(ROOT, 'dist', output), html);

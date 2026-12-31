@@ -38,6 +38,15 @@ export function saveDetails(save) {
 }
 export const progressBar = (...parts) => h('div', { id: 'bar' }, ...parts.map(([share, color]) => h('i', { style: `width:${share * 100}%;background:var(--${color})` })));
 
+// Tells how much the list leaves out to avoid spoilers, with a button to show it.
+export function hiddenBox(count, text, details) {
+  $('hidden').hidden = !count;
+  if (!count) return;
+  const shown = $('show-undiscovered').checked;
+  const button = h('button', { onclick: () => $('show-undiscovered').click() }, tr(shown ? 'hide' : 'show'));
+  $('hidden').replaceChildren(h('div', {}, h('b', {}, shown ? tr('shownToo') : text), ...(details && !shown ? [h('small', { className: 'missable' }, details)] : [])), button);
+}
+
 function fillSaveList() {
   $('saves').replaceChildren(...saves.map((s, i) => h('option', { value: i }, joined(saveLabel(s), formatDate(s.time), page.summary(s)))));
 }
@@ -71,10 +80,13 @@ export async function load(files) {
 export function draw() {
   $('tip').style.display = 'none';
   $('hint').style.display = current ? 'none' : '';
+  $('drop').classList.toggle('compact', !!current);
   $('pick').style.display = saves.length > 1 ? 'flex' : 'none';
   $('tabs').style.display = current ? 'flex' : 'none';
   $('info').replaceChildren();
+  $('hidden').hidden = true;
   $('list').replaceChildren();
+  $('empty').hidden = !!current || $('show-undiscovered').checked;
   page.drawMap();
   if (current) page.drawPanel();
 }

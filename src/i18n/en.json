@@ -31,13 +31,19 @@
     "eNoMap": "this file does not contain the world map. Pick UI.svo from the Data64 folder",
     "eTex": "the map texture has an unexpected format",
     "eGL": "this browser cannot decode the map texture (WebGL with BC7 is missing). Use a current Chrome, Edge or Firefox on a PC",
+    "undisc": "undiscovered too",
+    "notyet": "not discovered yet",
+    "fog": "fog",
     "tolbyccia": "Tolbyccia",
     "ilyccia": "Ilyccia",
     "weccea": "Weccea",
     "hypionia": "Hypionia",
     "desier": "Desier",
     "yurzorea": "Yurzorea",
-    "notice": "Unofficial fan project, not affiliated with or endorsed by Bandai Namco. “Tales of Vesperia” and the names from the game belong to their respective owners."
+    "notice": "Unofficial fan project, not affiliated with or endorsed by Bandai Namco. “Tales of Vesperia” and the names from the game belong to their respective owners.",
+    "show": "Show",
+    "hide": "Hide",
+    "shownToo": "Undiscovered ones are shown"
   },
   "dogmap": {
     "dogmap": "Dog Map",
@@ -49,19 +55,21 @@
     "ship": "Ba’ul / ship",
     "own": "{p} belongs to Repede",
     "complete": "Every area is marked!",
-    "left": "Last scene in Zaphias, reportedly from 95%. Areas left: {n}",
-    "reached": "The 95% reportedly needed for the last scene in Zaphias are reached.",
     "no": "Field list no. {n}",
     "none": "No areas left to mark.",
     "places": "places",
     "party": "Party",
     "approx": "approximate position",
-    "undisc": "undiscovered too",
     "found": "Places discovered: {n} of {m}",
-    "notyet": "not discovered yet",
     "atSave": "position when the game was saved",
-    "fog": "fog",
-    "explored": "Map explored: {p}"
+    "explored": "Map explored: {p}",
+    "hiddenN": "{n} more in unexplored areas",
+    "next": "Next scene",
+    "start": "The quest starts here.",
+    "world": "World map, starts by itself",
+    "ready": "Available now",
+    "need": "From {p}. Areas left: {n}",
+    "done": "All Dog Map scenes are done."
   },
   "savepoints": {
     "inn": "inn",
@@ -102,6 +110,8 @@
     "full": "complete",
     "part": "something missing",
     "none": "No save points left.",
-    "about": "Achievement: Back Up Plan. Guides count 91 spots, the game stores 89 because two pairs share a flag."
+    "about": "Achievement: Back Up Plan. Guides count 91 spots, the game stores 89 because two pairs share a flag.",
+    "hiddenN": "{n} more at undiscovered places",
+    "hiddenMiss": "{m} of them missable"
   }
 }

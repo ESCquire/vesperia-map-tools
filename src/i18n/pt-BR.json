@@ -31,13 +31,19 @@
     "eNoMap": "este arquivo não contém o mapa-múndi. Escolha UI.svo na pasta Data64",
     "eTex": "a textura do mapa tem um formato inesperado",
     "eGL": "este navegador não consegue decodificar a textura do mapa (falta WebGL com BC7). Use uma versão recente do Chrome, Edge ou Firefox em um PC",
+    "undisc": "também os não descobertos",
+    "notyet": "ainda não descoberto",
+    "fog": "névoa",
     "tolbyccia": "Tolbyccia",
     "ilyccia": "Ilyccia",
     "weccea": "Weccea",
     "hypionia": "Hypionia",
     "desier": "Desier",
     "yurzorea": "Yurzorea",
-    "notice": "Projeto de fã não oficial, sem vínculo com a Bandai Namco nem aprovação dela. “Tales of Vesperia” e os nomes do jogo pertencem aos seus respectivos proprietários."
+    "notice": "Projeto de fã não oficial, sem vínculo com a Bandai Namco nem aprovação dela. “Tales of Vesperia” e os nomes do jogo pertencem aos seus respectivos proprietários.",
+    "show": "Mostrar",
+    "hide": "Ocultar",
+    "shownToo": "Os não descobertos estão visíveis"
   },
   "dogmap": {
     "dogmap": "Mapa de cachorro",
@@ -49,19 +55,21 @@
     "ship": "Ba’ul / navio",
     "own": "{p} pertence a Repede",
     "complete": "Todas as áreas estão marcadas!",
-    "left": "Última cena em Zaphias, ao que parece a partir de 95%. Áreas que faltam: {n}",
-    "reached": "Os 95% que parecem ser necessários para a última cena em Zaphias foram alcançados.",
     "no": "Lista Campo nº {n}",
     "none": "Nenhuma área para marcar.",
     "places": "locais",
     "party": "Grupo",
     "approx": "posição aproximada",
-    "undisc": "também os não descobertos",
     "found": "Locais descobertos: {n} de {m}",
-    "notyet": "ainda não descoberto",
     "atSave": "posição ao salvar o jogo",
-    "fog": "névoa",
-    "explored": "Mapa explorado: {p}"
+    "explored": "Mapa explorado: {p}",
+    "hiddenN": "Mais {n} em áreas inexploradas",
+    "next": "Próxima cena",
+    "start": "A missão começa aqui.",
+    "world": "Mapa-múndi, começa sozinha",
+    "ready": "Disponível agora",
+    "need": "A partir de {p}. Áreas que faltam: {n}",
+    "done": "Todas as cenas do mapa canino foram concluídas."
   },
   "savepoints": {
     "inn": "estalagem",
@@ -102,6 +110,8 @@
     "full": "completo",
     "part": "falta algo",
     "none": "Nenhum ponto de salvamento restante.",
-    "about": "Conquista: Back Up Plan. Os guias contam 91 pontos; o jogo registra 89 porque dois pares compartilham a mesma marca."
+    "about": "Conquista: Back Up Plan. Os guias contam 91 pontos; o jogo registra 89 porque dois pares compartilham a mesma marca.",
+    "hiddenN": "Mais {n} em lugares não descobertos",
+    "hiddenMiss": "{m} deles perdíveis"
   }
 }
