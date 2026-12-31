@@ -33,6 +33,12 @@ try {
     await page.bringToFront();
     await page.evaluate("setLanguage('en')");
 
+    // links to the project and to the other tool, in a new tab so that the loaded save is kept
+    assert.deepEqual(await page.evaluate("[...document.querySelectorAll('footer a')].map((a) => [a.href, a.target])"), [
+      ['https://github.com/ESCquire/vesperia-map-tools', '_blank'],
+      [`https://escquire.github.io/vesperia-map-tools/${file.includes('dogmap') ? 'savepoint' : 'dogmap'}-viewer.html`, '_blank'],
+    ]);
+
     // without a save nothing is given away, but the switches work
     const visible = "[[...$('areas').children, ...$('continents').children].filter((e) => e.style.display !== 'none').length, document.querySelectorAll('[data-place]').length, $('fog').getAttribute('d').split('M').length - 1, $('empty').hidden]";
     assert.deepEqual(await page.evaluate(visible), [0, 0, 1024, false]);

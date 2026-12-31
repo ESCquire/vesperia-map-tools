@@ -57,12 +57,17 @@ function pageData(page) {
   return { ...data, savePoints: points, outlines: areas.map((a) => a.path) };
 }
 
+// `page` is one of the two tools, each page links to the other one.
+const PAGES = ['dogmap', 'savepoints'];
 export function buildPage(page) {
   const { title, description, subtitle, output } = readJson('src', page, 'page.json');
+  const other = readJson('src', PAGES.find((p) => p !== page), 'page.json');
   const data = JSON.stringify({ I18N: texts(page), DATA: pageData(page) }).replaceAll('</', '<\\/');
   const slots = {
     title,
     description,
+    otherTitle: other.title,
+    otherPage: other.output,
     icon: icon('src', page, 'icon.svg'),
     subtitle: subtitle ? `<span data-text="${subtitle}"></span> · ` : '',
     styles: `${read('src/shared/base.css')}\n${read('src', page, 'style.css')}`.trim(),
@@ -78,7 +83,7 @@ export function buildPage(page) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   mkdirSync(join(ROOT, 'dist'), { recursive: true });
   writeFileSync(join(ROOT, 'dist/index.html'), buildStartPage());
-  for (const page of ['dogmap', 'savepoints']) {
+  for (const page of PAGES) {
     const { output, html } = buildPage(page);
     writeFileSync(join(ROOT, 'dist', output), html);
     console.log(`dist/${output}  ${Math.round(html.length / 1024)} KB`);

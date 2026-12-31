@@ -105,6 +105,9 @@ test('the pages are self-contained and ship no artwork', () => {
     assert.match(html, /Content-Security-Policy" content="default-src 'none'/); // no connections to any server
     assert.match(html, /not affiliated with or endorsed by Bandai Namco/);
     assertOnlyOwnIcon(html);
-    assert.doesNotMatch(html, /https?:\/\/(?!www\.w3\.org)/);
+    // the only addresses are the two links in the footer, nothing is loaded from them
+    const links = /<a href="https:\/\/(github\.com\/ESCquire|escquire\.github\.io)\/vesperia-map-tools[^"]*" target="_blank" rel="noopener">/g;
+    assert.equal(html.match(links).length, 2);
+    assert.doesNotMatch(html.replace(links, ''), /https?:\/\/(?!www\.w3\.org)/);
   }
 });

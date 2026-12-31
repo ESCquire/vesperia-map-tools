@@ -40,7 +40,7 @@ Each table entry has 0x20 bytes and begins with name offset, data offset and siz
 | `PARTY_DATA` | 0x038 | item counts, uint32 per item ID | high |
 | `PARTY_DATA` | 0x3038 | items ever owned, one bit per item ID | high |
 | `PARTY_DATA` | 0x47BC | discovered locations, one bit per location ID | high |
-| `Scenario` | 0x004 | position of the party on the current map, 3 floats | medium |
+| `Scenario` | 0x004 | position of the party on the current map, 3 floats. World coordinates if the game was saved on the field, the map is then called `field` | high |
 | `Scenario` | 0x040 | name of the current map, text | high |
 | `Scenario` | 0x11E0 | bit 7: Aurnion is finished | high |
 | `Scenario` | 0x11D8 | scenes of the Dog Map quest, bits 3 to 7, see below | high |
@@ -122,5 +122,4 @@ The tools use 0, 4, 8, 14, 15 and 16.
 - **Finished game:** the save made after the final battle has a star in the menu and opens the lower four strata of the
   Necropolis. Where it is stored is unknown. The tools only notice it once a save point down there has been used.
 - **Dog Map:** the high byte of an entry is sometimes 1, the meaning is unknown.
-- **Saves made on the field:** it is assumed that `Scenario` 0x004 then holds world coordinates.
 - **Drift ice and lakes:** it is unknown how a save tells which state the game shows.

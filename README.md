@@ -13,7 +13,8 @@ Which of the 89 save points for the achievement "Back Up Plan" you have used, wh
 be missed. What can still be missed comes first, what is gone is marked. No spoilers: whatever comes later stays hidden
 until you ask for it.
 
-Both run directly in the browser and are available in the 11 languages of the game.
+Both run directly in the browser and are available in the 11 languages of the game. There is also a
+[guide on Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3867430264) with screenshots, where you can leave comments.
 
 ## How to use them
 
@@ -31,9 +32,7 @@ servers. To use them offline, save a page with Ctrl+S.
 ## Known limits
 
 - Only saves of the PC version can be read.
-- The drift ice near Zopheir always has the same shape, although it changes in the game.
-- The Necropolis of Nostalgia is only marked approximately. The Heracles is not shown while it is under way in the story.
-- Saves made on the field, outside of towns and dungeons, have not been tested.
+- The Heracles is not shown while it is under way in the story.
 
 ## Development
 
