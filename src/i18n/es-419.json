@@ -151,6 +151,15 @@
     "lostHelp": "Según las guías, estos solo se pueden examinar en un Nuevo juego +. Para eso hay que conservar el Libro de monstruos en la Tienda de rango.",
     "hiddenMiss": "{m} de ellos perdibles",
     "art": "Mapa y retratos",
-    "mapOnly": "mapa cargado, faltan los retratos"
+    "mapOnly": "mapa cargado, faltan los retratos",
+    "sun": "con sol",
+    "rain": "con lluvia",
+    "snow": "con nieve",
+    "wind": "con viento",
+    "night": "de noche",
+    "clouds": "con nubes",
+    "moreAreas": "más zonas sin descubrir",
+    "anyWeather": "cualquier clima",
+    "weather": "Clima"
   }
 }

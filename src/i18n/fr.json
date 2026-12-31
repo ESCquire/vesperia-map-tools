@@ -151,6 +151,15 @@
     "lostHelp": "D’après les guides, ceux-ci ne peuvent être examinés que dans une Nouvelle partie +. Il faut pour cela conserver le Livre des monstres dans le Magasin points.",
     "hiddenMiss": "dont {m} manquables",
     "art": "Carte et portraits",
-    "mapOnly": "carte chargée, portraits manquants"
+    "mapOnly": "carte chargée, portraits manquants",
+    "sun": "par temps ensoleillé",
+    "rain": "sous la pluie",
+    "snow": "sous la neige",
+    "wind": "par vent fort",
+    "night": "la nuit",
+    "clouds": "par temps nuageux",
+    "moreAreas": "d’autres zones restent à découvrir",
+    "anyWeather": "toutes les météos",
+    "weather": "Météo"
   }
 }

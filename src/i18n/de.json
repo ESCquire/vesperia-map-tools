@@ -151,6 +151,15 @@
     "lostHelp": "Laut Guides lassen sich diese erst in einem New Game Plus untersuchen. Dafür muss man das Buch der Monster im Rangladen übernehmen.",
     "hiddenMiss": "{m} davon verpassbar",
     "art": "Karte und Porträts",
-    "mapOnly": "Karte geladen, Porträts fehlen noch"
+    "mapOnly": "Karte geladen, Porträts fehlen noch",
+    "sun": "bei Sonne",
+    "rain": "bei Regen",
+    "snow": "bei Schnee",
+    "wind": "bei Wind",
+    "night": "nachts",
+    "clouds": "bei Wolken",
+    "moreAreas": "weitere Gebiete noch unentdeckt",
+    "anyWeather": "jedes Wetter",
+    "weather": "Wetter"
   }
 }

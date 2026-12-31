@@ -151,6 +151,15 @@
     "lostHelp": "根據攻略，這些只能在二週目調查。為此必須在 GRADE 商店繼承怪物圖鑑。",
     "hiddenMiss": "其中可能錯過的有 {m} 處",
     "art": "地圖與頭像",
-    "mapOnly": "已載入地圖，尚缺頭像"
+    "mapOnly": "已載入地圖，尚缺頭像",
+    "sun": "晴天",
+    "rain": "雨天",
+    "snow": "下雪",
+    "wind": "颳風",
+    "night": "夜晚",
+    "clouds": "陰天",
+    "moreAreas": "還有尚未發現的地區",
+    "anyWeather": "任何天氣",
+    "weather": "天氣"
   }
 }

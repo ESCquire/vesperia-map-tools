@@ -151,6 +151,15 @@
     "lostHelp": "According to guides, these can only be examined in a New Game Plus. The Monster Book has to be carried over in the Grade Shop for that.",
     "hiddenMiss": "{m} of them missable",
     "art": "Map and portraits",
-    "mapOnly": "map loaded, portraits missing"
+    "mapOnly": "map loaded, portraits missing",
+    "sun": "in sunshine",
+    "rain": "in rain",
+    "snow": "in snow",
+    "wind": "in wind",
+    "night": "at night",
+    "clouds": "under clouds",
+    "moreAreas": "more areas not discovered yet",
+    "anyWeather": "any weather",
+    "weather": "Weather"
   }
 }

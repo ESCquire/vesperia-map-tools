@@ -17,7 +17,8 @@ until you ask for it.
 
 Which of the 481 monsters for the achievement "Monster Nerd" you still have to examine with a Magic Lens, and where they
 live. What can still be missed comes first, what is gone
-is marked, and so is what Nam Cobanda Isle offers again. Click a place to see only its monsters, or limit everything to the 11 Giganto Monsters. Places you have not
+is marked, and so is what Nam Cobanda Isle offers again. Weather and time
+of day are marked where a monster needs them, and can be used as a filter. Click a place to see only its monsters, or limit everything to the 11 Giganto Monsters. Places you have not
 discovered and fights that would give away the story stay hidden until you ask for them.
 
 All of them run directly in the browser and are available in the 11 languages of the game. There is also a

@@ -82,6 +82,7 @@ to guides, the achievement needs every entry examined, meeting the monsters is n
 | Field | Meaning |
 |---|---|
 | `also` | further locations with encounters that include the monster |
+| `weather` | weather or time of day the book names for the monster |
 | `icon` | number of the portrait, see below |
 | `giganto` | one of the 11 Giganto Monsters, listed by hand because the game has no flag for them |
 | `story` | the name would give away the story, hidden until progress 3000000 |

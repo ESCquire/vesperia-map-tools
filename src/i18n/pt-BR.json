@@ -151,6 +151,15 @@
     "lostHelp": "Segundo os guias, estes só podem ser examinados em um Novo Jogo +. Para isso, é preciso manter o Livro de Monstros na Loja de Pontos.",
     "hiddenMiss": "{m} deles perdíveis",
     "art": "Mapa e retratos",
-    "mapOnly": "mapa carregado, faltam os retratos"
+    "mapOnly": "mapa carregado, faltam os retratos",
+    "sun": "com sol",
+    "rain": "com chuva",
+    "snow": "com neve",
+    "wind": "com vento",
+    "night": "à noite",
+    "clouds": "com nuvens",
+    "moreAreas": "mais áreas ainda não descobertas",
+    "anyWeather": "qualquer clima",
+    "weather": "Clima"
   }
 }

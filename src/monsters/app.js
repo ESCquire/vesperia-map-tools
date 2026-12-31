@@ -10,6 +10,8 @@ import { DATA } from '../shared/page-data.js';
 
 const CHIPS = { scanned: '', seen: 'open', unseen: 'unseen', missed: 'bad', maybe: 'bad' };
 const NAM_COBANDA = 9; // location ID
+const WEATHER = { sun: '☀', rain: '☂', snow: '❄', wind: '≋', night: '☾', clouds: '☁' };
+const glyph = (weather) => `${WEATHER[weather]}\ufe0e`; // as text, not as a colored emoji
 const FIRST_AREA = 41; // location ID minus this is the index of a field area
 
 // ---- where monsters live: spots on the map are places or field areas ----
@@ -45,7 +47,7 @@ const monsterName = (m) => named(DATA.names, m.index) + m.number;
 let selected = null; // a monster
 let focus = null; // a spot, the list then only shows its monsters
 const showsAll = () => $('show-undiscovered').checked;
-const isWanted = (m) => !$('only-giganto').checked || !!m.giganto;
+const isWanted = (m) => (!$('only-giganto').checked || !!m.giganto) && (!$('weather').value || m.weather === $('weather').value);
 const isKnownSpot = (spot) => (spot.area ? isExplored(spot.cells, current) : !!current?.discovered.has(spot.place.id));
 const isKnown = ({ id, site, spots }) => (site == null ? isKnownSpot(spots[0]) : !!current?.discovered.has(id));
 const status = (m) => statusOf(m, current);
@@ -55,6 +57,8 @@ const isMissing = (m) => status(m) !== 'scanned';
 const isLost = (m) => ['missed', 'maybe'].includes(status(m));
 const openAt = (spot) => (current ? spot.monsters.filter((m) => isWanted(m) && isMissing(m) && !isLost(m) && isNamed(m)) : []);
 const lostAt = (spot) => (current ? spot.monsters.filter((m) => isWanted(m) && isLost(m) && isNamed(m)) : []);
+// what the missing monsters of a spot need, in a fixed order
+const weatherAt = (spot) => Object.keys(WEATHER).filter((w) => openAt(spot).some((m) => m.weather === w));
 const positionOf = (spot) => (spot.area ? spot.area.center : placePosition(spot.place, current));
 
 const spotName = (spot, names = DATA.placeNames.short) => (spot.area ? named(DATA.areaNames, spot.area.menu - 1) : named(names, spot.place.index));
@@ -83,6 +87,7 @@ function pinned(at, monster, SIZE) {
 }
 
 function drawMap() {
+  for (const o of $('weather').options) o.textContent = o.value ? `${glyph(o.value)} ${tr(o.value)}` : tr('anyWeather');
   $('overlay').replaceChildren();
   drawFog(current);
   updateContinents(current, showsAll());
@@ -114,6 +119,7 @@ function drawMap() {
       el('circle', { class: 'dot', r }), ...text);
     const main = marker(at, radius,
       ...(open ? [el('text', { class: 'count', y: 4 }, open)] : []),
+      ...weatherAt(spot).map((w, i) => el('g', { class: `sky ${w}`, transform: `translate(${radius - 1 + i * 13} ${-radius - 1})` }, el('circle', { r: 7 }), el('text', { y: 3.5 }, glyph(w)))),
       ...(label ? [el('text', label, name)] : []));
     return place?.second ? [main, marker(place.second, 6), tunnel(place)] : [main]; // the number is only shown once
   });
@@ -149,6 +155,8 @@ function drawPanel() {
   const row = (m) => {
     const state = status(m);
     const small = h('small', {}, joined(englishName(DATA.names, m.index), homeText(m), tr('level', { n: m.level })));
+    if (m.weather && isMissing(m)) small.append(' ', h('span', { className: 'weather' }, `${glyph(m.weather)} ${tr(m.weather)}`));
+    if (isMissing(m) && !isLost(m) && !showsAll() && !m.homes.every(isKnown)) small.append(' ', h('span', {}, `(${tr('moreAreas')})`));
     const hint = state === 'maybe' ? 'maybe' : isMissable(m) && !['scanned', 'missed'].includes(state) ? 'missable' : '';
     if (hint) small.append(' ', h('span', { className: 'missable' }, tr(hint)));
     // the isle itself is a late discovery
@@ -217,15 +225,16 @@ function tooltip(target) {
   const open = openAt(spot);
   const list = current ? open : spot.monsters.filter(isWanted);
   const name = spotName(spot, DATA.placeNames.full);
-  const names = `${list.slice(0, 6).map(monsterName).join(', ')}${list.length > 6 ? ' …' : ''}`;
+  const names = `${list.slice(0, 6).map((m) => monsterName(m) + (m.weather ? ` (${tr(m.weather)})` : '')).join(', ')}${list.length > 6 ? ' …' : ''}`;
   const nothing = spot.monsters.some(isWanted) && !spot.monsters.some((m) => isWanted(m) && isMissing(m)) && tr('full');
   if (!current) return [name, names];
   const lost = lostAt(spot).length;
   return [name, joined(!isKnownSpot(spot) && tr('notyet'), list.length ? `${tr('missing')}: ${names}` : nothing, lost > 0 && `${tr('missed')}: ${lost}`), h('div', { className: 'portraits-row' }, ...list.slice(0, MANY).map(portrait))];
 }
 
+$('weather').append(...['', ...Object.keys(WEATHER)].map((value) => h('option', { value })));
 rememberedCheckbox('show-fog', null, drawMap);
-for (const id of ['only-giganto', 'show-undiscovered']) {
+for (const id of ['only-giganto', 'weather', 'show-undiscovered']) {
   rememberedCheckbox(id, null, () => {
     if (selected && current && !(isWanted(selected) && isNamed(selected))) selected = null;
     if (focus && !isKnownSpot(focus) && !showsAll()) focus = null;

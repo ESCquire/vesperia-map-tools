@@ -33,6 +33,16 @@ body:not(.portraits) #tip .portraits-row { display: none; }
 .chip.unseen { background: #5d5347; }
 #list .group { padding: 12px 8px 4px; font-size: 13px; font-weight: 600; color: var(--dim); }
 #list .group.groupNow { color: #ff9d7a; }
+#weather { padding: 2px 6px; font-size: 13px; }
+.sky circle { fill: #23407a; stroke: #fff; stroke-width: 1.2; }
+.sky.sun circle { fill: #e0721c; }
+.sky.rain circle { fill: #2f74d0; }
+.sky.snow circle { fill: #e8f6ff; stroke: #2b5876; }
+.sky.wind circle { fill: #1f8a7a; }
+.sky.clouds circle { fill: #75808c; }
+#overlay .marker .sky.snow text { fill: #1d4a68; }
+#overlay .marker .sky text { fill: #fff; stroke: none; font-size: 10px; text-anchor: middle; }
+#list .weather { color: #9cc4ff; }
 #list .rematch { color: #8fd3a8; }
 #counts { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-bottom: 6px; font-size: 13px; }
 #counts i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }

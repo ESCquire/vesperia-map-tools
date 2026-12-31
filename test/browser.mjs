@@ -123,6 +123,17 @@ try {
       // a monster with several homes marks all of them and is listed at each; no area is without monsters
       const treant = await page.evaluate("(() => { const m = ALL.find((x) => DATA.names.en[x.index] === 'Treant'); select(m, true); const r = [m.spots.length, document.querySelectorAll('.area.focus').length, m.spots.every((s) => s.monsters.includes(m)), AREA_SPOTS.every((s) => s.monsters.length > 0)]; select(null); return r; })()");
       assert.deepEqual(treant, [9, 9, true, true]);
+      // with only one of its areas explored, a monster is listed, but the rest is neither named nor counted
+      const partly = await page.evaluate("(() => { const m = ALL.find((x) => DATA.names.en[x.index] === 'Treant'); current.scanned.delete(m.id); const fog = current.fog; current.fog = [...Array(1024).keys()].filter((i) => i !== spotByKey['area-28'].cells[0]); setTab('missing'); const row = document.querySelector(`#list button[data-index='${m.index}']`).innerText; const r = [row, /\\+\\d/.test(row)]; current.fog = fog; current.scanned.add(m.id); draw(); return r; })()");
+      assert.match(partly[0], /more areas not discovered yet/);
+      assert.equal(partly[1], false);
+      assert.match(await page.evaluate("document.querySelector(`#list button[data-index='${ALL.find((x) => DATA.names.en[x.index] === 'Rosa Gigantia').index}']`).innerText"), /in wind/);
+      // the weather filter works on the list and the map
+      await page.evaluate("$('weather').value = 'snow'; $('weather').onchange()");
+      const snow = await page.evaluate("[$('info').querySelector('.big').textContent, document.querySelectorAll('.sky').length, [...document.querySelectorAll('.sky text')].every((e) => e.textContent.startsWith('❄')), document.querySelectorAll('#list button').length, document.querySelectorAll('#list .weather').length]");
+      assert.match(snow[0], /of 7$/);
+      assert.ok(snow[1] > 0 && snow[2] && snow[3] > 0 && snow[3] === snow[4], String(snow));
+      await page.evaluate("$('weather').value = ''; $('weather').onchange()");
       assert.equal(await page.evaluate(rows), named);
       await page.evaluate("$('only-giganto').click()");
       assert.match(await page.evaluate(text('info')), /of 11 /);

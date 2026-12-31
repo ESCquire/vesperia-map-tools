@@ -151,6 +151,15 @@
     "lostHelp": "Secondo le guide, questi si possono esaminare solo in un New Game Plus. Per farlo bisogna mantenere il Bestiario nel Negozio dei gradi.",
     "hiddenMiss": "{m} dei quali perdibili",
     "art": "Mappa e ritratti",
-    "mapOnly": "mappa caricata, ritratti mancanti"
+    "mapOnly": "mappa caricata, ritratti mancanti",
+    "sun": "con il sole",
+    "rain": "con la pioggia",
+    "snow": "con la neve",
+    "wind": "con il vento",
+    "night": "di notte",
+    "clouds": "con le nuvole",
+    "moreAreas": "altre zone ancora da scoprire",
+    "anyWeather": "qualsiasi tempo",
+    "weather": "Meteo"
   }
 }
