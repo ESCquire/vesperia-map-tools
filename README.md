@@ -13,7 +13,13 @@ Which of the 89 save points for the achievement "Back Up Plan" you have used, wh
 be missed. What can still be missed comes first, what is gone is marked. No spoilers: whatever comes later stays hidden
 until you ask for it.
 
-Both run directly in the browser and are available in the 11 languages of the game. There is also a
+### ▶ [Monster Book Viewer](https://escquire.github.io/vesperia-map-tools/monsterbook-viewer.html)
+
+Which of the 481 monsters for the achievement "Monster Nerd" you still have to examine with a Magic Lens, and where they
+live. Click a place to see only its monsters, or limit everything to the 11 Giganto Monsters. Places you have not
+discovered and fights that would give away the story stay hidden until you ask for them.
+
+All of them run directly in the browser and are available in the 11 languages of the game. There is also a
 [guide on Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3867430264) with screenshots, where you can leave comments.
 
 ## How to use them
@@ -22,9 +28,9 @@ Both run directly in the browser and are available in the 11 languages of the ga
 2. Drop one or more save files on the page. You find them in your Steam folder under
    `userdata\<your Steam ID>\738540\remote`. The files are numbered from 0, the game counts from 1: `TLSaveData0_00` is
    save 1.
-3. If you like, add the illustrated world map from your own copy of the game: in Steam, right-click the game, then
+3. If you like, add the illustrated world map and the monster portraits from your own copy of the game: in Steam, right-click the game, then
    *Manage* and *Browse local files*, and choose `Data64\UI.svo` on the page. The browser reads only a small part of
-   this large file and remembers the map for your next visit.
+   this large file and remembers the pictures for your next visit.
 
 **Your files stay on your computer.** Nothing is uploaded, and the pages are not even allowed to connect to other
 servers. To use them offline, save a page with Ctrl+S.
@@ -32,6 +38,7 @@ servers. To use them offline, save a page with Ctrl+S.
 ## Known limits
 
 - Only saves of the PC version can be read.
+- The Monster Book names one location per monster, some also appear elsewhere. Which monsters can be missed is not shown.
 - The Heracles is not shown while it is under way in the story.
 
 ## Development
@@ -41,15 +48,15 @@ You need Node.js 22 or newer, there is nothing to install.
 ```
 npm run build          # writes the finished pages to dist/
 npm test               # parser, data and texts
-npm run test:browser   # both pages in a headless Edge or Chrome
+npm run test:browser   # all pages in a headless Edge or Chrome
 ```
 
 | Folder | Content |
 |---|---|
 | `src/shared/` | save parser, map import, map view, page frame, styles |
-| `src/dogmap/`, `src/savepoints/` | what is specific to each tool |
+| `src/dogmap/`, `src/savepoints/`, `src/monsters/` | what is specific to each tool |
 | `src/i18n/` | texts, one file per language |
-| `data/` | areas, places, names and save points |
+| `data/` | areas, places, names, save points and monsters |
 | `docs/` | [what is known about the save format](docs/save-format.md) |
 | `test/` | tests, including a generator for fake save files |
 

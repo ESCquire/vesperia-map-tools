@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { buildPage, buildStartPage } from '../build.mjs';
+import { buildPage, buildStartPage, PAGES } from '../build.mjs';
 
 const json = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'));
 const LANGUAGES = readdirSync(new URL('../src/i18n', import.meta.url)).map((f) => f.slice(0, -5)).sort();
@@ -75,6 +75,24 @@ test('only names that are needed are included', () => {
   assert.ok(lists.every((names) => Object.values(names).flat().every((name) => name.length < 80)));
 });
 
+test('the Monster Book has 481 entries at known locations, 11 of them Giganto Monsters', () => {
+  const { monsters, names, sites, siteNames } = json('data/monsters.json');
+  const { places } = json('data/places.json');
+  const known = new Set([...places.map((p) => p.id), ...json('data/areas.json').areas.map((a) => a.index + 41), ...sites.map((s) => s.id)]);
+  assert.equal(new Set(monsters.map((m) => m.id)).size, 481);
+  assert.equal(monsters.filter((m) => m.giganto).length, 11);
+  for (const m of monsters) {
+    assert.ok(known.has(m.at), `unknown location ${m.at}`);
+    assert.ok(m.id > 0 && m.id < 576 && m.icon > 0 && m.icon < 372 && m.level > 0, `monster ${m.id}`);
+  }
+  for (const site of sites) assert.ok(site.places.length && site.places.every((key) => places.some((p) => p.key === key)));
+  for (const code of LANGUAGES) {
+    assert.equal(names[code].length, 481, code);
+    assert.ok(names.en.every((name) => name && name.length < 80));
+    assert.equal(siteNames[code].filter(Boolean).length, sites.length, code);
+  }
+});
+
 test('all languages have the same texts and placeholders', () => {
   const english = json('src/i18n/en.json');
   const placeholders = (s) => (s.match(/\{\w\}/g) ?? []).sort().join();
@@ -99,15 +117,15 @@ test('the start page has an icon and loads nothing', () => {
 });
 
 test('the pages are self-contained and ship no artwork', () => {
-  for (const page of ['dogmap', 'savepoints']) {
+  for (const page of PAGES) {
     const { html } = buildPage(page);
     assert.doesNotMatch(html, /\{\{\w+\}\}/);
     assert.match(html, /Content-Security-Policy" content="default-src 'none'/); // no connections to any server
     assert.match(html, /not affiliated with or endorsed by Bandai Namco/);
     assertOnlyOwnIcon(html);
-    // the only addresses are the two links in the footer, nothing is loaded from them
+    // the only addresses are the links in the footer, nothing is loaded from them
     const links = /<a href="https:\/\/(github\.com\/ESCquire|escquire\.github\.io)\/vesperia-map-tools[^"]*" target="_blank" rel="noopener">/g;
-    assert.equal(html.match(links).length, 2);
+    assert.equal(html.match(links).length, PAGES.length);
     assert.doesNotMatch(html.replace(links, ''), /https?:\/\/(?!www\.w3\.org)/);
   }
 });

@@ -122,5 +122,25 @@
     "groupLost": "Missed",
     "gone": "only missed ones left",
     "afterFinal": "after the final battle"
+  },
+  "monsters": {
+    "book": "Monster Book",
+    "giganto": "only Giganto Monsters",
+    "own": "{p} examined",
+    "complete": "Every monster has been examined!",
+    "left": "Still to examine: {n} met before, {m} never met",
+    "all": "All 481",
+    "scanned": "Examined",
+    "seen": "Met",
+    "unseen": "Not met",
+    "full": "complete",
+    "part": "something missing",
+    "none": "No monsters left here.",
+    "hiddenN": "{n} more, hidden to avoid spoilers",
+    "groupSeen": "Met, but not examined",
+    "groupNew": "Never met",
+    "everywhere": "Show all places",
+    "about": "Achievement: Monster Nerd. It is not enough to meet a monster, each one has to be examined with a Magic Lens. The game names one location per monster; some also appear elsewhere.",
+    "arthint": "Optional: loads the world map and the monster portraits from your own copy of the game. In Steam, right-click the game → Manage → Browse local files, then pick {f}. You only need to do this once."
   }
 }

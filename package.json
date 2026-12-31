@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "license": "MIT",
-  "description": "Browser tools for Tales of Vesperia: Definitive Edition saves: Dog Map and save point viewer",
+  "description": "Browser tools for Tales of Vesperia: Definitive Edition saves: Dog Map, save point and Monster Book viewer",
   "type": "module",
   "engines": { "node": ">=22" },
   "scripts": {

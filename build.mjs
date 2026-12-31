@@ -45,7 +45,7 @@ function pageData(page) {
   const { areas, names: areaNames } = readJson('data/areas.json');
   const { places, names: placeNames, continents } = readJson('data/places.json');
   const { points, labels } = readJson('data/savepoints.json');
-  const kept = places.map((p, i) => i).filter((i) => page === 'savepoints' || !places[i].only);
+  const kept = places.map((p, i) => i).filter((i) => places[i].notOn !== page);
   const data = {
     places: kept.map((i) => places[i]),
     placeNames: { full: pick(placeNames.full, kept), short: pick(placeNames.short, kept) },
@@ -54,20 +54,20 @@ function pageData(page) {
     labels,
   };
   if (page === 'dogmap') return { ...data, areas };
+  if (page === 'monsters') return { ...data, areas, ...readJson('data/monsters.json') };
   return { ...data, savePoints: points, outlines: areas.map((a) => a.path) };
 }
 
-// `page` is one of the two tools, each page links to the other one.
-const PAGES = ['dogmap', 'savepoints'];
+// `page` is one of the tools, each page links to the other ones.
+export const PAGES = ['dogmap', 'savepoints', 'monsters'];
 export function buildPage(page) {
   const { title, description, subtitle, output } = readJson('src', page, 'page.json');
-  const other = readJson('src', PAGES.find((p) => p !== page), 'page.json');
+  const others = PAGES.filter((p) => p !== page).map((p) => readJson('src', p, 'page.json'));
   const data = JSON.stringify({ I18N: texts(page), DATA: pageData(page) }).replaceAll('</', '<\\/');
   const slots = {
     title,
     description,
-    otherTitle: other.title,
-    otherPage: other.output,
+    others: others.map((o) => `<a href="https://escquire.github.io/vesperia-map-tools/${o.output}" target="_blank" rel="noopener">${o.title}</a>`).join(' · '),
     icon: icon('src', page, 'icon.svg'),
     subtitle: subtitle ? `<span data-text="${subtitle}"></span> · ` : '',
     styles: `${read('src/shared/base.css')}\n${read('src', page, 'style.css')}`.trim(),

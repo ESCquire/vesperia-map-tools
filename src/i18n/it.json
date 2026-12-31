@@ -122,5 +122,25 @@
     "groupLost": "Persi",
     "gone": "restano solo quelli persi",
     "afterFinal": "dopo la battaglia finale"
+  },
+  "monsters": {
+    "book": "Bestiario",
+    "giganto": "solo Megalomostri",
+    "own": "{p} esaminati",
+    "complete": "Tutti i mostri sono stati esaminati!",
+    "left": "Da esaminare: {n} già incontrati, {m} mai incontrati",
+    "all": "Tutti e 481",
+    "scanned": "Esaminato",
+    "seen": "Incontrato",
+    "unseen": "Mai visto",
+    "full": "completo",
+    "part": "manca qualcosa",
+    "none": "Qui non mancano altri mostri.",
+    "hiddenN": "Altri {n}, nascosti per evitare spoiler",
+    "groupSeen": "Incontrati ma non esaminati",
+    "groupNew": "Mai incontrati",
+    "everywhere": "Mostra tutti i luoghi",
+    "about": "Obiettivo: Monster Nerd. Incontrare un mostro non basta, ognuno va esaminato con una Lente magica. Il gioco indica un solo luogo per mostro; alcuni compaiono anche altrove.",
+    "arthint": "Facoltativo: carica la mappa del mondo e i ritratti dei mostri dalla tua copia del gioco. In Steam, clic destro sul gioco → Gestisci → Sfoglia i file locali, poi scegli {f}. Basta farlo una volta."
   }
 }

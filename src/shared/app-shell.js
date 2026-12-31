@@ -1,4 +1,4 @@
-// Everything around the map that both pages share: loading saves, switching between them, tabs and language.
+// Everything around the map that all pages share: loading saves, switching between them, tabs and language.
 import { $, h, joined } from './dom.js';
 import { formatDate, lang, LANGS, preferredLanguage, remember, setLang, tr, trCode } from './i18n.js';
 import { drawContinents, importArtwork, initMap, onRedraw, placeOfMap, PLACES, refreshArtworkStatus } from './map-view.js';

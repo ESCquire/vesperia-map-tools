@@ -11,8 +11,8 @@ export const LAYERS = [
   ['zaude', 15, 896, 896, 256, 38],
 ];
 
-// UI.svo is an FPS4 archive (big endian). Only the header, the file table and WORLDMAP.TXV are read.
-export async function readMapTextures(file) {
+// UI.svo is an FPS4 archive (big endian). Only the header, the file table and the wanted files are read.
+export async function readArchive(file, wanted) {
   const read = async (offset, size) => new DataView(await file.slice(offset, offset + size).arrayBuffer());
   const header = await read(0, 0x1c);
   if (header.byteLength < 0x1c || header.getUint32(0) !== 0x46505334) throw Error('eSvo');
@@ -24,8 +24,8 @@ export async function readMapTextures(file) {
 
   const table = await read(tableAt, count * entrySize);
   const unit = firstFile / table.getUint32(0); // file positions are stored in units, not bytes
-  let hit = null;
-  for (let i = 0; i < count - 1 && !hit; i++) {
+  const found = {};
+  for (let i = 0; i < count - 1; i++) {
     const entry = i * entrySize;
     let name = '';
     for (let k = 0; k < 32; k++) {
@@ -33,12 +33,15 @@ export async function readMapTextures(file) {
       if (!c) break;
       name += String.fromCharCode(c);
     }
-    if (name === 'WORLDMAP.TXV') hit = [table.getUint32(entry) * unit, table.getUint32(entry + 8)];
+    if (wanted.includes(name)) found[name] = await read(table.getUint32(entry) * unit, table.getUint32(entry + 8));
   }
-  if (!hit) throw Error('eNoMap');
+  return found;
+}
+
+export function readMapTextures(data) {
+  if (!data) throw Error('eNoMap');
 
   // The file is a sequence of DDS textures in BC7 (DXGI format 98), each preceded by 4 bytes.
-  const data = await read(...hit);
   const textures = [];
   for (let p = 4; p + 148 <= data.byteLength && data.getUint32(p) === 0x44445320; ) {
     const height = data.getUint32(p + 12, true);
@@ -105,7 +108,7 @@ void main() { color = texelFetch(image, ivec2(gl_FragCoord.x, height - gl_FragCo
   return images;
 }
 
-// The decoded layers are kept in IndexedDB, shared by both tools.
+// The decoded images are kept in IndexedDB, shared by all tools.
 export const mapStore = (mode, action) => new Promise((ok, fail) => {
   const open = indexedDB.open('vesperia-map-tools', 1);
   open.onupgradeneeded = () => open.result.createObjectStore('kv');

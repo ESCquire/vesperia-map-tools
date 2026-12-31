@@ -40,7 +40,7 @@
     {"key": "ghost-ship", "id": 17, "nameId": 330216, "kind": "dungeon", "x": null, "y": null, "maps": ["aph", "ape"], "moving": "ghostShip"},
     {"key": "heracles", "id": 27, "nameId": 330280, "kind": "dungeon", "x": null, "y": null, "maps": ["how"], "moving": [{"from": 1000000, "until": 2300999, "x": 634.6, "y": 368.6}, {"from": 2330000, "until": 2350999, "x": 462.8, "y": 565.1}, {"from": 3000000, "until": 9999999, "x": 695.0, "y": 416.0}]},
     {"key": "labyrinth-of-memories", "id": 22, "nameId": 330368, "kind": "dungeon", "x": 177.5, "y": 251.9, "maps": ["za", "zb"]},
-    {"key": "necropolis", "id": 124, "nameId": 330376, "kind": "dungeon", "x": 498.8, "y": 415.8, "maps": ["xtm", "xtc"], "only": "savepoints"}
+    {"key": "necropolis", "id": 124, "nameId": 330376, "kind": "dungeon", "x": 498.8, "y": 415.8, "maps": ["xtm", "xtc"], "notOn": "dogmap"}
   ],
   "names": {
     "full": {

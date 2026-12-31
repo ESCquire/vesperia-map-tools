@@ -122,5 +122,25 @@
     "groupLost": "Perdidos",
     "gone": "solo quedan perdidos",
     "afterFinal": "tras la batalla final"
+  },
+  "monsters": {
+    "book": "Libro de monstruos",
+    "giganto": "solo Gigantomonstruos",
+    "own": "{p} examinados",
+    "complete": "¡Todos los monstruos examinados!",
+    "left": "Por examinar: {n} ya encontrados, {m} nunca encontrados",
+    "all": "Los 481",
+    "scanned": "Examinado",
+    "seen": "Encontrado",
+    "unseen": "Nunca visto",
+    "full": "completo",
+    "part": "falta algo",
+    "none": "Aquí no faltan más monstruos.",
+    "hiddenN": "{n} más, ocultos para evitar spoilers",
+    "groupSeen": "Encontrados, pero sin examinar",
+    "groupNew": "Nunca encontrados",
+    "everywhere": "Mostrar todos los lugares",
+    "about": "Logro: Monster Nerd. No basta con encontrar un monstruo, hay que examinarlos todos con un Lente mágico. El juego indica un solo lugar por monstruo; algunos aparecen también en otros.",
+    "arthint": "Opcional: carga el mapa del mundo y los retratos de los monstruos desde tu propia copia del juego. En Steam, haz clic derecho en el juego → Administrar → Ver archivos locales y elige {f}. Solo hace falta una vez."
   }
 }

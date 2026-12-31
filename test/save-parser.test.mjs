@@ -4,6 +4,8 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { parseSave } from '../src/shared/save-parser.js';
 import { statusOf } from '../src/savepoints/status.js';
+import { isSecret, statusOf as monsterStatus } from '../src/monsters/status.js';
+import { decodeBc1, portraitAt } from '../src/shared/portraits.js';
 import { cellsOf, isExplored } from '../src/shared/explored.js';
 import { fakeSave } from './fake-save.mjs';
 
@@ -30,6 +32,25 @@ test('reads the story counter and the moving places', () => {
   const save = parseSave(fakeSave({ story: 3650050, ghostShip: [-7512, -2856], myorzo: [36860, 30110] }).buffer);
   assert.equal(save.story, 3650050);
   assert.deepEqual([save.ghostShip, save.myorzo], [[-7512, -2856], [36860, 30110]]);
+});
+
+test('reads the Monster Book and hides what would be a spoiler', () => {
+  const save = parseSave(fakeSave({ scanned: [10, 547], seen: [10, 247, 547], story: 2000000 }).buffer);
+  assert.deepEqual([[...save.scanned], [...save.seen]], [[10, 547], [10, 247, 547]]);
+  assert.deepEqual([10, 247, 11].map((id) => monsterStatus({ id }, save)), ['scanned', 'seen', 'unseen']);
+  assert.equal(isSecret({ id: 11 }, save, true), false);
+  assert.equal(isSecret({ id: 11 }, save, false), true); // unknown location
+  assert.equal(isSecret({ id: 247 }, save, false), false); // already met
+  assert.equal(isSecret({ id: 11, story: true }, save, true), true);
+  assert.equal(isSecret({ id: 11, story: true }, { ...save, story: 3000000 }, true), false);
+});
+
+test('decodes the texture with the portraits', () => {
+  // red and blue, then one pixel each of: first color, second color, two thirds red, one third red
+  const block = new DataView(new Uint8Array([0x00, 0xf8, 0x1f, 0x00, 0b11100100, 0, 0, 0]).buffer);
+  const pixels = decodeBc1(block, 4, 4);
+  assert.deepEqual([0, 4, 8, 12].map((i) => [...pixels.slice(i, i + 4)]), [[255, 0, 0, 255], [0, 0, 255, 255], [170, 0, 85, 255], [85, 0, 170, 255]]);
+  assert.deepEqual([portraitAt(0), portraitAt(246)], [[4, 4], [604, 1204]]);
 });
 
 test('reads the scenes of the Dog Map quest', () => {
@@ -80,6 +101,7 @@ test('reads real saves', { skip: !folder && 'set VESPERIA_SAVES to a folder with
     const save = parseSave(data.buffer.slice(data.byteOffset, data.byteOffset + data.length));
     assert.equal(save.areas[0], 0, file);
     assert.match(save.map, /^[a-z]/, file);
+    assert.ok([...save.scanned].every((id) => save.seen.has(id)), `${file}: examined without having met it`);
     // whoever has used a point was there before it was gone, so nothing used may count as still to come
     for (const point of points) if (save.savePoints[point.index] && !point.closed) assert.notEqual(statusOf(point, { ...save, savePoints: [] }, (key) => ids[key]), 'later', `${file}: save point ${point.index}`);
   }

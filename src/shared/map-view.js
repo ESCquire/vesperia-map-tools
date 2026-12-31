@@ -2,7 +2,8 @@
 import { $, el } from './dom.js';
 import { isExplored } from './explored.js';
 import { recall, remember, tr } from './i18n.js';
-import { decodeMapLayers, LAYERS, mapStore, readMapTextures } from './map-texture.js';
+import { decodeMapLayers, LAYERS, mapStore, readArchive, readMapTextures } from './map-texture.js';
+import { decodePortraits } from './portraits.js';
 import { DATA } from './page-data.js';
 
 export const toMap = ([x, z]) => [(x + 50000) / 100, (40000 - z) / 100];
@@ -95,6 +96,7 @@ export class LabelPlacer {
 // ---- artwork ----
 let hasArtwork = false;
 let artworkStatus = '';
+export let portraits = ''; // address of the image with all monster portraits
 export function refreshArtworkStatus(key = artworkStatus) {
   artworkStatus = key;
   $('mapstate').textContent = key ? tr(key) : '';
@@ -103,6 +105,10 @@ function setArtwork(images, status = '') {
   for (const e of $('artwork').children) URL.revokeObjectURL(e.getAttribute('href'));
   $('artwork').replaceChildren();
   hasArtwork = !!images;
+  URL.revokeObjectURL(portraits);
+  portraits = images?.portraits ? URL.createObjectURL(images.portraits) : '';
+  document.body.classList.toggle('portraits', !!portraits);
+  document.body.style.setProperty('--portraits', portraits ? `url("${portraits}")` : 'none');
   if (images) {
     LAYERS.forEach(([name, , x, y, size], index) => {
       if (!images[name]) return;
@@ -114,7 +120,9 @@ function setArtwork(images, status = '') {
   }
   $('continents').style.display = images ? 'none' : '';
   $('mapdel').hidden = !images;
-  $('maphint').style.display = $('mapbtn').style.display = images ? 'none' : '';
+  // a map stored before there was a Monster Book Viewer has no portraits yet
+  const complete = images && (portraits || !DATA.monsters);
+  $('maphint').style.display = $('mapbtn').style.display = complete ? 'none' : '';
   refreshArtworkStatus(status);
   redraw();
 }
@@ -129,7 +137,10 @@ export async function importArtwork(file) {
   $('msg').textContent = '';
   refreshArtworkStatus('reading');
   try {
-    const images = await decodeMapLayers(await readMapTextures(file));
+    const files = await readArchive(file, ['WORLDMAP.TXV', 'ICONMONS.TXV']);
+    const images = await decodeMapLayers(readMapTextures(files['WORLDMAP.TXV']));
+    const monsters = await decodePortraits(files['ICONMONS.TXV']);
+    if (monsters) images.portraits = monsters;
     let status = 'stored';
     try { await mapStore('readwrite', (s) => s.put(images, 'layers')); } catch { status = 'session'; }
     setArtwork(images, status);
@@ -161,7 +172,7 @@ export function updateContinents(save, showAll) {
 }
 
 // ---- input ----
-// tooltip(target) returns [title, details] or null; click(target) is called for clicks that are no drags.
+// tooltip(target) returns [title, details, more elements] or null; click(target) is called for clicks that are no drags.
 export function initMap({ tooltip, click, reset }) {
   const svg = $('svg');
   const toUser = (e) => {
@@ -211,10 +222,10 @@ export function initMap({ tooltip, click, reset }) {
 function showTooltip(content, e) {
   const tip = $('tip');
   if (!content) { tip.style.display = 'none'; return; }
-  const [title, details] = content;
+  const [title, details, ...more] = content;
   const small = document.createElement('small');
   small.textContent = details;
-  tip.replaceChildren(title, ...(details ? [document.createElement('br'), small] : []));
+  tip.replaceChildren(title, ...(details ? [document.createElement('br'), small] : []), ...more);
   tip.style.display = 'block';
   const r = $('map').getBoundingClientRect();
   tip.style.left = `${Math.min(e.clientX - r.left + 14, r.width - tip.offsetWidth - 8)}px`;

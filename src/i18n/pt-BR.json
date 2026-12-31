@@ -122,5 +122,25 @@
     "groupLost": "Perdidos",
     "gone": "só restam perdidos",
     "afterFinal": "após a batalha final"
+  },
+  "monsters": {
+    "book": "Livro de Monstros",
+    "giganto": "só Gigamonstros",
+    "own": "{p} examinados",
+    "complete": "Todos os monstros foram examinados!",
+    "left": "A examinar: {n} já encontrados, {m} nunca encontrados",
+    "all": "Todos os 481",
+    "scanned": "Examinado",
+    "seen": "Encontrado",
+    "unseen": "Nunca visto",
+    "full": "completo",
+    "part": "falta algo",
+    "none": "Não faltam mais monstros aqui.",
+    "hiddenN": "Mais {n}, ocultos para evitar spoilers",
+    "groupSeen": "Encontrados, mas não examinados",
+    "groupNew": "Nunca encontrados",
+    "everywhere": "Mostrar todos os lugares",
+    "about": "Conquista: Monster Nerd. Não basta encontrar um monstro, cada um precisa ser examinado com uma Lente Mágica. O jogo indica um só lugar por monstro; alguns também aparecem em outros.",
+    "arthint": "Opcional: carrega o mapa-múndi e os retratos dos monstros da sua própria cópia do jogo. No Steam, clique com o botão direito no jogo → Gerenciar → Explorar arquivos locais e escolha {f}. Só é preciso fazer isso uma vez."
   }
 }

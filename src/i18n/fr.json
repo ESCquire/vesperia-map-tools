@@ -122,5 +122,25 @@
     "groupLost": "Manqués",
     "gone": "seulement des manqués",
     "afterFinal": "après le combat final"
+  },
+  "monsters": {
+    "book": "Livre des monstres",
+    "giganto": "monstres Giganto uniquement",
+    "own": "{p} examinés",
+    "complete": "Tous les monstres ont été examinés !",
+    "left": "À examiner : {n} déjà rencontrés, {m} jamais rencontrés",
+    "all": "Les 481",
+    "scanned": "Examiné",
+    "seen": "Rencontré",
+    "unseen": "Jamais vu",
+    "full": "complet",
+    "part": "incomplet",
+    "none": "Plus aucun monstre manquant ici.",
+    "hiddenN": "{n} de plus, masqués pour éviter les spoilers",
+    "groupSeen": "Rencontrés, mais pas examinés",
+    "groupNew": "Jamais rencontrés",
+    "everywhere": "Afficher tous les lieux",
+    "about": "Succès : Monster Nerd. Rencontrer un monstre ne suffit pas, il faut examiner chacun avec une Loupe magique. Le jeu indique un seul lieu par monstre ; certains apparaissent aussi ailleurs.",
+    "arthint": "Facultatif : charge la carte du monde et les portraits des monstres depuis votre propre jeu. Dans Steam, clic droit sur le jeu → Gérer → Parcourir les fichiers locaux, puis choisissez {f}. Une seule fois suffit."
   }
 }

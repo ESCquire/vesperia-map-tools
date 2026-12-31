@@ -122,5 +122,25 @@
     "groupLost": "Verpasst",
     "gone": "nur noch Verpasstes",
     "afterFinal": "nach dem Endkampf"
+  },
+  "monsters": {
+    "book": "Buch der Monster",
+    "giganto": "nur Giganto-Monster",
+    "own": "{p} untersucht",
+    "complete": "Alle Monster sind untersucht!",
+    "left": "Noch zu untersuchen: {n} schon getroffen, {m} nie getroffen",
+    "all": "Alle 481",
+    "scanned": "Untersucht",
+    "seen": "Getroffen",
+    "unseen": "Nie getroffen",
+    "full": "vollständig",
+    "part": "hier fehlt etwas",
+    "none": "Hier fehlen keine Monster mehr.",
+    "hiddenN": "{n} weitere, wegen Spoilern ausgeblendet",
+    "groupSeen": "Getroffen, aber nicht untersucht",
+    "groupNew": "Nie getroffen",
+    "everywhere": "Alle Orte zeigen",
+    "about": "Auszeichnung: „Monster Nerd“. Es genügt nicht, ein Monster zu treffen, jedes muss mit dem Magischen Auge untersucht werden. Das Spiel nennt einen Ort je Monster, manche kommen auch anderswo vor.",
+    "arthint": "Optional: lädt die Weltkarte und die Monsterporträts aus deinem eigenen Spiel. In Steam: Rechtsklick auf das Spiel → Verwalten → Lokale Dateien durchsuchen, dann {f} auswählen. Das ist nur einmal nötig."
   }
 }

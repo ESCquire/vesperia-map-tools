@@ -39,6 +39,8 @@ Each table entry has 0x20 bytes and begins with name offset, data offset and siz
 | `SavePoint` | 0x000 | used save points, one byte each, 89 in total | high |
 | `PARTY_DATA` | 0x038 | item counts, uint32 per item ID | high |
 | `PARTY_DATA` | 0x3038 | items ever owned, one bit per item ID | high |
+| `PARTY_DATA` | 0x4588 | monsters examined with a Magic Lens, one bit per monster ID, 0x48 bytes | high |
+| `PARTY_DATA` | 0x4738 | monsters met, same layout | high |
 | `PARTY_DATA` | 0x47BC | discovered locations, one bit per location ID | high |
 | `Scenario` | 0x004 | position of the party on the current map, 3 floats. World coordinates if the game was saved on the field, the map is then called `field` | high |
 | `Scenario` | 0x040 | name of the current map, text | high |
@@ -69,6 +71,18 @@ Friendship Fur Ball (ID 1529).
 The bits, their order and the places come from the saves and the map scripts, 50 % and 85 % from the debug menu of the
 game. The last scene in Zaphias needs 95 % of the areas. This was confirmed in a playthrough: two
 more areas brought the scene, the saves show 70 of 75 before and 73 after it.
+
+### Monster Book
+
+`data/monsters.json` lists the 481 entries in the order of the book. `at` is the location ID the game gives for the monster:
+a place, a field area (index in the Dog Map plus 41) or one of `sites`, which belong to other places on the map. According
+to guides, the achievement needs every entry examined, meeting the monsters is not enough.
+
+| Field | Meaning |
+|---|---|
+| `icon` | number of the portrait, see below |
+| `giganto` | one of the 11 Giganto Monsters, listed by hand because the game has no flag for them |
+| `story` | the name would give away the story, hidden until progress 3000000 |
 
 ### Moving places
 
@@ -116,6 +130,11 @@ others lie on top of it. Positions are in pixels of that map.
 | 16 | 32, 48 | Nam Cobanda Isle |
 
 The tools use 0, 4, 8, 14, 15 and 16.
+
+## Monster portraits
+
+`UI.svo` contains `ICONMONS.TXV`: 4 bytes, then one DDS texture in BC1 (DXT1) with 2048 x 2048 pixels. It holds 372
+portraits of 88 x 88 pixels in a grid of 100 pixels, 20 per row, with a margin of 4. The number is counted row by row from 0.
 
 ## Open questions
 

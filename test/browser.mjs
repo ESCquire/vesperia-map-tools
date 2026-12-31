@@ -1,7 +1,8 @@
 // End-to-end test in a headless Edge or Chrome: npm run test:browser
+// One page only: node test/browser.mjs monsterbook
 // Optional: VESPERIA_DIR (game folder) also tests the import of the real UI.svo.
 import assert from 'node:assert/strict';
-import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { launch } from './browser-driver.mjs';
@@ -10,9 +11,10 @@ import { fakeSave } from './fake-save.mjs';
 const folder = mkdtempSync(join(tmpdir(), 'vesperia-saves-'));
 const put = (name, data) => { const path = join(folder, name); writeFileSync(path, data); return path; };
 const everyArea = (state) => Object.fromEntries([...Array(75).keys()].map((i) => [i + 1, state]));
+const MONSTERS = JSON.parse(readFileSync(new URL('../data/monsters.json', import.meta.url), 'utf8')).monsters.map((m) => m.id);
 const files = [
   put('TLSaveData0_00', fakeSave({ time: 1700000000, unexplored: [0, 1, 2] })),
-  put('TLSaveData0_11', fakeSave({ time: 1700003600, areas: { ...everyArea(1), 10: 0, 20: 0, 30: 2 }, savePoints: [...Array(50).keys()], discovered: [1, 3, 8] })),
+  put('TLSaveData0_11', fakeSave({ time: 1700003600, areas: { ...everyArea(1), 10: 0, 20: 0, 30: 2 }, savePoints: [...Array(50).keys()], discovered: [1, 3, 8], scanned: MONSTERS.slice(0, 200), seen: MONSTERS.slice(0, 240) })),
   put('notes.txt', 'not a save'),
 ];
 const wrongArchive = put('OTHER.svo', 'nonsense');
@@ -28,15 +30,16 @@ try {
   for (const [file, expected] of [
     ['dist/dogmap-viewer.html', { big: '72 of 75', rows: 3, all: 75 }],
     ['dist/savepoint-viewer.html', { big: '50 of 89', rows: 39, all: 89 }],
-  ]) {
+    ['dist/monsterbook-viewer.html', { big: '200 of 481', rows: 281, all: 481 }],
+  ].filter(([name]) => name.includes(process.argv[2] ?? ''))) {
     const page = await browser.openPage(file);
     await page.bringToFront();
     await page.evaluate("setLanguage('en')");
 
-    // links to the project and to the other tool, in a new tab so that the loaded save is kept
+    // links to the project and to the other tools, in a new tab so that the loaded save is kept
     assert.deepEqual(await page.evaluate("[...document.querySelectorAll('footer a')].map((a) => [a.href, a.target])"), [
       ['https://github.com/ESCquire/vesperia-map-tools', '_blank'],
-      [`https://escquire.github.io/vesperia-map-tools/${file.includes('dogmap') ? 'savepoint' : 'dogmap'}-viewer.html`, '_blank'],
+      ...['dogmap', 'savepoint', 'monsterbook'].filter((name) => !file.includes(name)).map((name) => [`https://escquire.github.io/vesperia-map-tools/${name}-viewer.html`, '_blank']),
     ]);
 
     // without a save nothing is given away, but the switches work
@@ -93,6 +96,21 @@ try {
       assert.equal(named + hidden, expected.rows);
       assert.doesNotMatch(await page.evaluate("$('list').textContent"), /Tarqaron|Necropolis/);
     }
+    if (file.includes('monster')) {
+      const named = await page.evaluate(rows);
+      const hidden = +(await page.evaluate("$('hidden').textContent")).match(/\d+/)[0];
+      assert.ok(hidden > 0 && named >= 40, `${named} ${hidden}`);
+      assert.equal(named + hidden, expected.rows);
+      assert.doesNotMatch(await page.evaluate("$('list').textContent"), /Tarqaron|Necropolis|Duke/);
+      // a spot on the map limits the list to its monsters, the filter to the Giganto Monsters
+      await page.evaluate("setFocus(spotByKey['zaphias'])");
+      assert.ok(await page.evaluate("[...document.querySelectorAll('#list small')].every((e) => /Zaphias/.test(e.textContent))"));
+      await page.evaluate("$('focus').querySelector('button').click()");
+      assert.equal(await page.evaluate(rows), named);
+      await page.evaluate("$('only-giganto').click()");
+      assert.match(await page.evaluate(text('info')), /of 11 /);
+      await page.evaluate("$('only-giganto').click()");
+    }
     await page.evaluate("$('show-undiscovered').click()");
     assert.equal(await page.evaluate(rows), expected.rows);
     assert.ok(await page.evaluate(shown) > 25);
@@ -111,10 +129,11 @@ try {
     await page.setFiles('#mapfile', [wrongArchive]);
     await page.waitFor("$('msg').textContent.startsWith('OTHER.svo')");
     if (archive && existsSync(archive)) {
-      // both pages share the stored map if the browser gives local files one common storage
+      // all pages share the stored map if the browser gives local files one common storage
       await page.setFiles('#mapfile', [archive]);
       await page.waitFor("/loaded/.test($('mapstate').textContent)");
       assert.equal(await page.evaluate("$('artwork').children.length"), 6);
+      assert.ok(await page.evaluate("portraits.startsWith('blob:')"));
       await page.reload();
       await page.waitFor("$('mapstate').textContent === 'loaded'");
     }

@@ -1,6 +1,7 @@
 // Reads a save file of the PC version (little endian). All offsets are documented in docs/save-format.md.
 export const AREA_COUNT = 75;
 export const SAVE_POINT_COUNT = 89;
+const MONSTER_BYTES = 0x48; // one bit per monster ID
 
 export function parseSave(buffer) {
   const bytes = new Uint8Array(buffer);
@@ -52,6 +53,13 @@ export function parseSave(buffer) {
     for (let id = 1; id < 128; id++) if ((bytes[party.at + 0x47bc + (id >> 3)] >> (id & 7)) & 1) discovered.add(id);
   }
 
+  const idsAt = (offset) => {
+    const ids = new Set();
+    if (!party || party.size < offset + MONSTER_BYTES) return ids;
+    for (let id = 0; id < MONSTER_BYTES * 8; id++) if ((bytes[party.at + offset + (id >> 3)] >> (id & 7)) & 1) ids.add(id);
+    return ids;
+  };
+
   const scenario = blocks.Scenario;
   const map = scenario ? text(scenario.at + 0x40, 16) : '';
   // The lower strata of the Necropolis open after the final battle. It is unknown how the save marks that, being there proves it.
@@ -74,6 +82,8 @@ export function parseSave(buffer) {
     aurnionBuilt: !!scenario && scenario.size > 0x11e0 && bytes[scenario.at + 0x11e0] >> 7 === 1,
     dogScenes,
     discovered,
+    scanned: idsAt(0x4588), // monsters examined with a Magic Lens
+    seen: idsAt(0x4738), // monsters met in battle
     seconds: u32(0x14) / 60,
     time: u32(0x18),
     level: u32(0x24),
