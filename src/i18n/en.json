@@ -167,6 +167,10 @@
     "neverOwned": "never owned",
     "noHits": "No monster found.",
     "noLoot": "leaves nothing behind",
-    "notThere": "no longer there"
+    "notThere": "no longer there",
+    "secret": "Secret mission",
+    "blue": "Blue Fatal Strike",
+    "red": "Red Fatal Strike",
+    "green": "Green Fatal Strike"
   }
 }

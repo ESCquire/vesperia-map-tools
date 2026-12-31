@@ -167,6 +167,10 @@
     "neverOwned": "mai posseduto",
     "noHits": "Nessun mostro trovato.",
     "noLoot": "non lascia nulla",
-    "notThere": "non si incontra più"
+    "notThere": "non si incontra più",
+    "secret": "Missione segreta",
+    "blue": "Colpo fatale blu",
+    "red": "Colpo fatale rosso",
+    "green": "Colpo fatale verde"
   }
 }

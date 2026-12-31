@@ -167,6 +167,10 @@
     "neverOwned": "nunca obtido",
     "noHits": "Nenhum monstro encontrado.",
     "noLoot": "não deixa nada",
-    "notThere": "não aparece mais"
+    "notThere": "não aparece mais",
+    "secret": "Missão Secreta",
+    "blue": "Golpe Fatal azul",
+    "red": "Golpe Fatal vermelho",
+    "green": "Golpe Fatal verde"
   }
 }

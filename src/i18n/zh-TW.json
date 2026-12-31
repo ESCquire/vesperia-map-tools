@@ -167,6 +167,10 @@
     "neverOwned": "從未擁有",
     "noHits": "找不到怪物。",
     "noLoot": "沒有掉落物",
-    "notThere": "已不再出現"
+    "notThere": "已不再出現",
+    "secret": "秘密任務",
+    "blue": "藍色致命強擊",
+    "red": "紅色致命強擊",
+    "green": "綠色致命強擊"
   }
 }

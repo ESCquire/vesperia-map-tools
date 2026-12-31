@@ -83,7 +83,9 @@ to guides, the achievement needs every entry examined, meeting the monsters is n
 |---|---|
 | `also` | further locations with encounters that include the monster |
 | `weather` | weather or time of day the book names for the monster |
-| `drops`, `steal` | pairs of item and chance in percent; the item is a position in `items` and `itemNames` |
+| `drops`, `steal` | pairs of item and chance in percent; the item is a position in `items` and `itemNames`. Drops can have the bonus for a Fatal Strike as a third number |
+| `fatal` | color of the Fatal Strike that gives this bonus |
+| `secret` | reward of the secret mission, as a pair like `steal` |
 | `icon` | number of the portrait, see below |
 | `giganto` | one of the 11 Giganto Monsters, listed by hand because the game has no flag for them |
 | `story` | the name would give away the story, hidden until progress 3000000 |

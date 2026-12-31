@@ -167,6 +167,10 @@
     "neverOwned": "jamais possédé",
     "noHits": "Aucun monstre trouvé.",
     "noLoot": "ne laisse rien",
-    "notThere": "n’apparaît plus"
+    "notThere": "n’apparaît plus",
+    "secret": "Mission secrète",
+    "blue": "Frappe fatale bleue",
+    "red": "Frappe fatale rouge",
+    "green": "Frappe fatale verte"
   }
 }

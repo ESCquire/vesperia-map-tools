@@ -90,9 +90,10 @@ test('the Monster Book has 481 entries at known locations, 11 of them Giganto Mo
   // no part of the world map is without monsters
   for (const a of json('data/areas.json').areas) assert.ok(monsters.some((m) => [m.at, ...(m.also ?? [])].includes(a.index + 41)), `area ${a.index}`);
   const { items, itemNames } = json('data/monsters.json');
-  const used = new Set(monsters.flatMap((m) => [...(m.drops ?? []), ...(m.steal ? [m.steal] : [])]).map(([item, chance]) => { assert.ok(chance > 0 && chance <= 100); return item; }));
+  const used = new Set(monsters.flatMap((m) => [...(m.drops ?? []), ...(m.steal ? [m.steal] : []), ...(m.secret ? [m.secret] : [])]).map(([item, chance]) => { assert.ok(chance > 0 && chance <= 100); return item; }));
   assert.deepEqual(sorted([...used]), range(items.length)); // only items that are needed
   for (const code of LANGUAGES) assert.equal(itemNames[code].length, items.length, code);
+  for (const m of monsters) assert.equal(!!m.fatal, !!m.drops?.some((d) => d[2]), `monster ${m.id}`);
   assert.ok(itemNames.en.every((name) => name && name.length < 80));
   for (const site of sites) assert.ok(site.places.length && site.places.every((key) => places.some((p) => p.key === key)));
   for (const code of LANGUAGES) {

@@ -167,6 +167,10 @@
     "neverOwned": "nie besessen",
     "noHits": "Kein Monster gefunden.",
     "noLoot": "hinterlässt nichts",
-    "notThere": "nicht mehr anzutreffen"
+    "notThere": "nicht mehr anzutreffen",
+    "secret": "Geheimmission",
+    "blue": "Blauer Tödlicher Schlag",
+    "red": "Roter Tödlicher Schlag",
+    "green": "Grüner Tödlicher Schlag"
   }
 }

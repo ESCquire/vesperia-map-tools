@@ -167,6 +167,10 @@
     "neverOwned": "nunca obtenido",
     "noHits": "No se encontró ningún monstruo.",
     "noLoot": "no deja nada",
-    "notThere": "ya no aparece"
+    "notThere": "ya no aparece",
+    "secret": "Misión secreta",
+    "blue": "Ataque mortal azul",
+    "red": "Ataque mortal rojo",
+    "green": "Ataque mortal verde"
   }
 }
