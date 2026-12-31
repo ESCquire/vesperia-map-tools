@@ -7,6 +7,8 @@ export function statusOf(monster, save) {
   if (monster.chest && met) return 'maybe';
   return met ? 'seen' : 'unseen';
 }
+// Nobody can fight it for its loot any more. A rematch does not count, it leaves nothing behind according to guides.
+export const isGone = (monster, save) => save.story > monster.until || (!!(monster.once || monster.boss) && save.seen.has(monster.id));
 export const isMissable = (monster) => !!(monster.until || monster.once || monster.chest);
 
 // Some monsters at known places still lie ahead. Until the third part of the story: characters whose fight

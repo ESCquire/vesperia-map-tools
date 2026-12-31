@@ -160,6 +160,13 @@
     "clouds": "con le nuvole",
     "moreAreas": "altre zone ancora da scoprire",
     "anyWeather": "qualsiasi tempo",
-    "weather": "Meteo"
+    "weather": "Meteo",
+    "search": "Cerca un mostro o un oggetto",
+    "drops": "Bottino",
+    "steal": "Furto",
+    "neverOwned": "mai posseduto",
+    "noHits": "Nessun mostro trovato.",
+    "noLoot": "non lascia nulla",
+    "notThere": "non si incontra più"
   }
 }

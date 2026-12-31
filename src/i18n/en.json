@@ -160,6 +160,13 @@
     "clouds": "under clouds",
     "moreAreas": "more areas not discovered yet",
     "anyWeather": "any weather",
-    "weather": "Weather"
+    "weather": "Weather",
+    "search": "Search monster or item",
+    "drops": "Drops",
+    "steal": "Steal",
+    "neverOwned": "never owned",
+    "noHits": "No monster found.",
+    "noLoot": "leaves nothing behind",
+    "notThere": "no longer there"
   }
 }

@@ -83,6 +83,7 @@ to guides, the achievement needs every entry examined, meeting the monsters is n
 |---|---|
 | `also` | further locations with encounters that include the monster |
 | `weather` | weather or time of day the book names for the monster |
+| `drops`, `steal` | pairs of item and chance in percent; the item is a position in `items` and `itemNames` |
 | `icon` | number of the portrait, see below |
 | `giganto` | one of the 11 Giganto Monsters, listed by hand because the game has no flag for them |
 | `story` | the name would give away the story, hidden until progress 3000000 |
@@ -90,6 +91,7 @@ to guides, the achievement needs every entry examined, meeting the monsters is n
 | `once` | a single fight: met without examining it means missed |
 | `chest` | a monster in a chest, very likely missed once it was met. Only guides say so |
 | `rematch` | the fight is offered again on Nam Cobanda Isle, the entry can still be filled there |
+| `boss` | a boss with a rematch that is not met anywhere else, its loot is gone after the fight |
 | `from` | first moment, for monsters that are not there yet when their location is discovered |
 
 `until` is an estimate from the names of the encounters, the course of the story and guides. It marks the end of a part of the

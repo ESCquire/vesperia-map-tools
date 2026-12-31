@@ -160,6 +160,13 @@
     "clouds": "con nubes",
     "moreAreas": "más zonas sin descubrir",
     "anyWeather": "cualquier clima",
-    "weather": "Clima"
+    "weather": "Clima",
+    "search": "Buscar monstruo u objeto",
+    "drops": "Botín",
+    "steal": "Robo",
+    "neverOwned": "nunca obtenido",
+    "noHits": "No se encontró ningún monstruo.",
+    "noLoot": "no deja nada",
+    "notThere": "ya no aparece"
   }
 }

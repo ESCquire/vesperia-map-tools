@@ -160,6 +160,13 @@
     "clouds": "曇り",
     "moreAreas": "ほかにも未発見の地域あり",
     "anyWeather": "すべての天候",
-    "weather": "天候"
+    "weather": "天候",
+    "search": "モンスターまたはアイテムを検索",
+    "drops": "ドロップ",
+    "steal": "盗み",
+    "neverOwned": "未入手",
+    "noHits": "該当するモンスターはいません。",
+    "noLoot": "ドロップなし",
+    "notThere": "もう出現しない"
   }
 }

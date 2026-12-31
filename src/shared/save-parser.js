@@ -53,10 +53,10 @@ export function parseSave(buffer) {
     for (let id = 1; id < 128; id++) if ((bytes[party.at + 0x47bc + (id >> 3)] >> (id & 7)) & 1) discovered.add(id);
   }
 
-  const idsAt = (offset) => {
+  const idsAt = (offset, length) => {
     const ids = new Set();
-    if (!party || party.size < offset + MONSTER_BYTES) return ids;
-    for (let id = 0; id < MONSTER_BYTES * 8; id++) if ((bytes[party.at + offset + (id >> 3)] >> (id & 7)) & 1) ids.add(id);
+    if (!party || party.size < offset + length) return ids;
+    for (let id = 0; id < length * 8; id++) if ((bytes[party.at + offset + (id >> 3)] >> (id & 7)) & 1) ids.add(id);
     return ids;
   };
 
@@ -82,8 +82,9 @@ export function parseSave(buffer) {
     aurnionBuilt: !!scenario && scenario.size > 0x11e0 && bytes[scenario.at + 0x11e0] >> 7 === 1,
     dogScenes,
     discovered,
-    scanned: idsAt(0x4588), // monsters examined with a Magic Lens
-    seen: idsAt(0x4738), // monsters met in battle
+    owned: idsAt(0x3038, 0x180), // items that were in the inventory at least once
+    scanned: idsAt(0x4588, MONSTER_BYTES), // monsters examined with a Magic Lens
+    seen: idsAt(0x4738, MONSTER_BYTES), // monsters met in battle
     seconds: u32(0x14) / 60,
     time: u32(0x18),
     level: u32(need('PC_STATUS1', 0x4c) + 0x48), // Yuri

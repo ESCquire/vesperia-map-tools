@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { parseSave } from '../src/shared/save-parser.js';
 import { statusOf } from '../src/savepoints/status.js';
-import { isSecret, statusOf as monsterStatus } from '../src/monsters/status.js';
+import { isGone, isSecret, statusOf as monsterStatus } from '../src/monsters/status.js';
 import { decodeBc1, portraitAt } from '../src/shared/portraits.js';
 import { cellsOf, isExplored } from '../src/shared/explored.js';
 import { fakeSave } from './fake-save.mjs';
@@ -16,6 +16,7 @@ test('reads areas, save points, discovered places and fog', () => {
   assert.equal(save.savePoints.length, 89);
   assert.deepEqual(save.savePoints.flatMap((used, i) => (used ? [i] : [])), [0, 44, 88]);
   assert.deepEqual([...save.discovered], [3, 126]);
+  assert.deepEqual([...parseSave(fakeSave({ owned: [777, 1923] }).buffer).owned], [777, 1923]);
   assert.deepEqual(save.fog, [0, 1023]);
 });
 
@@ -54,6 +55,7 @@ test('tells which monsters are missed', () => {
   assert.deepEqual([{ id: 10, until: 1999999 }, { id: 13, until: 1999999 }, { id: 13, until: 2000000 }].map(status), ['scanned', 'missed', 'unseen']);
   assert.deepEqual([{ id: 11, once: true }, { id: 13, once: true }].map(status), ['missed', 'unseen']); // met, but not examined
   assert.deepEqual([{ id: 11, chest: true }, { id: 12, rematch: true }].map(status), ['maybe', 'seen']);
+  assert.deepEqual([{ id: 11, boss: true }, { id: 13, boss: true }, { id: 13, until: 1999999 }, { id: 11 }].map((m) => isGone(m, save)), [true, false, true, false]);
   // no single fight may be offered again, that would contradict each other
   assert.ok(json('data/monsters.json').monsters.every((m) => !(m.rematch && (m.once || m.until || m.chest))));
 });

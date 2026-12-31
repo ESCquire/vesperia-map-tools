@@ -160,6 +160,13 @@
     "clouds": "par temps nuageux",
     "moreAreas": "d’autres zones restent à découvrir",
     "anyWeather": "toutes les météos",
-    "weather": "Météo"
+    "weather": "Météo",
+    "search": "Chercher un monstre ou un objet",
+    "drops": "Butin",
+    "steal": "Vol",
+    "neverOwned": "jamais possédé",
+    "noHits": "Aucun monstre trouvé.",
+    "noLoot": "ne laisse rien",
+    "notThere": "n’apparaît plus"
   }
 }

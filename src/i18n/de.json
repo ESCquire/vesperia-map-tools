@@ -160,6 +160,13 @@
     "clouds": "bei Wolken",
     "moreAreas": "weitere Gebiete noch unentdeckt",
     "anyWeather": "jedes Wetter",
-    "weather": "Wetter"
+    "weather": "Wetter",
+    "search": "Monster oder Gegenstand suchen",
+    "drops": "Beute",
+    "steal": "Stehlen",
+    "neverOwned": "nie besessen",
+    "noHits": "Kein Monster gefunden.",
+    "noLoot": "hinterlässt nichts",
+    "notThere": "nicht mehr anzutreffen"
   }
 }

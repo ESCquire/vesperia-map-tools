@@ -7,7 +7,7 @@ Vesperia" and the names from the game belong to their respective owners.
 freely under the [MIT License](LICENSE).
 
 **From the game.** To describe a save file, the tools have to call things by their names. The project therefore contains
-the names of areas, places, save points and monsters, official terms such as "Dog Map" or "Little Wolf", and the outlines
+the names of areas, places, save points, monsters and the items they drop, official terms such as "Dog Map" or "Little Wolf", and the outlines
 of the field areas. These remain the property of their owners, and the MIT License does not apply to them.
 
 **From your copy of the game.** The illustrated world map and the monster portraits are not part of this project. If you

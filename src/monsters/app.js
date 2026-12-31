@@ -5,7 +5,7 @@ import { drawFog, fixedSize, LabelPlacer, placePosition, PLACES, portraits, reme
 import { current, draw, englishName, hiddenBox, named, progressBar, saveDetails, setTab, start, tab } from '../shared/app-shell.js';
 import { cellsOf, isExplored } from '../shared/explored.js';
 import { PORTRAIT_SIZE, portraitAt, SHEET_SIZE } from '../shared/portraits.js';
-import { isMissable, isSecret, statusOf } from './status.js';
+import { isGone, isMissable, isSecret, statusOf } from './status.js';
 import { DATA } from '../shared/page-data.js';
 
 const CHIPS = { scanned: '', seen: 'open', unseen: 'unseen', missed: 'bad', maybe: 'bad' };
@@ -44,6 +44,27 @@ for (const m of ALL) {
 }
 const monsterName = (m) => named(DATA.names, m.index) + m.number;
 
+// ---- search: monsters by their name or by what they leave behind ----
+const lootOf = (m) => [...(m.drops ?? []), ...(m.steal ? [m.steal] : [])];
+const simple = (s) => s.toLocaleLowerCase().normalize('NFKC').trim();
+let hitItems = new Set();
+let hits = null; // null without a search, otherwise monster -> best chance of a wanted item, 0 if only the name fits
+function search(text) {
+  const wanted = simple(text);
+  hits = null;
+  if (!wanted) return;
+  const named2 = (names, index) => [simple(named(names, index)), simple(names.en[index])];
+  const exact = [[DATA.names, ALL.map((m) => m.index)], [DATA.itemNames, DATA.items.map((_, i) => i)]].some(([names, list]) => list.some((i) => named2(names, i).includes(wanted)));
+  const fits = (names, index) => named2(names, index).some((name) => (exact ? name === wanted : name.includes(wanted)));
+  hits = new Map();
+  hitItems = new Set(DATA.items.map((_, i) => i).filter((i) => fits(DATA.itemNames, i)));
+  for (const m of ALL) {
+    const chances = lootOf(m).filter(([item]) => hitItems.has(item)).map(([, chance]) => chance);
+    if (chances.length) hits.set(m, Math.max(...chances));
+    else if (fits(DATA.names, m.index)) hits.set(m, 0);
+  }
+}
+
 let selected = null; // a monster
 let focus = null; // a spot, the list then only shows its monsters
 const showsAll = () => $('show-undiscovered').checked;
@@ -55,8 +76,11 @@ const isSpoiler = (m) => isSecret(m, current, m.homes.some(isKnown));
 const isNamed = (m) => showsAll() || !isSpoiler(m);
 const isMissing = (m) => status(m) !== 'scanned';
 const isLost = (m) => ['missed', 'maybe'].includes(status(m));
-const openAt = (spot) => (current ? spot.monsters.filter((m) => isWanted(m) && isMissing(m) && !isLost(m) && isNamed(m)) : []);
-const lostAt = (spot) => (current ? spot.monsters.filter((m) => isWanted(m) && isLost(m) && isNamed(m)) : []);
+// found by its loot, but it cannot be fought any more
+const isUseless = (m) => !!current && hits?.get(m) > 0 && isGone(m, current);
+// what the map counts at a spot: missing monsters, or what the search has found
+const openAt = (spot) => (hits ? spot.monsters.filter((m) => hits.has(m) && isWanted(m) && !isUseless(m) && (!current || isNamed(m))) : current ? spot.monsters.filter((m) => isWanted(m) && isMissing(m) && !isLost(m) && isNamed(m)) : []);
+const lostAt = (spot) => (current && !hits ? spot.monsters.filter((m) => isWanted(m) && isLost(m) && isNamed(m)) : []);
 // what the missing monsters of a spot need, in a fixed order
 const weatherAt = (spot) => Object.keys(WEATHER).filter((w) => openAt(spot).some((m) => m.weather === w));
 const positionOf = (spot) => (spot.area ? spot.area.center : placePosition(spot.place, current));
@@ -87,6 +111,9 @@ function pinned(at, monster, SIZE) {
 }
 
 function drawMap() {
+  $('search').placeholder = tr('search');
+  $('search').setAttribute('aria-label', tr('search'));
+  $('search').hidden = !current;
   for (const o of $('weather').options) o.textContent = o.value ? `${glyph(o.value)} ${tr(o.value)}` : tr('anyWeather');
   $('overlay').replaceChildren();
   drawFog(current);
@@ -97,12 +124,12 @@ function drawMap() {
   const isShown = (spot) => isKnownSpot(spot) || showsAll();
   for (const spot of AREA_SPOTS) {
     spot.shape.style.display = isShown(spot) ? '' : 'none';
-    const state = !current ? '' : openAt(spot).length ? ' open' : lostAt(spot).length ? ' lost' : spot.monsters.some(isWanted) ? ' done' : '';
+    const state = !current ? '' : openAt(spot).length ? ' open' : hits ? '' : lostAt(spot).length ? ' lost' : spot.monsters.some(isWanted) ? ' done' : '';
     spot.shape.setAttribute('class', `area${state}${spot === focus || selected?.spots.includes(spot) ? ' focus' : ''}`);
   }
   const markers = SPOTS
     .map((spot) => ({ spot, at: spot.monsters.some(isWanted) && isShown(spot) ? positionOf(spot) : null, open: openAt(spot).length }))
-    .filter((m) => m.at && (m.spot.place || m.open)) // areas without anything to do need no marker
+    .filter((m) => m.at && (m.open || (m.spot.place && !hits))) // areas without anything to do need no marker
     .map((m) => ({ ...m, radius: m.open ? (m.spot.place ? 12 : 9) : 6 }))
     .sort((a, b) => !!b.spot.place - !!a.spot.place || b.open - a.open); // earlier ones get the better label positions
   for (const { spot, at, radius } of markers) {
@@ -161,6 +188,10 @@ function drawPanel() {
     if (hint) small.append(' ', h('span', { className: 'missable' }, tr(hint)));
     // the isle itself is a late discovery
     if (m.rematch && state === 'seen' && (current.discovered.has(NAM_COBANDA) || showsAll())) small.append(' ', h('span', { className: 'rematch' }, tr('rematch')));
+    for (const loot of hits?.get(m) ? lootOf(m).filter(([i]) => hitItems.has(i)) : []) {
+      small.append(' ', h('span', { className: 'loot-hit' }, `${loot === m.steal ? `${tr('steal')}: ` : ''}${named(DATA.itemNames, loot[0])} ${formatPercent(loot[1] / 100)}`));
+    }
+    if (isUseless(m)) small.append(' ', h('span', { className: 'missable' }, tr('notThere')));
     const button = h('button', { onclick: () => select(m, true) },
       portrait(m),
       h('span', {}, monsterName(m), small),
@@ -168,8 +199,13 @@ function drawPanel() {
     button.dataset.index = m.index;
     $('list').append(h('li', {}, button));
   };
-  const rows = (tab === 'missing' ? missing : wanted).filter((m) => isNamed(m) && (!focus || focus.monsters.includes(m)));
-  if (tab === 'all') rows.forEach(row);
+  const rows = (hits ? wanted.filter((m) => hits.has(m)) : tab === 'missing' ? missing : wanted).filter((m) => isNamed(m) && (!focus || focus.monsters.includes(m)));
+  if (hits) {
+    rows.sort((a, b) => isUseless(a) - isUseless(b) || hits.get(b) - hits.get(a)).forEach(row); // the best chance first
+    const unnamed = wanted.filter((m) => hits.has(m) && !isNamed(m)).length;
+    if (unnamed) $('list').append(h('li', { className: 'note' }, tr('hiddenN', { n: unnamed })));
+    else if (!rows.length) $('list').append(h('li', { className: 'note' }, tr('noHits')));
+  } else if (tab === 'all') rows.forEach(row);
   else {
     // what can still be missed comes first, what is gone comes last
     const groupOf = (m) => (isLost(m) ? 'groupLost' : isMissable(m) ? 'groupNow' : status(m) === 'seen' ? 'groupSeen' : 'groupNew');
@@ -182,9 +218,16 @@ function drawPanel() {
       group.forEach(row);
     }
   }
-  if (tab === 'missing' && !rows.length && (focus || !missing.length)) $('list').append(h('li', { className: 'note' }, tr('none')));
+  if (!hits && tab === 'missing' && !rows.length && (focus || !missing.length)) $('list').append(h('li', { className: 'note' }, tr('none')));
   $('list').append(h('li', { className: 'note' }, tr('about')));
   select(selected, false);
+}
+
+// What the selected monster leaves behind. A click on an item looks for everyone who has it.
+function lootBox(m) {
+  const line = (key, loot) => h('div', {}, h('b', {}, tr(key)), ...loot.map(([item, chance]) => h('button', { onclick: () => { selected = null; focus = null; $('search').value = named(DATA.itemNames, item); search($('search').value); draw(); $('list').scrollTop = 0; } },
+    `${named(DATA.itemNames, item)} ${formatPercent(chance / 100)}`, ...(current.owned.has(DATA.items[item]) ? [] : [h('span', { className: 'missable' }, ` ${tr('neverOwned')}`)]))));
+  return h('div', { id: 'loot' }, ...(m.drops ? [line('drops', m.drops)] : []), ...(m.steal ? [line('steal', [m.steal])] : []), ...(lootOf(m).length ? [] : [tr('noLoot')]));
 }
 
 function select(monster, zoom) {
@@ -198,10 +241,13 @@ function select(monster, zoom) {
     setView([(left + right - width) / 2, (top + bottom - width * 0.8) / 2, width]);
   }
   drawMap();
-  for (const b of document.querySelectorAll('#list button')) {
+  $('loot')?.remove();
+  for (const b of document.querySelectorAll('#list li > button')) {
     const on = !!monster && +b.dataset.index === monster.index;
     b.classList.toggle('on', on);
-    if (on && !zoom) b.scrollIntoView({ block: 'nearest' });
+    if (!on) continue;
+    b.after(lootBox(monster));
+    b.parentElement.scrollIntoView({ block: 'nearest' });
   }
 }
 
@@ -209,7 +255,7 @@ function setFocus(spot) {
   if (spot === focus && !selected) return;
   focus = spot;
   selected = null;
-  if (spot && tab === 'missing' && !openAt(spot).length) setTab('all');
+  if (spot && !hits && tab === 'missing' && !openAt(spot).length) setTab('all');
   else draw();
   $('list').scrollTop = 0;
 }
@@ -229,7 +275,7 @@ function tooltip(target) {
   const nothing = spot.monsters.some(isWanted) && !spot.monsters.some((m) => isWanted(m) && isMissing(m)) && tr('full');
   if (!current) return [name, names];
   const lost = lostAt(spot).length;
-  return [name, joined(!isKnownSpot(spot) && tr('notyet'), list.length ? `${tr('missing')}: ${names}` : nothing, lost > 0 && `${tr('missed')}: ${lost}`), h('div', { className: 'portraits-row' }, ...list.slice(0, MANY).map(portrait))];
+  return [name, joined(!isKnownSpot(spot) && tr('notyet'), list.length ? (hits ? names : `${tr('missing')}: ${names}`) : !hits && nothing, lost > 0 && `${tr('missed')}: ${lost}`), h('div', { className: 'portraits-row' }, ...list.slice(0, MANY).map(portrait))];
 }
 
 $('weather').append(...['', ...Object.keys(WEATHER)].map((value) => h('option', { value })));
@@ -241,6 +287,7 @@ for (const id of ['only-giganto', 'weather', 'show-undiscovered']) {
     draw();
   });
 }
+$('tabs').before(h('input', { id: 'search', type: 'search', autocomplete: 'off', oninput: () => { search($('search').value); selected = null; draw(); } }));
 start({
   summary: (save) => `${ALL.filter((m) => save.scanned.has(m.id)).length}/${ALL.length}`,
   drawMap,

@@ -1,5 +1,5 @@
 // Builds a minimal save file, so that the tests run without anybody's real saves.
-export function fakeSave({ areas = {}, savePoints = [], discovered = [], unexplored = [], map = 'guii02', ship = [-6000, 25500], story = 0, ghostShip = [0, 0], myorzo = [0, 0], dogScenes = [], aurnionBuilt = false, scanned = [], seen = scanned, time = 1700000000 } = {}) {
+export function fakeSave({ areas = {}, savePoints = [], discovered = [], unexplored = [], map = 'guii02', ship = [-6000, 25500], story = 0, ghostShip = [0, 0], myorzo = [0, 0], dogScenes = [], aurnionBuilt = false, scanned = [], seen = scanned, owned = [], time = 1700000000 } = {}) {
   const blocks = { Scenario: 0x1300, FieldCar: 0x100, FIELD_SAVE: 0x4dc, SavePoint: 0x400, PARTY_DATA: 0x49d8, FieldGadget: 0x200, PC_STATUS1: 0x4010 };
   const names = Object.keys(blocks);
   const tableAt = 0x80;
@@ -41,6 +41,7 @@ export function fakeSave({ areas = {}, savePoints = [], discovered = [], unexplo
   for (const index of savePoints) bytes[at.SavePoint + index] = 1;
   for (const id of discovered) bytes[at.PARTY_DATA + 0x47bc + (id >> 3)] |= 1 << (id & 7);
   for (const id of scanned) bytes[at.PARTY_DATA + 0x4588 + (id >> 3)] |= 1 << (id & 7);
+  for (const id of owned) bytes[at.PARTY_DATA + 0x3038 + (id >> 3)] |= 1 << (id & 7);
   for (const id of seen) bytes[at.PARTY_DATA + 0x4738 + (id >> 3)] |= 1 << (id & 7);
   u32(at.PC_STATUS1 + 0x48, 42);
   text(at.Scenario + 0x40, map);

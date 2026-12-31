@@ -43,6 +43,17 @@ body:not(.portraits) #tip .portraits-row { display: none; }
 #overlay .marker .sky.snow text { fill: #1d4a68; }
 #overlay .marker .sky text { fill: #fff; stroke: none; font-size: 10px; text-anchor: middle; }
 #list .weather { color: #9cc4ff; }
+body { grid-template-rows: minmax(0, 1fr); }
+aside { position: relative; overflow-y: auto; } /* relative: the hidden file input at the bottom must not stretch the page */
+#list { flex: 1 0 280px; }
+#search { width: 100%; padding: 5px 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; }
+#search[hidden] { display: none; }
+#list .loot-hit { color: var(--open); }
+#loot { padding: 2px 8px 10px; font-size: 13px; }
+.portraits #loot { padding-left: 52px; }
+#loot b { color: var(--dim); font-weight: 600; margin-right: 6px; }
+#list #loot button { display: inline-block; width: auto; margin: 2px 4px 2px 0; padding: 1px 8px; border: 1px solid var(--line); border-radius: 9px; background: var(--button); }
+#list #loot button:hover { background: var(--hover); }
 #list .rematch { color: #8fd3a8; }
 #counts { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-bottom: 6px; font-size: 13px; }
 #counts i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }

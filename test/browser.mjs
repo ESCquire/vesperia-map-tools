@@ -128,6 +128,18 @@ try {
       assert.match(partly[0], /more areas not discovered yet/);
       assert.equal(partly[1], false);
       assert.match(await page.evaluate("document.querySelector(`#list button[data-index='${ALL.find((x) => DATA.names.en[x.index] === 'Rosa Gigantia').index}']`).innerText"), /in wind/);
+      // loot of the selected monster, and the search for an item from there
+      await page.evaluate("select(ALL.find((m) => DATA.names.en[m.index] === 'Wolf'), true); setTab('all')");
+      assert.match(await page.evaluate("$('loot').innerText.replace(/\\s+/g, ' ')"), /Drops ?Wolf Fang 25% never owned.*Steal ?Wolf Fang/);
+      await page.evaluate("$('loot').querySelector('button').click()");
+      const found = await page.evaluate("[$('search').value, [...document.querySelectorAll('#list .loot-hit')].map((e) => e.textContent), document.querySelectorAll('#list li > button').length, document.querySelectorAll('.marker.open').length]");
+      assert.equal(found[0], 'Wolf Fang');
+      assert.ok(found[1].length >= found[2] && found[1].every((t) => /^(Steal: )?Wolf Fang \d+%$/.test(t)) && found[2] > 0 && found[3] > 0, String(found));
+      assert.equal(await page.evaluate("document.querySelectorAll('.marker:not(.open)').length"), 0);
+      assert.ok(await page.evaluate("document.documentElement.scrollHeight <= innerHeight")); // only the panel scrolls
+      await page.evaluate("$('search').value = 'xyz'; $('search').oninput()");
+      assert.match(await page.evaluate("$('list').innerText"), /No monster found/);
+      await page.evaluate("$('search').value = ''; $('search').oninput(); setTab('missing')");
       // the weather filter works on the list and the map
       await page.evaluate("$('weather').value = 'snow'; $('weather').onchange()");
       const snow = await page.evaluate("[$('info').querySelector('.big').textContent, document.querySelectorAll('.sky').length, [...document.querySelectorAll('.sky text')].every((e) => e.textContent.startsWith('❄')), document.querySelectorAll('#list button').length, document.querySelectorAll('#list .weather').length]");

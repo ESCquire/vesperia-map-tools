@@ -160,6 +160,13 @@
     "clouds": "com nuvens",
     "moreAreas": "mais áreas ainda não descobertas",
     "anyWeather": "qualquer clima",
-    "weather": "Clima"
+    "weather": "Clima",
+    "search": "Buscar monstro ou item",
+    "drops": "Saque",
+    "steal": "Roubo",
+    "neverOwned": "nunca obtido",
+    "noHits": "Nenhum monstro encontrado.",
+    "noLoot": "não deixa nada",
+    "notThere": "não aparece mais"
   }
 }
