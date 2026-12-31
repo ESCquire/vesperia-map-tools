@@ -148,6 +148,21 @@ try {
       await page.waitFor("/loaded/.test($('mapstate').textContent)");
       assert.equal(await page.evaluate("$('artwork').children.length"), 6);
       assert.ok(await page.evaluate("portraits.startsWith('blob:')"));
+      for (const code of await page.evaluate('Object.keys(LANGS)')) {
+        await page.evaluate(`setLanguage('${code}')`);
+        assert.deepEqual(await page.evaluate(problems), [], `${file} ${code} with artwork`);
+      }
+      await page.evaluate("setLanguage('en')");
+      if (file.includes('monster')) {
+        // a map stored by an older version comes without portraits: say so and offer the import again
+        const state = "[$('mapbox').querySelector('b').textContent, $('mapstate').textContent, $('mapbtn').style.display]";
+        assert.deepEqual((await page.evaluate(state)).filter((_, i) => i !== 1), ['Map and portraits', 'none']);
+        await page.evaluate("mapStore('readwrite', (s) => s.put({ base: new Blob() }, 'layers'))");
+        await page.reload();
+        await page.waitFor("$('mapstate').textContent === 'map loaded, portraits missing' && $('mapbtn').style.display === ''");
+        await page.setFiles('#mapfile', [archive]);
+        await page.waitFor("portraits && /loaded/.test($('mapstate').textContent)");
+      }
       await page.reload();
       await page.waitFor("$('mapstate').textContent === 'loaded'");
     }

@@ -123,7 +123,7 @@ function setArtwork(images, status = '') {
   // a map stored before there was a Monster Book Viewer has no portraits yet
   const complete = images && (portraits || !DATA.monsters);
   $('maphint').style.display = $('mapbtn').style.display = complete ? 'none' : '';
-  refreshArtworkStatus(status);
+  refreshArtworkStatus(images && !complete ? 'mapOnly' : status);
   redraw();
 }
 // Islands that appear during the story are only shown once `isVisible(location ID)` agrees.

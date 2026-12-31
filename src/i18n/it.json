@@ -149,6 +149,8 @@
     "gone": "restano solo quelli persi",
     "rematch": "rivincita sull’isola di Nam Cobanda",
     "lostHelp": "Secondo le guide, questi si possono esaminare solo in un New Game Plus. Per farlo bisogna mantenere il Bestiario nel Negozio dei gradi.",
-    "hiddenMiss": "{m} dei quali perdibili"
+    "hiddenMiss": "{m} dei quali perdibili",
+    "art": "Mappa e ritratti",
+    "mapOnly": "mappa caricata, ritratti mancanti"
   }
 }

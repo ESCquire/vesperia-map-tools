@@ -149,6 +149,8 @@
     "gone": "só restam perdidos",
     "rematch": "revanche na ilha de Nam Cobanda",
     "lostHelp": "Segundo os guias, estes só podem ser examinados em um Novo Jogo +. Para isso, é preciso manter o Livro de Monstros na Loja de Pontos.",
-    "hiddenMiss": "{m} deles perdíveis"
+    "hiddenMiss": "{m} deles perdíveis",
+    "art": "Mapa e retratos",
+    "mapOnly": "mapa carregado, faltam os retratos"
   }
 }

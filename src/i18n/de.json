@@ -149,6 +149,8 @@
     "gone": "nur noch Verpasstes",
     "rematch": "Revanche auf der Insel Nam Cobanda",
     "lostHelp": "Laut Guides lassen sich diese erst in einem New Game Plus untersuchen. Dafür muss man das Buch der Monster im Rangladen übernehmen.",
-    "hiddenMiss": "{m} davon verpassbar"
+    "hiddenMiss": "{m} davon verpassbar",
+    "art": "Karte und Porträts",
+    "mapOnly": "Karte geladen, Porträts fehlen noch"
   }
 }
