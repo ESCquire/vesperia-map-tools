@@ -13,7 +13,7 @@ Offsets from the start of the file.
 | 0x14 | uint32 | play time in frames, 60 per second |
 | 0x18 | uint32 | time of saving, Unix time |
 | 0x20 | uint32 | Gald |
-| 0x24 | uint32 | level |
+| 0x24 | uint32 | a record that only grows, also in `PARTY_DATA` 0x3A80. Probably the highest combo, **not** the level |
 | 0x29 | text | string ID of the location name: 70xxx for single maps, 330xxx for places and field areas with 8 IDs each |
 | 0x228 | text | `TO8SAVE`, start of the actual save |
 
@@ -37,6 +37,7 @@ Each table entry has 0x20 bytes and begins with name offset, data offset and siz
 | `FIELD_SAVE` | 0x000 | explored parts of the world map, 32 x 32 bytes, 1 = explored, rows from north to south, columns from west to east | high |
 | `FIELD_SAVE` | 0x404 | Dog Map, 76 x uint16 | high |
 | `SavePoint` | 0x000 | used save points, one byte each, 89 in total | high |
+| `PC_STATUS1` | 0x048 | level of Yuri, uint32. `PC_STATUS2` to `PC_STATUS9` hold the other characters | high |
 | `PARTY_DATA` | 0x038 | item counts, uint32 per item ID | high |
 | `PARTY_DATA` | 0x3038 | items ever owned, one bit per item ID | high |
 | `PARTY_DATA` | 0x47BC | discovered locations, one bit per location ID | high |
