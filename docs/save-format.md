@@ -85,6 +85,11 @@ to guides, the achievement needs every entry examined, meeting the monsters is n
 | `giganto` | one of the 11 Giganto Monsters, listed by hand because the game has no flag for them |
 | `story` | the name would give away the story, hidden until progress 3000000 |
 
+Until progress 3000000, monsters more than 10 levels above Yuri are hidden as well. They belong to a later visit, for example
+the ones of level 47 to 49 in Zaphias, which are on the castle maps `caq`. This is an estimate, the game has no list of when
+monsters appear. Some fights have several entries with the same name, such as Zagi in Zaphias (IDs 270 and 353). Each entry
+is examined on its own.
+
 ### Moving places
 
 Myorzo and the ghost ship never stop, the save holds where they are. The Heracles has fixed positions that depend on the

@@ -30,6 +30,14 @@ const ALL = DATA.monsters
 const SPOTS = [...PLACE_SPOTS, ...AREA_SPOTS].map((spot) => Object.assign(spot, { monsters: ALL.filter((m) => m.location.spots.includes(spot)) }));
 const spotByKey = Object.fromEntries(SPOTS.map((s) => [s.key, s]));
 
+// Some fights have several entries with the same name at the same place, each one has to be examined: "Zagi (1)", "Zagi (2)".
+const twins = (m) => DATA.monsters.map((other, index) => ({ other, index })).filter(({ other, index }) => other.at === m.at && DATA.names.en[index] === DATA.names.en[m.index]);
+for (const m of ALL) {
+  const all = twins(m);
+  m.number = all.length > 1 ? ` (${all.findIndex(({ index }) => index === m.index) + 1})` : '';
+}
+const monsterName = (m) => named(DATA.names, m.index) + m.number;
+
 let selected = null; // a monster
 let focus = null; // a spot, the list then only shows its monsters
 const showsAll = () => $('show-undiscovered').checked;
@@ -125,7 +133,7 @@ function drawPanel() {
     // a monster can be met before the location the book names for it is discovered
     const button = h('button', { onclick: () => select(m, true) },
       portrait(m),
-      h('span', {}, named(DATA.names, m.index), h('small', {}, joined(englishName(DATA.names, m.index), (isKnown(m.location) || showsAll()) && locationTitle(m.location), tr('level', { n: m.level })))),
+      h('span', {}, monsterName(m), h('small', {}, joined(englishName(DATA.names, m.index), (isKnown(m.location) || showsAll()) && locationTitle(m.location), tr('level', { n: m.level })))),
       h('span', { className: `chip ${CHIPS[state]}` }, tr(state)));
     button.dataset.index = m.index;
     $('list').append(h('li', {}, button));
@@ -178,7 +186,7 @@ function tooltip(target) {
   const open = openAt(spot);
   const list = current ? open : spot.monsters.filter(isWanted);
   const name = spotName(spot, DATA.placeNames.full);
-  const names = `${list.slice(0, 6).map((m) => named(DATA.names, m.index)).join(', ')}${list.length > 6 ? ' …' : ''}`;
+  const names = `${list.slice(0, 6).map(monsterName).join(', ')}${list.length > 6 ? ' …' : ''}`;
   const nothing = spot.monsters.some(isWanted) && !spot.monsters.some((m) => isWanted(m) && isMissing(m)) && tr('full');
   if (!current) return [name, names];
   return [name, joined(!isKnownSpot(spot) && tr('notyet'), list.length ? `${tr('missing')}: ${names}` : nothing), h('div', { className: 'portraits-row' }, ...list.slice(0, MANY).map(portrait))];

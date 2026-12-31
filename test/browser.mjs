@@ -105,7 +105,14 @@ try {
       // a spot on the map limits the list to its monsters, the filter to the Giganto Monsters
       await page.evaluate("setFocus(spotByKey['zaphias'])");
       assert.ok(await page.evaluate("[...document.querySelectorAll('#list small')].every((e) => /Zaphias/.test(e.textContent))"));
-      await page.evaluate("$('focus').querySelector('button').click()");
+      // the first fight against Zagi has two entries, the ones for the second visit lie ahead
+      await page.evaluate("current.seen.add(270).add(353); setTab('all')");
+      const zaphias = await page.evaluate("$('list').innerText");
+      assert.match(zaphias, /Zagi \(1\)[^]*Zagi \(2\)/);
+      await page.evaluate("current.seen = new Set(); current.scanned = new Set(); current.level = 6; setTab('missing')");
+      assert.doesNotMatch(await page.evaluate("$('list').innerText"), /Aersick|Estellise/);
+      await page.setFiles('#file', files);
+      await page.waitFor("current.scanned.size === 200 && !focus");
       assert.equal(await page.evaluate(rows), named);
       await page.evaluate("$('only-giganto').click()");
       assert.match(await page.evaluate(text('info')), /of 11 /);

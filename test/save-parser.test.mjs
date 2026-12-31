@@ -43,6 +43,9 @@ test('reads the Monster Book and hides what would be a spoiler', () => {
   assert.equal(isSecret({ id: 247 }, save, false), false); // already met
   assert.equal(isSecret({ id: 11, story: true }, save, true), true);
   assert.equal(isSecret({ id: 11, story: true }, { ...save, story: 3000000 }, true), false);
+  // far stronger than the party (level 42): comes later, unless the third part has begun
+  assert.deepEqual([52, 53].map((level) => isSecret({ id: 11, level }, save, true)), [false, true]);
+  assert.equal(isSecret({ id: 11, level: 200 }, { ...save, story: 3000000 }, true), false);
 });
 
 test('decodes the texture with the portraits', () => {

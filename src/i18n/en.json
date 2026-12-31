@@ -140,7 +140,7 @@
     "groupSeen": "Met, but not examined",
     "groupNew": "Never met",
     "everywhere": "Show all places",
-    "about": "Achievement: Monster Nerd. It is not enough to meet a monster, each one has to be examined with a Magic Lens. The game names one location per monster; some also appear elsewhere.",
+    "about": "Achievement: Monster Nerd. It is not enough to meet a monster, each one has to be examined with a Magic Lens. The game names one location per monster; some also appear elsewhere. Some fights have several entries with the same name, each needs its own Magic Lens.",
     "arthint": "Optional: loads the world map and the monster portraits from your own copy of the game. In Steam, right-click the game → Manage → Browse local files, then pick {f}. You only need to do this once."
   }
 }
