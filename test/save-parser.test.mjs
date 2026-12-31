@@ -102,6 +102,7 @@ test('reads real saves', { skip: !folder && 'set VESPERIA_SAVES to a folder with
     assert.equal(save.areas[0], 0, file);
     assert.match(save.map, /^[a-z]/, file);
     assert.ok([...save.scanned].every((id) => save.seen.has(id)), `${file}: examined without having met it`);
+    assert.ok(save.level >= 1 && save.level <= 200, `${file}: level ${save.level}`);
     // whoever has used a point was there before it was gone, so nothing used may count as still to come
     for (const point of points) if (save.savePoints[point.index] && !point.closed) assert.notEqual(statusOf(point, { ...save, savePoints: [] }, (key) => ids[key]), 'later', `${file}: save point ${point.index}`);
   }

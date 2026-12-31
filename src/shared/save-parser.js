@@ -86,7 +86,7 @@ export function parseSave(buffer) {
     seen: idsAt(0x4738), // monsters met in battle
     seconds: u32(0x14) / 60,
     time: u32(0x18),
-    level: u32(0x24),
+    level: u32(need('PC_STATUS1', 0x4c) + 0x48), // Yuri
     location: text(0x29, 12), // string ID of the name shown in the save menu
     map,
     position: scenario ? [f32(scenario.at + 4), f32(scenario.at + 12)] : null,
