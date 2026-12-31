@@ -47,10 +47,9 @@ const monsterName = (m) => named(DATA.names, m.index) + m.number;
 // ---- search: monsters by their name or by what they leave behind ----
 const lootOf = (m) => [...(m.drops ?? []), ...(m.steal ? [m.steal] : []), ...(m.secret ? [m.secret] : [])];
 // "25 %", with a dot in the color of the Fatal Strike and what it adds
-function chanceOf(m, [, chance, bonus]) {
-  const added = Math.min(bonus ?? 0, 100 - chance);
-  return [formatPercent(chance / 100), ...(added ? [h('span', { className: 'fatal', title: tr(m.fatal) }, h('i', { className: m.fatal }), `+${formatPercent(added / 100)}`)] : [])];
-}
+const bonusOf = ([, chance, bonus]) => Math.min(bonus ?? 0, 100 - chance);
+const fatalMark = (m, added) => (added ? [h('span', { className: 'fatal', title: tr(m.fatal) }, h('i', { className: m.fatal }), `+${formatPercent(added / 100)}`)] : []);
+const chanceOf = (m, entry) => [formatPercent(entry[1] / 100), ...fatalMark(m, bonusOf(entry))];
 const simple = (s) => s.toLocaleLowerCase().normalize('NFKC').trim();
 let hitItems = new Set();
 let hits = null; // null without a search, otherwise monster -> best chance of a wanted item, 0 if only the name fits
@@ -230,8 +229,11 @@ function drawPanel() {
 
 // What the selected monster leaves behind. A click on an item looks for everyone who has it.
 function lootBox(m) {
-  const line = (key, loot) => h('div', {}, h('b', {}, tr(key)), ...loot.map((entry) => ({ entry, item: entry[0] })).map(({ entry, item }) => h('button', { onclick: () => { selected = null; focus = null; $('search').value = named(DATA.itemNames, item); search($('search').value); draw(); $('list').scrollTop = 0; } },
-    `${named(DATA.itemNames, item)} `, ...(key === 'secret' ? [] : chanceOf(m, entry)), ...(current.owned.has(DATA.items[item]) ? [] : [h('span', { className: 'missable' }, ` ${tr('neverOwned')}`)]))));
+  // the bonus is shown once if it is the same for all drops
+  const bonuses = new Set((m.drops ?? []).map(bonusOf));
+  const shared = bonuses.size === 1 ? [...bonuses][0] : 0;
+  const line = (key, loot) => h('div', {}, h('b', {}, tr(key), ...(key === 'drops' ? fatalMark(m, shared) : [])), ...loot.map((entry) => ({ entry, item: entry[0] })).map(({ entry, item }) => h('button', { onclick: () => { selected = null; focus = null; $('search').value = named(DATA.itemNames, item); search($('search').value); draw(); $('list').scrollTop = 0; } },
+    `${named(DATA.itemNames, item)} `, ...(key === 'secret' ? [] : key === 'drops' && shared ? [formatPercent(entry[1] / 100)] : chanceOf(m, entry)), ...(current.owned.has(DATA.items[item]) ? [] : [h('span', { className: 'missable' }, ` ${tr('neverOwned')}`)]))));
   return h('div', { id: 'loot' }, ...(m.drops ? [line('drops', m.drops)] : []), ...(m.steal ? [line('steal', [m.steal])] : []), ...(m.secret ? [line('secret', [m.secret])] : []), ...(lootOf(m).length ? [] : [tr('noLoot')]));
 }
 

@@ -130,8 +130,11 @@ try {
       assert.match(await page.evaluate("document.querySelector(`#list button[data-index='${ALL.find((x) => DATA.names.en[x.index] === 'Rosa Gigantia').index}']`).innerText"), /in wind/);
       // loot of the selected monster, and the search for an item from there
       await page.evaluate("select(ALL.find((m) => DATA.names.en[m.index] === 'Wolf'), true); setTab('all')");
-      assert.match(await page.evaluate("$('loot').innerText.replace(/\\s+/g, ' ')"), /Drops ?Wolf Fang 25% ?\+10% never owned.*Steal ?Wolf Fang/);
+      assert.match(await page.evaluate("$('loot').innerText.replace(/\\s+/g, ' ')"), /Drops ?\+10% ?Wolf Fang 25% never owned.*Steal ?Wolf Fang/);
       assert.equal(await page.evaluate("$('loot').querySelector('.fatal').title"), 'Green Fatal Strike');
+      assert.equal(await page.evaluate("$('loot').querySelectorAll('.fatal').length"), 1); // the same for all drops
+      const mixed = await page.evaluate("(() => { const m = ALL.find((x) => x.fatal && new Set(x.drops.map(bonusOf)).size > 1); const box = lootBox(m); return [box.querySelectorAll('b .fatal').length, box.querySelectorAll('button .fatal').length, m.drops.filter(bonusOf).length]; })()");
+      assert.ok(mixed[0] === 0 && mixed[1] > 0 && mixed[1] === mixed[2], String(mixed));
       await page.evaluate("$('loot').querySelector('button').click()");
       const found = await page.evaluate("[$('search').value, [...document.querySelectorAll('#list .loot-hit')].map((e) => e.textContent), document.querySelectorAll('#list li > button').length, document.querySelectorAll('.marker.open').length]");
       assert.equal(found[0], 'Wolf Fang');

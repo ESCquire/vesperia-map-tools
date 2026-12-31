@@ -54,6 +54,7 @@ aside { position: relative; overflow-y: auto; } /* relative: the hidden file inp
 #loot b { color: var(--dim); font-weight: 600; margin-right: 6px; }
 #list #loot button { display: inline-block; width: auto; margin: 2px 4px 2px 0; padding: 1px 8px; border: 1px solid var(--line); border-radius: 9px; background: var(--button); }
 #list #loot button:hover { background: var(--hover); }
+#loot b .fatal { font-weight: 400; }
 #list .fatal { margin-left: 5px; white-space: nowrap; color: var(--dim); }
 #list .fatal i { display: inline-block; width: 9px; height: 9px; margin-right: 2px; border-radius: 50%; border: 1px solid #fff9; }
 #list .fatal .blue { background: #3f8cff; }
