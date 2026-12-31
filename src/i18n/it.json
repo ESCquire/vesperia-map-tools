@@ -128,7 +128,6 @@
     "giganto": "solo Megalomostri",
     "own": "{p} esaminati",
     "complete": "Tutti i mostri sono stati esaminati!",
-    "left": "Da esaminare: {n} già incontrati, {m} mai incontrati",
     "all": "Tutti e 481",
     "scanned": "Esaminato",
     "seen": "Incontrato",
@@ -141,6 +140,14 @@
     "groupNew": "Mai incontrati",
     "everywhere": "Mostra tutti i luoghi",
     "about": "Obiettivo: Monster Nerd. Incontrare un mostro non basta, ognuno va esaminato con una Lente magica. Il gioco indica un solo luogo per mostro; alcuni compaiono anche altrove. Alcuni scontri hanno più voci con lo stesso nome, ognuna richiede una propria Lente magica.",
-    "arthint": "Facoltativo: carica la mappa del mondo e i ritratti dei mostri dalla tua copia del gioco. In Steam, clic destro sul gioco → Gestisci → Sfoglia i file locali, poi scegli {f}. Basta farlo una volta."
+    "arthint": "Facoltativo: carica la mappa del mondo e i ritratti dei mostri dalla tua copia del gioco. In Steam, clic destro sul gioco → Gestisci → Sfoglia i file locali, poi scegli {f}. Basta farlo una volta.",
+    "missed": "Perso",
+    "maybe": "probabilmente perso",
+    "missable": "perdibile",
+    "groupNow": "Perdibili, meglio farli subito",
+    "groupLost": "Persi",
+    "gone": "restano solo quelli persi",
+    "rematch": "rivincita sull’isola di Nam Cobanda",
+    "lostHelp": "Secondo le guide, questi si possono esaminare solo in un New Game Plus. Per farlo bisogna mantenere il Bestiario nel Negozio dei gradi."
   }
 }

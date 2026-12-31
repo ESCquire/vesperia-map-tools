@@ -48,6 +48,16 @@ test('reads the Monster Book and hides what would be a spoiler', () => {
   assert.equal(isSecret({ id: 11, level: 99 }, { ...save, level: 1 }, true), false);
 });
 
+test('tells which monsters are missed', () => {
+  const save = parseSave(fakeSave({ scanned: [10], seen: [10, 11, 12], story: 2000000 }).buffer);
+  const status = (monster) => monsterStatus(monster, save);
+  assert.deepEqual([{ id: 10, until: 1999999 }, { id: 13, until: 1999999 }, { id: 13, until: 2000000 }].map(status), ['scanned', 'missed', 'unseen']);
+  assert.deepEqual([{ id: 11, once: true }, { id: 13, once: true }].map(status), ['missed', 'unseen']); // met, but not examined
+  assert.deepEqual([{ id: 11, chest: true }, { id: 12, rematch: true }].map(status), ['maybe', 'seen']);
+  // no single fight may be offered again, that would contradict each other
+  assert.ok(json('data/monsters.json').monsters.every((m) => !(m.rematch && (m.once || m.until || m.chest))));
+});
+
 test('decodes the texture with the portraits', () => {
   // red and blue, then one pixel each of: first color, second color, two thirds red, one third red
   const block = new DataView(new Uint8Array([0x00, 0xf8, 0x1f, 0x00, 0b11100100, 0, 0, 0]).buffer);

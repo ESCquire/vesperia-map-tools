@@ -128,7 +128,6 @@
     "giganto": "só Gigamonstros",
     "own": "{p} examinados",
     "complete": "Todos os monstros foram examinados!",
-    "left": "A examinar: {n} já encontrados, {m} nunca encontrados",
     "all": "Todos os 481",
     "scanned": "Examinado",
     "seen": "Encontrado",
@@ -141,6 +140,14 @@
     "groupNew": "Nunca encontrados",
     "everywhere": "Mostrar todos os lugares",
     "about": "Conquista: Monster Nerd. Não basta encontrar um monstro, cada um precisa ser examinado com uma Lente Mágica. O jogo indica um só lugar por monstro; alguns também aparecem em outros. Alguns combates têm várias entradas com o mesmo nome, e cada uma precisa da sua própria Lente Mágica.",
-    "arthint": "Opcional: carrega o mapa-múndi e os retratos dos monstros da sua própria cópia do jogo. No Steam, clique com o botão direito no jogo → Gerenciar → Explorar arquivos locais e escolha {f}. Só é preciso fazer isso uma vez."
+    "arthint": "Opcional: carrega o mapa-múndi e os retratos dos monstros da sua própria cópia do jogo. No Steam, clique com o botão direito no jogo → Gerenciar → Explorar arquivos locais e escolha {f}. Só é preciso fazer isso uma vez.",
+    "missed": "Perdido",
+    "maybe": "provavelmente perdido",
+    "missable": "perdível",
+    "groupNow": "Perdíveis, melhor fazer primeiro",
+    "groupLost": "Perdidos",
+    "gone": "só restam perdidos",
+    "rematch": "revanche na ilha de Nam Cobanda",
+    "lostHelp": "Segundo os guias, estes só podem ser examinados em um Novo Jogo +. Para isso, é preciso manter o Livro de Monstros na Loja de Pontos."
   }
 }

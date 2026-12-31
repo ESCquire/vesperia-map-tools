@@ -128,7 +128,6 @@
     "giganto": "only Giganto Monsters",
     "own": "{p} examined",
     "complete": "Every monster has been examined!",
-    "left": "Still to examine: {n} met before, {m} never met",
     "all": "All 481",
     "scanned": "Examined",
     "seen": "Met",
@@ -141,6 +140,14 @@
     "groupNew": "Never met",
     "everywhere": "Show all places",
     "about": "Achievement: Monster Nerd. It is not enough to meet a monster, each one has to be examined with a Magic Lens. The game names one location per monster; some also appear elsewhere. Some fights have several entries with the same name, each needs its own Magic Lens.",
-    "arthint": "Optional: loads the world map and the monster portraits from your own copy of the game. In Steam, right-click the game → Manage → Browse local files, then pick {f}. You only need to do this once."
+    "arthint": "Optional: loads the world map and the monster portraits from your own copy of the game. In Steam, right-click the game → Manage → Browse local files, then pick {f}. You only need to do this once.",
+    "missed": "Missed",
+    "maybe": "probably missed",
+    "missable": "missable",
+    "groupNow": "Can be missed, do these first",
+    "groupLost": "Missed",
+    "gone": "only missed ones left",
+    "rematch": "rematch on Nam Cobanda Isle",
+    "lostHelp": "According to guides, these can only be examined in a New Game Plus. The Monster Book has to be carried over in the Grade Shop for that."
   }
 }

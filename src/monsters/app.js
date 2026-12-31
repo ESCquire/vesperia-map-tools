@@ -5,10 +5,11 @@ import { drawFog, fixedSize, LabelPlacer, placePosition, PLACES, portraits, reme
 import { current, draw, englishName, hiddenBox, named, progressBar, saveDetails, setTab, start, tab } from '../shared/app-shell.js';
 import { cellsOf, isExplored } from '../shared/explored.js';
 import { PORTRAIT_SIZE, portraitAt, SHEET_SIZE } from '../shared/portraits.js';
-import { isSecret, statusOf } from './status.js';
+import { isMissable, isSecret, statusOf } from './status.js';
 import { DATA } from '../shared/page-data.js';
 
-const CHIPS = { scanned: '', seen: 'open', unseen: 'unseen' };
+const CHIPS = { scanned: '', seen: 'open', unseen: 'unseen', missed: 'bad', maybe: 'bad' };
+const NAM_COBANDA = 9; // location ID
 const FIRST_AREA = 41; // location ID minus this is the index of a field area
 
 // ---- where monsters live: spots on the map are places or field areas ----
@@ -48,14 +49,16 @@ const status = (m) => statusOf(m, current);
 const isSpoiler = (m) => isSecret(m, current, isKnown(m.location));
 const isNamed = (m) => showsAll() || !isSpoiler(m);
 const isMissing = (m) => status(m) !== 'scanned';
-const openAt = (spot) => (current ? spot.monsters.filter((m) => isWanted(m) && isMissing(m) && isNamed(m)) : []);
+const isLost = (m) => ['missed', 'maybe'].includes(status(m));
+const openAt = (spot) => (current ? spot.monsters.filter((m) => isWanted(m) && isMissing(m) && !isLost(m) && isNamed(m)) : []);
+const lostAt = (spot) => (current ? spot.monsters.filter((m) => isWanted(m) && isLost(m) && isNamed(m)) : []);
 const positionOf = (spot) => (spot.area ? spot.area.center : placePosition(spot.place, current));
 
 const spotName = (spot, names = DATA.placeNames.short) => (spot.area ? named(DATA.areaNames, spot.area.menu - 1) : named(names, spot.place.index));
 const locationTitle = ({ site, spots }) => (site == null ? spotName(spots[0]) : named(DATA.siteNames, site));
 const portrait = (m) => {
   const [x, y] = portraitAt(m.icon);
-  const e = h('span', { className: `portrait${current && status(m) === 'unseen' ? ' unseen' : ''}` });
+  const e = h('span', { className: `portrait${current && !current.seen.has(m.id) && isMissing(m) ? ' unseen' : ''}` });
   e.style.setProperty('--x', x);
   e.style.setProperty('--y', y);
   return e;
@@ -98,7 +101,7 @@ function drawMap() {
     const name = spotName(spot);
     const label = zoom > (place ? (open ? 0 : 0.9) : 1.8) ? labels.place(at, name, true, radius + 4) : null;
     const marked = spot === focus || selected?.location.spots.includes(spot);
-    const marker = (p, r, ...text) => el('g', { class: `marker${open ? ' open' : ''}${isKnownSpot(spot) ? '' : ' undiscovered'}${current ? '' : ' neutral'}`, transform: fixedSize(p), [place ? 'data-place' : 'data-spot']: spot.key },
+    const marker = (p, r, ...text) => el('g', { class: `marker${open ? ' open' : lostAt(spot).length ? ' lost' : ''}${isKnownSpot(spot) ? '' : ' undiscovered'}${current ? '' : ' neutral'}`, transform: fixedSize(p), [place ? 'data-place' : 'data-spot']: spot.key },
       ...(marked ? [el('circle', { class: 'ring', r: r + 5 })] : []),
       el('circle', { class: 'dot', r }), ...text);
     const main = marker(at, radius,
@@ -114,14 +117,17 @@ function drawPanel() {
   const wanted = ALL.filter(isWanted);
   const missing = wanted.filter(isMissing);
   const spoilers = missing.filter(isSpoiler);
+  const lost = missing.filter(isLost);
   const seen = missing.filter((m) => status(m) === 'seen');
+  const unseen = missing.length - seen.length - lost.length;
   const total = wanted.length;
   const done = total - missing.length;
   $('info').append(
     h('div', { className: 'big' }, tr('of', { n: done, m: total })),
     h('div', {}, tr('own', { p: formatPercent(done / total) })),
-    progressBar([done / total, 'good'], [seen.length / total, 'open'], [(missing.length - seen.length) / total, 'unknown']),
-    h('div', {}, missing.length ? tr('left', { n: seen.length, m: missing.length - seen.length }) : tr('complete')),
+    progressBar([done / total, 'good'], [seen.length / total, 'open'], [unseen / total, 'unknown'], [lost.length / total, 'bad']),
+    h('div', { id: 'counts' }, ...[['good', 'scanned', done], ['open', 'seen', seen.length], ['unknown', 'unseen', unseen], ['bad', 'missed', lost.length]].map(([color, key, n]) => h('span', {}, h('i', { style: `background:var(--${color})` }), `${tr(key)}: ${n}`))),
+    ...(missing.length ? [] : [h('div', {}, tr('complete'))]),
     saveDetails(current));
   if (focus) $('info').append(h('div', { id: 'focus' }, h('b', {}, spotName(focus, DATA.placeNames.full)), h('button', { onclick: () => setFocus(null) }, tr('everywhere'))));
   $('tabs').children[0].textContent = `${tr('missing')} (${missing.length})`;
@@ -131,20 +137,28 @@ function drawPanel() {
   const row = (m) => {
     const state = status(m);
     // a monster can be met before the location the book names for it is discovered
+    const small = h('small', {}, joined(englishName(DATA.names, m.index), (isKnown(m.location) || showsAll()) && locationTitle(m.location), tr('level', { n: m.level })));
+    const hint = state === 'maybe' ? 'maybe' : isMissable(m) && !['scanned', 'missed'].includes(state) ? 'missable' : '';
+    if (hint) small.append(' ', h('span', { className: 'missable' }, tr(hint)));
+    // the isle itself is a late discovery
+    if (m.rematch && state === 'seen' && (current.discovered.has(NAM_COBANDA) || showsAll())) small.append(' ', h('span', { className: 'rematch' }, tr('rematch')));
     const button = h('button', { onclick: () => select(m, true) },
       portrait(m),
-      h('span', {}, monsterName(m), h('small', {}, joined(englishName(DATA.names, m.index), (isKnown(m.location) || showsAll()) && locationTitle(m.location), tr('level', { n: m.level })))),
-      h('span', { className: `chip ${CHIPS[state]}` }, tr(state)));
+      h('span', {}, monsterName(m), small),
+      h('span', { className: `chip ${CHIPS[state]}` }, tr(state === 'maybe' ? 'missed' : state)));
     button.dataset.index = m.index;
     $('list').append(h('li', {}, button));
   };
   const rows = (tab === 'missing' ? missing : wanted).filter((m) => isNamed(m) && (!focus || focus.monsters.includes(m)));
   if (tab === 'all') rows.forEach(row);
   else {
-    for (const [key, state] of [['groupSeen', 'seen'], ['groupNew', 'unseen']]) {
-      const group = rows.filter((m) => status(m) === state);
+    // what can still be missed comes first, what is gone comes last
+    const groupOf = (m) => (isLost(m) ? 'groupLost' : isMissable(m) ? 'groupNow' : status(m) === 'seen' ? 'groupSeen' : 'groupNew');
+    for (const key of ['groupNow', 'groupSeen', 'groupNew', 'groupLost']) {
+      const group = rows.filter((m) => groupOf(m) === key);
       if (!group.length) continue;
-      $('list').append(h('li', { className: 'group' }, `${tr(key)} (${group.length})`));
+      $('list').append(h('li', { className: `group ${key}` }, `${tr(key)} (${group.length})`));
+      if (key === 'groupLost') $('list').append(h('li', { className: 'note' }, tr('lostHelp')));
       group.forEach(row);
     }
   }
@@ -189,7 +203,8 @@ function tooltip(target) {
   const names = `${list.slice(0, 6).map(monsterName).join(', ')}${list.length > 6 ? ' …' : ''}`;
   const nothing = spot.monsters.some(isWanted) && !spot.monsters.some((m) => isWanted(m) && isMissing(m)) && tr('full');
   if (!current) return [name, names];
-  return [name, joined(!isKnownSpot(spot) && tr('notyet'), list.length ? `${tr('missing')}: ${names}` : nothing), h('div', { className: 'portraits-row' }, ...list.slice(0, MANY).map(portrait))];
+  const lost = lostAt(spot).length;
+  return [name, joined(!isKnownSpot(spot) && tr('notyet'), list.length ? `${tr('missing')}: ${names}` : nothing, lost > 0 && `${tr('missed')}: ${lost}`), h('div', { className: 'portraits-row' }, ...list.slice(0, MANY).map(portrait))];
 }
 
 rememberedCheckbox('show-fog', null, drawMap);

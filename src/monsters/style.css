@@ -6,6 +6,7 @@ h1 { font-size: 17px; white-space: nowrap; }
 .marker { cursor: pointer; }
 .marker .dot { stroke: var(--outline); stroke-width: 2; fill: var(--good); }
 .marker.open .dot { fill: var(--open); }
+.marker.lost .dot { fill: var(--unknown); }
 .marker.undiscovered .dot { fill-opacity: .55; }
 .marker.neutral .dot { fill: #fff8e6; fill-opacity: 1; }
 .marker .ring { fill: none; stroke: #fff; stroke-width: 3; }
@@ -29,5 +30,9 @@ body:not(.portraits) #tip .portraits-row { display: none; }
 .portraits #list button { grid-template-columns: 36px 1fr auto; }
 .chip.unseen { background: #5d5347; }
 #list .group { padding: 12px 8px 4px; font-size: 13px; font-weight: 600; color: var(--dim); }
+#list .group.groupNow { color: #ff9d7a; }
+#list .rematch { color: #8fd3a8; }
+#counts { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-bottom: 6px; font-size: 13px; }
+#counts i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
 #focus { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; padding: 6px 6px 6px 12px; border: 1px solid var(--line); border-left: 6px solid #fff; border-radius: 8px; background: var(--bg); }
 #focus button { flex: none; padding: 3px 10px; font-size: 13px; }

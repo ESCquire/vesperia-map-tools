@@ -128,7 +128,6 @@
     "giganto": "monstres Giganto uniquement",
     "own": "{p} examinés",
     "complete": "Tous les monstres ont été examinés !",
-    "left": "À examiner : {n} déjà rencontrés, {m} jamais rencontrés",
     "all": "Les 481",
     "scanned": "Examiné",
     "seen": "Rencontré",
@@ -141,6 +140,14 @@
     "groupNew": "Jamais rencontrés",
     "everywhere": "Afficher tous les lieux",
     "about": "Succès : Monster Nerd. Rencontrer un monstre ne suffit pas, il faut examiner chacun avec une Loupe magique. Le jeu indique un seul lieu par monstre ; certains apparaissent aussi ailleurs. Certains combats ont plusieurs entrées du même nom ; chacune demande sa propre Loupe magique.",
-    "arthint": "Facultatif : charge la carte du monde et les portraits des monstres depuis votre propre jeu. Dans Steam, clic droit sur le jeu → Gérer → Parcourir les fichiers locaux, puis choisissez {f}. Une seule fois suffit."
+    "arthint": "Facultatif : charge la carte du monde et les portraits des monstres depuis votre propre jeu. Dans Steam, clic droit sur le jeu → Gérer → Parcourir les fichiers locaux, puis choisissez {f}. Une seule fois suffit.",
+    "missed": "Manqué",
+    "maybe": "probablement manqué",
+    "missable": "manquable",
+    "groupNow": "Manquables, à faire en premier",
+    "groupLost": "Manqués",
+    "gone": "seulement des manqués",
+    "rematch": "revanche sur l’île de Nam Cobanda",
+    "lostHelp": "D’après les guides, ceux-ci ne peuvent être examinés que dans une Nouvelle partie +. Il faut pour cela conserver le Livre des monstres dans le Magasin points."
   }
 }

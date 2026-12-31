@@ -128,7 +128,6 @@
     "giganto": "nur Giganto-Monster",
     "own": "{p} untersucht",
     "complete": "Alle Monster sind untersucht!",
-    "left": "Noch zu untersuchen: {n} schon getroffen, {m} nie getroffen",
     "all": "Alle 481",
     "scanned": "Untersucht",
     "seen": "Getroffen",
@@ -141,6 +140,14 @@
     "groupNew": "Nie getroffen",
     "everywhere": "Alle Orte zeigen",
     "about": "Auszeichnung: „Monster Nerd“. Es genügt nicht, ein Monster zu treffen, jedes muss mit dem Magischen Auge untersucht werden. Das Spiel nennt einen Ort je Monster, manche kommen auch anderswo vor. Manche Kämpfe haben mehrere Einträge mit gleichem Namen, jeder braucht ein eigenes Magisches Auge.",
-    "arthint": "Optional: lädt die Weltkarte und die Monsterporträts aus deinem eigenen Spiel. In Steam: Rechtsklick auf das Spiel → Verwalten → Lokale Dateien durchsuchen, dann {f} auswählen. Das ist nur einmal nötig."
+    "arthint": "Optional: lädt die Weltkarte und die Monsterporträts aus deinem eigenen Spiel. In Steam: Rechtsklick auf das Spiel → Verwalten → Lokale Dateien durchsuchen, dann {f} auswählen. Das ist nur einmal nötig.",
+    "missed": "Verpasst",
+    "maybe": "vermutlich verpasst",
+    "missable": "verpassbar",
+    "groupNow": "Verpassbar, am besten zuerst",
+    "groupLost": "Verpasst",
+    "gone": "nur noch Verpasstes",
+    "rematch": "Revanche auf der Insel Nam Cobanda",
+    "lostHelp": "Laut Guides lassen sich diese erst in einem New Game Plus untersuchen. Dafür muss man das Buch der Monster im Rangladen übernehmen."
   }
 }

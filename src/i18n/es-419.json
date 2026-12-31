@@ -128,7 +128,6 @@
     "giganto": "solo Gigantomonstruos",
     "own": "{p} examinados",
     "complete": "¡Todos los monstruos examinados!",
-    "left": "Por examinar: {n} ya encontrados, {m} nunca encontrados",
     "all": "Los 481",
     "scanned": "Examinado",
     "seen": "Encontrado",
@@ -141,6 +140,14 @@
     "groupNew": "Nunca encontrados",
     "everywhere": "Mostrar todos los lugares",
     "about": "Logro: Monster Nerd. No basta con encontrar un monstruo, hay que examinarlos todos con un Lente mágico. El juego indica un solo lugar por monstruo; algunos aparecen también en otros. Algunos combates tienen varias entradas con el mismo nombre y cada una necesita su propio Lente mágico.",
-    "arthint": "Opcional: carga el mapa del mundo y los retratos de los monstruos desde tu propia copia del juego. En Steam, haz clic derecho en el juego → Administrar → Ver archivos locales y elige {f}. Solo hace falta una vez."
+    "arthint": "Opcional: carga el mapa del mundo y los retratos de los monstruos desde tu propia copia del juego. En Steam, haz clic derecho en el juego → Administrar → Ver archivos locales y elige {f}. Solo hace falta una vez.",
+    "missed": "Perdido",
+    "maybe": "probablemente perdido",
+    "missable": "perdible",
+    "groupNow": "Perdibles, mejor primero",
+    "groupLost": "Perdidos",
+    "gone": "solo quedan perdidos",
+    "rematch": "revancha en la isla Nam Cobandai",
+    "lostHelp": "Según las guías, estos solo se pueden examinar en un Nuevo juego +. Para eso hay que conservar el Libro de monstruos en la Tienda de rango."
   }
 }

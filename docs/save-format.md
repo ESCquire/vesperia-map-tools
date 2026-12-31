@@ -84,7 +84,14 @@ to guides, the achievement needs every entry examined, meeting the monsters is n
 | `icon` | number of the portrait, see below |
 | `giganto` | one of the 11 Giganto Monsters, listed by hand because the game has no flag for them |
 | `story` | the name would give away the story, hidden until progress 3000000 |
+| `until` | last moment. After that the monster is missed |
+| `once` | a single fight: met without examining it means missed |
+| `chest` | a monster in a chest, very likely missed once it was met. Only guides say so |
+| `rematch` | the fight is offered again on Nam Cobanda Isle, the entry can still be filled there |
 | `from` | first moment, for monsters that are not there yet when their location is discovered |
+
+`until` is an estimate from the names of the encounters, the course of the story and guides. It marks the end of a part of the
+story, so a monster can be gone earlier. The bosses in the Labyrinth of Memories are entries of their own.
 
 `from` is only given where the game files show it: for the second visit to Zaphias and for Brutal, Griffin and Bloody Beak on the
 field. Other monsters may also come later than their location, they are shown right away. Some fights have several entries with the same name, such as Zagi in Zaphias (IDs 270 and 353). Each entry

@@ -16,7 +16,8 @@ until you ask for it.
 ### ▶ [Monster Book Viewer](https://escquire.github.io/vesperia-map-tools/monsterbook-viewer.html)
 
 Which of the 481 monsters for the achievement "Monster Nerd" you still have to examine with a Magic Lens, and where they
-live. Click a place to see only its monsters, or limit everything to the 11 Giganto Monsters. Places you have not
+live. What can still be missed comes first, what is gone
+is marked, and so is what Nam Cobanda Isle offers again. Click a place to see only its monsters, or limit everything to the 11 Giganto Monsters. Places you have not
 discovered and fights that would give away the story stay hidden until you ask for them.
 
 All of them run directly in the browser and are available in the 11 languages of the game. There is also a
@@ -38,7 +39,7 @@ servers. To use them offline, save a page with Ctrl+S.
 ## Known limits
 
 - Only saves of the PC version can be read.
-- The Monster Book names one location per monster, some also appear elsewhere. Which monsters can be missed is not shown.
+- The Monster Book names one location per monster, some also appear elsewhere. Which ones can be missed is worked out from the game files and guides.
 - The Heracles is not shown while it is under way in the story.
 
 ## Development
