@@ -109,7 +109,7 @@ try {
       await page.evaluate("current.seen.add(270).add(353); setTab('all')");
       const zaphias = await page.evaluate("$('list').innerText");
       assert.match(zaphias, /Zagi \(1\)[^]*Zagi \(2\)/);
-      await page.evaluate("current.seen = new Set(); current.scanned = new Set(); current.level = 6; setTab('missing')");
+      await page.evaluate("current.seen = new Set(); current.scanned = new Set(); setTab('missing')");
       assert.doesNotMatch(await page.evaluate("$('list').innerText"), /Aersick|Estellise/);
       await page.setFiles('#file', files);
       await page.waitFor("current.scanned.size === 200 && !focus");

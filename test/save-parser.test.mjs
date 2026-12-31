@@ -43,9 +43,9 @@ test('reads the Monster Book and hides what would be a spoiler', () => {
   assert.equal(isSecret({ id: 247 }, save, false), false); // already met
   assert.equal(isSecret({ id: 11, story: true }, save, true), true);
   assert.equal(isSecret({ id: 11, story: true }, { ...save, story: 3000000 }, true), false);
-  // far stronger than the party (level 42): comes later, unless the third part has begun
-  assert.deepEqual([52, 53].map((level) => isSecret({ id: 11, level }, save, true)), [false, true]);
-  assert.equal(isSecret({ id: 11, level: 200 }, { ...save, story: 3000000 }, true), false);
+  // only the story decides, not the level: a weak party can get far without many fights
+  assert.deepEqual([2000000, 2000001].map((from) => isSecret({ id: 11, from }, save, true)), [false, true]);
+  assert.equal(isSecret({ id: 11, level: 99 }, { ...save, level: 1 }, true), false);
 });
 
 test('decodes the texture with the portraits', () => {
@@ -105,6 +105,8 @@ test('reads real saves', { skip: !folder && 'set VESPERIA_SAVES to a folder with
     assert.equal(save.areas[0], 0, file);
     assert.match(save.map, /^[a-z]/, file);
     assert.ok([...save.scanned].every((id) => save.seen.has(id)), `${file}: examined without having met it`);
+    // nobody can have met a monster before it appears
+    for (const m of json('data/monsters.json').monsters) if (m.from && save.seen.has(m.id)) assert.ok(save.story >= m.from, `${file}: monster ${m.id}`);
     assert.ok(save.level >= 1 && save.level <= 200, `${file}: level ${save.level}`);
     // whoever has used a point was there before it was gone, so nothing used may count as still to come
     for (const point of points) if (save.savePoints[point.index] && !point.closed) assert.notEqual(statusOf(point, { ...save, savePoints: [] }, (key) => ids[key]), 'later', `${file}: save point ${point.index}`);
