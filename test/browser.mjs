@@ -117,9 +117,14 @@ try {
       const zaphias = await page.evaluate("$('list').innerText");
       assert.match(zaphias, /Zagi \(1\)[^]*Zagi \(2\)/);
       await page.evaluate("current.seen = new Set(); current.scanned = new Set(); setTab('missing')");
-      assert.doesNotMatch(await page.evaluate("$('list').innerText"), /Aersick|Estellise/);
+      assert.doesNotMatch(await page.evaluate("$('list').innerText"), /Aersick|Estellise|in rain|at night/); // the weather does not change yet
       await page.setFiles('#file', files);
       await page.waitFor("current.scanned.size === 200 && !focus");
+      // from the third part of the story on, the weather changes and brings more monsters
+      const sky = "ALL.filter((m) => m.from === 3000000 && !current.seen.has(m.id) && isNamed(m)).length";
+      assert.equal(await page.evaluate(sky), 0);
+      await page.evaluate("current.story = 3000000; draw()");
+      assert.ok(await page.evaluate(sky) > 0);
       // a monster with several homes marks all of them and is listed at each; no area is without monsters
       const treant = await page.evaluate("(() => { const m = ALL.find((x) => DATA.names.en[x.index] === 'Treant'); select(m, true); const r = [m.spots.length, document.querySelectorAll('.area.focus').length, m.spots.every((s) => s.monsters.includes(m)), AREA_SPOTS.every((s) => s.monsters.length > 0)]; select(null); return r; })()");
       assert.deepEqual(treant, [9, 9, true, true]);
@@ -153,6 +158,7 @@ try {
       assert.match(snow[0], /of 7$/);
       assert.ok(snow[1] > 0 && snow[2] && snow[3] > 0 && snow[3] === snow[4], String(snow));
       await page.evaluate("$('weather').value = ''; $('weather').onchange()");
+      await page.evaluate("current.story = 0; draw()");
       assert.equal(await page.evaluate(rows), named);
       await page.evaluate("$('only-giganto').click()");
       assert.match(await page.evaluate(text('info')), /of 11 /);

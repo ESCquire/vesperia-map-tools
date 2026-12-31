@@ -84,6 +84,7 @@ test('the Monster Book has 481 entries at known locations, 11 of them Giganto Mo
   for (const m of monsters) {
     for (const at of [m.at, ...(m.also ?? [])]) assert.ok(known.has(at), `unknown location ${at}`);
     assert.ok(!m.also?.includes(m.at));
+    if (m.weather === 'sun') assert.ok(!m.from);
     if (m.weather) assert.ok(json('src/i18n/en.json').monsters[m.weather], m.weather);
     assert.ok(m.id > 0 && m.id < 576 && m.icon > 0 && m.icon < 372 && m.level > 0, `monster ${m.id}`);
   }

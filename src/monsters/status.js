@@ -12,7 +12,8 @@ export const isGone = (monster, save) => save.story > monster.until || (!!(monst
 export const isMissable = (monster) => !!(monster.until || monster.once || monster.chest);
 
 // Some monsters at known places still lie ahead. Until the third part of the story: characters whose fight
-// would be a spoiler. Others only appear on a later visit, `from` is the first moment. Where that is not known, the
+// would be a spoiler. Others only appear on a later visit or once
+// the weather changes, `from` is the first moment. Where that is not known, the
 // monster is shown.
 export const THIRD_PART = 3000000;
 const isAhead = (monster, save) => (!!monster.story && save.story < THIRD_PART) || save.story < monster.from;

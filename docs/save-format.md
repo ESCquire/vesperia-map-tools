@@ -99,8 +99,9 @@ to guides, the achievement needs every entry examined, meeting the monsters is n
 `until` is an estimate from the names of the encounters, the course of the story and guides. It marks the end of a part of the
 story, so a monster can be gone earlier. The bosses in the Labyrinth of Memories are entries of their own.
 
-`from` is only given where the game files show it: for the second visit to Zaphias and for Brutal, Griffin and Bloody Beak on the
-field. Other monsters may also come later than their location, they are shown right away. Some fights have several entries with the same name, such as Zagi in Zaphias (IDs 270 and 353). Each entry
+`from` is only given where the game files show it: for the second visit to Zaphias, for Brutal, Griffin and Bloody Beak on the
+field, and for monsters that need a certain weather. The weather only changes when resting from progress 3000000 on, before that
+the story sets it. Monsters that were met earlier in real saves have no such limit. Other monsters may also come later than their location, they are shown right away. Some fights have several entries with the same name, such as Zagi in Zaphias (IDs 270 and 353). Each entry
 is examined on its own.
 
 ### Moving places
