@@ -16,11 +16,11 @@ until you ask for it.
 ### ▶ [Monster Book Viewer](https://escquire.github.io/vesperia-map-tools/monsterbook-viewer.html)
 
 Which of the 481 monsters for the achievement "Monster Nerd" you still have to examine with a Magic Lens, and where they
-live. What can still be missed comes first, what is gone
-is marked, and so is what Nam Cobanda Isle offers again. Weather and time
-of day are marked where a monster needs them, and can be used as a filter. Select a
-monster to see what it drops, or search for an item to find everyone who has it. Click a place to see only its monsters, or limit everything to the 11 Giganto Monsters. Places you have not
-discovered and fights that would give away the story stay hidden until you ask for them.
+live. What can still be missed comes first, what is gone is marked, and so is what Nam Cobanda Isle offers again.
+
+Weather and time of day are shown where a monster needs them. Select a monster to see what it drops, or search for an item
+to find everyone who has it. Click a place to see only its monsters. No spoilers: places you have not discovered and fights
+that would give away the story stay hidden until you ask for them.
 
 All of them run directly in the browser and are available in the 11 languages of the game. There is also a
 [guide on Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3867430264) with screenshots, where you can leave comments.
@@ -31,9 +31,9 @@ All of them run directly in the browser and are available in the 11 languages of
 2. Drop one or more save files on the page. You find them in your Steam folder under
    `userdata\<your Steam ID>\738540\remote`. The files are numbered from 0, the game counts from 1: `TLSaveData0_00` is
    save 1.
-3. If you like, add the illustrated world map and the monster portraits from your own copy of the game: in Steam, right-click the game, then
-   *Manage* and *Browse local files*, and choose `Data64\UI.svo` on the page. The browser reads only a small part of
-   this large file and remembers the pictures for your next visit.
+3. If you like, add the illustrated world map and the monster portraits from your own copy of the game: in Steam,
+   right-click the game, then *Manage* and *Browse local files*, and choose `Data64\UI.svo` on the page. The browser reads
+   only a small part of this large file and remembers the pictures for your next visit.
 
 **Your files stay on your computer.** Nothing is uploaded, and the pages are not even allowed to connect to other
 servers. To use them offline, save a page with Ctrl+S.

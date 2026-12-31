@@ -66,7 +66,7 @@ test('no map belongs to two places', () => {
 });
 
 test('only names that are needed are included', () => {
-  // The repository should not turn into a copy of the game's texts, see NOTICE.md.
+  // The repository should not turn into a copy of the game's texts, see NOTICE.md. Monsters and items have their own test.
   const { points, labels } = json('data/savepoints.json');
   assert.deepEqual(sorted([...new Set(points.map((p) => p.label))]), range(labels.ids.length));
   for (const target of Object.values(labels.aliases)) assert.ok(labels.ids.includes(target));
