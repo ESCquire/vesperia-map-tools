@@ -42,6 +42,7 @@ Each table entry has 0x20 bytes and begins with name offset, data offset and siz
 | `PARTY_DATA` | 0x47BC | discovered locations, one bit per location ID | high |
 | `Scenario` | 0x004 | position of the party on the current map, 3 floats | medium |
 | `Scenario` | 0x040 | name of the current map, text | high |
+| `Scenario` | 0x11E0 | bit 7: Aurnion is finished | high |
 | `Scenario` | 0x11D8 | scenes of the Dog Map quest, bits 3 to 7, see below | high |
 | `Scenario` | 0x100 | progress of the story, uint32 | high |
 | `FieldCar` | 0x004 | where the ship or Ba'ul is parked, 3 floats. x and z are -400 as long as there is no ship | high |
@@ -79,6 +80,19 @@ progress of the story (`Scenario` 0x100), they are listed in `data/places.json`.
 The order is given in `data/savepoints.json`. Guides count 91 save points, because two flags stand for two spots each:
 the cabin of the Fiertia (2) and Baction B2F (38).
 
+The rules when a point can be used are in the same file. Numbers are the progress of the story (`Scenario` 0x100).
+
+| Field | Meaning |
+|---|---|
+| `from`, `closed`, `area` | first moment, a pause in between, a further location that has to be discovered |
+| `until` | last moment, from the map scripts or the entrances on the field. After that the point is missed |
+| `built` | needs the finished Aurnion (true) or is gone with it (false) |
+| `cleared` | needs the save made after the final battle, see the open questions |
+| `maybe` | after this moment or place it is very likely missed. The game has no limit for these |
+
+"Missed" can come late: the way back may be closed before the game removes the point. How far the party got inside a dungeon
+is not known. The rules could not be checked with saves between Deidon Hold and Zaude.
+
 ## World coordinates
 
 The world has 100000 x 80000 units with the origin in the centre, x to the east and z to the north. The map texture
@@ -105,6 +119,8 @@ The tools use 0, 4, 8, 14, 15 and 16.
 
 ## Open questions
 
+- **Finished game:** the save made after the final battle has a star in the menu and opens the lower four strata of the
+  Necropolis. Where it is stored is unknown. The tools only notice it once a save point down there has been used.
 - **Dog Map:** the high byte of an entry is sometimes 1, the meaning is unknown.
 - **Saves made on the field:** it is assumed that `Scenario` 0x004 then holds world coordinates.
 - **Drift ice and lakes:** it is unknown how a save tells which state the game shows.

@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { parseSave } from '../src/shared/save-parser.js';
+import { statusOf } from '../src/savepoints/status.js';
 import { cellsOf, isExplored } from '../src/shared/explored.js';
 import { fakeSave } from './fake-save.mjs';
 
@@ -67,6 +68,9 @@ test('rejects other files', () => {
   assert.throws(() => parseSave(fakeSave({ areas: { 5: 7 } }).buffer), /eFormat/);
 });
 
+const json = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'));
+const { points } = json('data/savepoints.json');
+const ids = Object.fromEntries(json('data/places.json').places.map((p) => [p.key, p.id]));
 const folder = process.env.VESPERIA_SAVES;
 test('reads real saves', { skip: !folder && 'set VESPERIA_SAVES to a folder with save files' }, () => {
   const files = readdirSync(folder).filter((f) => /^TLSaveData\d+_\d+$/.test(f));
@@ -76,5 +80,7 @@ test('reads real saves', { skip: !folder && 'set VESPERIA_SAVES to a folder with
     const save = parseSave(data.buffer.slice(data.byteOffset, data.byteOffset + data.length));
     assert.equal(save.areas[0], 0, file);
     assert.match(save.map, /^[a-z]/, file);
+    // whoever has used a point was there before it was gone, so nothing used may count as still to come
+    for (const point of points) if (save.savePoints[point.index] && !point.closed) assert.notEqual(statusOf(point, { ...save, savePoints: [] }, (key) => ids[key]), 'later', `${file}: save point ${point.index}`);
   }
 });

@@ -101,7 +101,7 @@
     "deep": "tiefste Ebene",
     "own": "{p} genutzt",
     "complete": "Alle Speicherpunkte sind genutzt!",
-    "left": "Es fehlen: {n}, davon verpassbar: {m}",
+    "left": "Es fehlen: {n}, davon noch verpassbar: {m}",
     "all": "Alle 89",
     "used": "Genutzt",
     "unused": "Fehlt",
@@ -111,7 +111,16 @@
     "part": "hier fehlt etwas",
     "none": "Keine Speicherpunkte mehr offen.",
     "about": "Auszeichnung: „Back Up Plan“. Guides zählen 91 Stellen, das Spiel speichert 89, weil sich zwei Paare je eine Markierung teilen.",
-    "hiddenN": "{n} weitere an unentdeckten Orten",
-    "hiddenMiss": "{m} davon verpassbar"
+    "hiddenN": "{n} weitere kommen erst später",
+    "hiddenMiss": "{m} davon verpassbar",
+    "lostN": "Verpasst: {n}",
+    "lost": "Verpasst",
+    "maybe": "vermutlich verpasst",
+    "groupNow": "Verpassbar, am besten zuerst",
+    "groupOpen": "Nicht verpassbar",
+    "groupLater": "Später",
+    "groupLost": "Verpasst",
+    "gone": "nur noch Verpasstes",
+    "afterFinal": "nach dem Endkampf"
   }
 }

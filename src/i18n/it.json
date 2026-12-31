@@ -101,7 +101,7 @@
     "deep": "piano più profondo",
     "own": "{p} usati",
     "complete": "Tutti i punti di salvataggio sono stati usati!",
-    "left": "Mancanti: {n}, di cui perdibili: {m}",
+    "left": "Mancanti: {n}, ancora perdibili: {m}",
     "all": "Tutti e 89",
     "used": "Usato",
     "unused": "Mancante",
@@ -111,7 +111,16 @@
     "part": "manca qualcosa",
     "none": "Nessun punto di salvataggio mancante.",
     "about": "Obiettivo: Back Up Plan. Le guide contano 91 punti, il gioco ne registra 89 perché due coppie condividono un indicatore.",
-    "hiddenN": "Altri {n} in luoghi non scoperti",
-    "hiddenMiss": "{m} dei quali perdibili"
+    "hiddenN": "Altri {n} arrivano più avanti",
+    "hiddenMiss": "{m} dei quali perdibili",
+    "lostN": "Persi: {n}",
+    "lost": "Perso",
+    "maybe": "probabilmente perso",
+    "groupNow": "Perdibili, meglio farli subito",
+    "groupOpen": "Non perdibili",
+    "groupLater": "Più avanti",
+    "groupLost": "Persi",
+    "gone": "restano solo quelli persi",
+    "afterFinal": "dopo la battaglia finale"
   }
 }

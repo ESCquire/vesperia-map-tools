@@ -111,7 +111,16 @@
     "part": "未使用あり",
     "none": "残りのセーブポイントはありません。",
     "about": "実績「Back Up Plan」。攻略情報では 91 か所ですが、2 組がフラグを共有するためゲームの記録は 89 個です。",
-    "hiddenN": "未発見の場所にあと {n} か所",
-    "hiddenMiss": "うち期間限定 {m} か所"
+    "hiddenN": "あと {n} か所は後で登場",
+    "hiddenMiss": "うち期間限定 {m} か所",
+    "lostN": "取り逃し：{n} か所",
+    "lost": "取り逃し",
+    "maybe": "おそらく取り逃し",
+    "groupNow": "期間限定（優先）",
+    "groupOpen": "いつでも可能",
+    "groupLater": "後で登場",
+    "groupLost": "取り逃し",
+    "gone": "取り逃しのみ",
+    "afterFinal": "最終決戦の後"
   }
 }

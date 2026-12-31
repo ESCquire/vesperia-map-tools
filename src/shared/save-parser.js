@@ -53,6 +53,9 @@ export function parseSave(buffer) {
   }
 
   const scenario = blocks.Scenario;
+  const map = scenario ? text(scenario.at + 0x40, 16) : '';
+  // The lower strata of the Necropolis open after the final battle. It is unknown how the save marks that, being there proves it.
+  const cleared = savePoints.slice(73).some(Boolean) || /^xtmd[2-5]/i.test(map);
   // Scenes of the Dog Map quest in their order, true = seen. The second one is known from its reward.
   const FUR_BALL = 1529;
   const seen = (bit) => !!scenario && scenario.size > 0x11d8 && !!((bytes[scenario.at + 0x11d8] >> bit) & 1);
@@ -67,13 +70,15 @@ export function parseSave(buffer) {
     areas,
     fog,
     savePoints,
+    cleared,
+    aurnionBuilt: !!scenario && scenario.size > 0x11e0 && bytes[scenario.at + 0x11e0] >> 7 === 1,
     dogScenes,
     discovered,
     seconds: u32(0x14) / 60,
     time: u32(0x18),
     level: u32(0x24),
     location: text(0x29, 12), // string ID of the name shown in the save menu
-    map: scenario ? text(scenario.at + 0x40, 16) : '',
+    map,
     position: scenario ? [f32(scenario.at + 4), f32(scenario.at + 12)] : null,
     ship: ship?.every((v) => v === NO_SHIP) ? null : ship,
     story,

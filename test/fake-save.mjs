@@ -1,5 +1,5 @@
 // Builds a minimal save file, so that the tests run without anybody's real saves.
-export function fakeSave({ areas = {}, savePoints = [], discovered = [], unexplored = [], map = 'guii02', ship = [-6000, 25500], story = 0, ghostShip = [0, 0], myorzo = [0, 0], dogScenes = [], time = 1700000000 } = {}) {
+export function fakeSave({ areas = {}, savePoints = [], discovered = [], unexplored = [], map = 'guii02', ship = [-6000, 25500], story = 0, ghostShip = [0, 0], myorzo = [0, 0], dogScenes = [], aurnionBuilt = false, time = 1700000000 } = {}) {
   const blocks = { Scenario: 0x1300, FieldCar: 0x100, FIELD_SAVE: 0x4dc, SavePoint: 0x400, PARTY_DATA: 0x49d8, FieldGadget: 0x200 };
   const names = Object.keys(blocks);
   const tableAt = 0x80;
@@ -44,6 +44,7 @@ export function fakeSave({ areas = {}, savePoints = [], discovered = [], unexplo
   view.setFloat32(at.FieldCar + 4, ship[0], true);
   view.setFloat32(at.FieldCar + 12, ship[1], true);
   u32(at.Scenario + 0x100, story);
+  if (aurnionBuilt) bytes[at.Scenario + 0x11e0] = 0x80;
   dogScenes.forEach((seen, i) => {
     if (seen && i === 1) bytes[at.PARTY_DATA + 0x3038 + (1529 >> 3)] |= 1 << (1529 & 7);
     else if (seen) bytes[at.Scenario + 0x11d8] |= 1 << [3, 0, 4, 5, 6, 7][i];

@@ -101,7 +101,7 @@
     "deep": "étage le plus profond",
     "own": "{p} utilisés",
     "complete": "Tous les points de sauvegarde ont été utilisés !",
-    "left": "Manquants : {n}, dont manquables : {m}",
+    "left": "Manquants : {n}, encore manquables : {m}",
     "all": "Les 89",
     "used": "Utilisé",
     "unused": "Manquant",
@@ -111,7 +111,16 @@
     "part": "incomplet",
     "none": "Plus aucun point de sauvegarde à utiliser.",
     "about": "Succès : Back Up Plan. Les guides comptent 91 endroits, le jeu en enregistre 89 car deux paires partagent un indicateur.",
-    "hiddenN": "{n} de plus dans des lieux non découverts",
-    "hiddenMiss": "dont {m} manquables"
+    "hiddenN": "{n} de plus viendront plus tard",
+    "hiddenMiss": "dont {m} manquables",
+    "lostN": "Manqués : {n}",
+    "lost": "Manqué",
+    "maybe": "probablement manqué",
+    "groupNow": "Manquables, à faire en premier",
+    "groupOpen": "Non manquables",
+    "groupLater": "Plus tard",
+    "groupLost": "Manqués",
+    "gone": "seulement des manqués",
+    "afterFinal": "après le combat final"
   }
 }

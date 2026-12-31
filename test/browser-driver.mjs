@@ -22,7 +22,7 @@ export async function launch() {
   let log = '';
   child.stderr.on('data', (d) => { log += d; });
   let port;
-  for (let i = 0; i < 100 && !port; i++) { await sleep(100); port = log.match(/ws:\/\/127\.0\.0\.1:(\d+)/)?.[1]; }
+  for (let i = 0; i < 300 && !port; i++) { await sleep(100); port = log.match(/ws:\/\/127\.0\.0\.1:(\d+)/)?.[1]; }
   if (!port) { child.kill(); throw Error('The browser did not start.'); }
 
   async function openPage(file) {

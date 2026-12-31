@@ -10,7 +10,8 @@ party, Myorzo and the parts of the map you have not explored yet.
 ### ▶ [Save Point Viewer](https://escquire.github.io/vesperia-map-tools/savepoint-viewer.html)
 
 Which of the 89 save points for the achievement "Back Up Plan" you have used, where the others are, and which of them can
-be missed. No spoilers: places you have not discovered yet stay hidden until you ask for them.
+be missed. What can still be missed comes first, what is gone is marked. No spoilers: whatever comes later stays hidden
+until you ask for it.
 
 Both run directly in the browser and are available in the 11 languages of the game.
 

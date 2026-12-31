@@ -101,7 +101,7 @@
     "deep": "deepest floor",
     "own": "{p} used",
     "complete": "Every save point has been used!",
-    "left": "Still missing: {n}, of which can be missed: {m}",
+    "left": "Still missing: {n}, of which can still be missed: {m}",
     "all": "All 89",
     "used": "Used",
     "unused": "Missing",
@@ -111,7 +111,16 @@
     "part": "something missing",
     "none": "No save points left.",
     "about": "Achievement: Back Up Plan. Guides count 91 spots, the game stores 89 because two pairs share a flag.",
-    "hiddenN": "{n} more at undiscovered places",
-    "hiddenMiss": "{m} of them missable"
+    "hiddenN": "{n} more come later",
+    "hiddenMiss": "{m} of them missable",
+    "lostN": "Missed: {n}",
+    "lost": "Missed",
+    "maybe": "probably missed",
+    "groupNow": "Can be missed, do these first",
+    "groupOpen": "Not missable",
+    "groupLater": "Later",
+    "groupLost": "Missed",
+    "gone": "only missed ones left",
+    "afterFinal": "after the final battle"
   }
 }

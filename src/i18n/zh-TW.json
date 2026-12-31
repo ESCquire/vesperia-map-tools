@@ -101,7 +101,7 @@
     "deep": "最深處",
     "own": "已使用 {p}",
     "complete": "所有存檔點都已使用！",
-    "left": "尚缺 {n} 處，其中可能錯過的有 {m} 處",
+    "left": "尚缺 {n} 處，其中仍可能錯過的有 {m} 處",
     "all": "全部 89",
     "used": "已使用",
     "unused": "尚缺",
@@ -111,7 +111,16 @@
     "part": "尚有缺漏",
     "none": "沒有尚缺的存檔點。",
     "about": "成就：Back Up Plan。攻略列出 91 處，因有兩組共用旗標，遊戲只記錄 89 個。",
-    "hiddenN": "未發現的地點還有 {n} 處",
-    "hiddenMiss": "其中可能錯過的有 {m} 處"
+    "hiddenN": "還有 {n} 處稍後才會出現",
+    "hiddenMiss": "其中可能錯過的有 {m} 處",
+    "lostN": "已錯過：{n} 處",
+    "lost": "已錯過",
+    "maybe": "可能已錯過",
+    "groupNow": "可能錯過，建議優先",
+    "groupOpen": "不會錯過",
+    "groupLater": "稍後",
+    "groupLost": "已錯過",
+    "gone": "只剩已錯過的",
+    "afterFinal": "最終決戰之後"
   }
 }

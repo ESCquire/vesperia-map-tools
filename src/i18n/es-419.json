@@ -101,7 +101,7 @@
     "deep": "planta más profunda",
     "own": "{p} usados",
     "complete": "¡Todos los puntos de guardado usados!",
-    "left": "Faltan: {n}, de ellos perdibles: {m}",
+    "left": "Faltan: {n}, aún perdibles: {m}",
     "all": "Los 89",
     "used": "Usado",
     "unused": "Falta",
@@ -111,7 +111,16 @@
     "part": "falta algo",
     "none": "No quedan puntos de guardado.",
     "about": "Logro: Back Up Plan. Las guías cuentan 91 puntos; el juego guarda 89 porque dos parejas comparten marca.",
-    "hiddenN": "{n} más en lugares sin descubrir",
-    "hiddenMiss": "{m} de ellos perdibles"
+    "hiddenN": "{n} más llegarán después",
+    "hiddenMiss": "{m} de ellos perdibles",
+    "lostN": "Perdidos: {n}",
+    "lost": "Perdido",
+    "maybe": "probablemente perdido",
+    "groupNow": "Perdibles, mejor primero",
+    "groupOpen": "No perdibles",
+    "groupLater": "Más adelante",
+    "groupLost": "Perdidos",
+    "gone": "solo quedan perdidos",
+    "afterFinal": "tras la batalla final"
   }
 }

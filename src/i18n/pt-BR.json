@@ -101,7 +101,7 @@
     "deep": "andar mais profundo",
     "own": "{p} usados",
     "complete": "Todos os pontos de salvamento foram usados!",
-    "left": "Faltam: {n}, dos quais perdíveis: {m}",
+    "left": "Faltam: {n}, ainda perdíveis: {m}",
     "all": "Todos os 89",
     "used": "Usado",
     "unused": "Falta",
@@ -111,7 +111,16 @@
     "part": "falta algo",
     "none": "Nenhum ponto de salvamento restante.",
     "about": "Conquista: Back Up Plan. Os guias contam 91 pontos; o jogo registra 89 porque dois pares compartilham a mesma marca.",
-    "hiddenN": "Mais {n} em lugares não descobertos",
-    "hiddenMiss": "{m} deles perdíveis"
+    "hiddenN": "Mais {n} virão depois",
+    "hiddenMiss": "{m} deles perdíveis",
+    "lostN": "Perdidos: {n}",
+    "lost": "Perdido",
+    "maybe": "provavelmente perdido",
+    "groupNow": "Perdíveis, melhor fazer primeiro",
+    "groupOpen": "Não perdíveis",
+    "groupLater": "Mais tarde",
+    "groupLost": "Perdidos",
+    "gone": "só restam perdidos",
+    "afterFinal": "após a batalha final"
   }
 }
