@@ -2,6 +2,8 @@
 h1 { font-size: 17px; white-space: nowrap; }
 .area { cursor: pointer; }
 .area.open { fill: var(--open); fill-opacity: .22; }
+.area.done { fill: var(--good); fill-opacity: .16; }
+.area.lost { fill: var(--unknown); fill-opacity: .3; }
 .area.focus { stroke: #fff; stroke-opacity: 1; stroke-width: 3; }
 .marker { cursor: pointer; }
 .marker .dot { stroke: var(--outline); stroke-width: 2; fill: var(--good); }

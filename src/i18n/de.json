@@ -139,7 +139,7 @@
     "groupSeen": "Getroffen, aber nicht untersucht",
     "groupNew": "Nie getroffen",
     "everywhere": "Alle Orte zeigen",
-    "about": "Auszeichnung: „Monster Nerd“. Es genügt nicht, ein Monster zu treffen, jedes muss mit dem Magischen Auge untersucht werden. Das Spiel nennt einen Ort je Monster, manche kommen auch anderswo vor. Manche Kämpfe haben mehrere Einträge mit gleichem Namen, jeder braucht ein eigenes Magisches Auge.",
+    "about": "Auszeichnung: „Monster Nerd“. Es genügt nicht, ein Monster zu treffen, jedes muss mit dem Magischen Auge untersucht werden. Ein Monster kann in mehreren Gegenden leben, die Karte zählt es in jeder davon. Manche Kämpfe haben mehrere Einträge mit gleichem Namen, jeder braucht ein eigenes Magisches Auge.",
     "arthint": "Optional: lädt die Weltkarte und die Monsterporträts aus deinem eigenen Spiel. In Steam: Rechtsklick auf das Spiel → Verwalten → Lokale Dateien durchsuchen, dann {f} auswählen. Das ist nur einmal nötig.",
     "missed": "Verpasst",
     "maybe": "vermutlich verpasst",

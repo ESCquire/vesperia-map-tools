@@ -23,12 +23,15 @@ function locationOf(id) {
   const spot = PLACE_SPOTS.find((s) => s.place.id === id) ?? AREA_SPOTS.find((s) => s.area.index === id - FIRST_AREA);
   return { id, spots: [spot] };
 }
-const locations = new Map([...new Set(DATA.monsters.map((m) => m.at))].map((id) => [id, locationOf(id)]));
+const locations = new Map([...new Set(DATA.monsters.flatMap((m) => [m.at, ...(m.also ?? [])]))].map((id) => [id, locationOf(id)]));
 const orderOf = ({ spots: [{ place, area }] }) => (place ? place.index : PLACES.length + area.menu);
 const ALL = DATA.monsters
-  .map((monster, index) => ({ ...monster, index, location: locations.get(monster.at) }))
-  .sort((a, b) => orderOf(a.location) - orderOf(b.location) || a.level - b.level);
-const SPOTS = [...PLACE_SPOTS, ...AREA_SPOTS].map((spot) => Object.assign(spot, { monsters: ALL.filter((m) => m.location.spots.includes(spot)) }));
+  .map((monster, index) => {
+    const homes = [monster.at, ...(monster.also ?? [])].map((id) => locations.get(id)); // the first one is named in the book
+    return { ...monster, index, homes, spots: [...new Set(homes.flatMap((l) => l.spots))] };
+  })
+  .sort((a, b) => orderOf(a.homes[0]) - orderOf(b.homes[0]) || a.level - b.level);
+const SPOTS = [...PLACE_SPOTS, ...AREA_SPOTS].map((spot) => Object.assign(spot, { monsters: ALL.filter((m) => m.spots.includes(spot)) }));
 const spotByKey = Object.fromEntries(SPOTS.map((s) => [s.key, s]));
 
 // Some fights have several entries with the same name at the same place, each one has to be examined: "Zagi (1)", "Zagi (2)".
@@ -46,7 +49,7 @@ const isWanted = (m) => !$('only-giganto').checked || !!m.giganto;
 const isKnownSpot = (spot) => (spot.area ? isExplored(spot.cells, current) : !!current?.discovered.has(spot.place.id));
 const isKnown = ({ id, site, spots }) => (site == null ? isKnownSpot(spots[0]) : !!current?.discovered.has(id));
 const status = (m) => statusOf(m, current);
-const isSpoiler = (m) => isSecret(m, current, isKnown(m.location));
+const isSpoiler = (m) => isSecret(m, current, m.homes.some(isKnown));
 const isNamed = (m) => showsAll() || !isSpoiler(m);
 const isMissing = (m) => status(m) !== 'scanned';
 const isLost = (m) => ['missed', 'maybe'].includes(status(m));
@@ -56,6 +59,11 @@ const positionOf = (spot) => (spot.area ? spot.area.center : placePosition(spot.
 
 const spotName = (spot, names = DATA.placeNames.short) => (spot.area ? named(DATA.areaNames, spot.area.menu - 1) : named(names, spot.place.index));
 const locationTitle = ({ site, spots }) => (site == null ? spotName(spots[0]) : named(DATA.siteNames, site));
+// "Swendle Island +2": one location that may be named, and how many more there are
+function homeText(m) {
+  const shown = showsAll() ? m.homes : m.homes.filter(isKnown);
+  return shown.length ? `${locationTitle(shown[0])}${shown.length > 1 ? ` +${shown.length - 1}` : ''}` : '';
+}
 const portrait = (m) => {
   const [x, y] = portraitAt(m.icon);
   const e = h('span', { className: `portrait${current && !current.seen.has(m.id) && isMissing(m) ? ' unseen' : ''}` });
@@ -65,9 +73,8 @@ const portrait = (m) => {
 };
 
 // The selected monster above the spots where it lives
-function pinned(at, monster) {
+function pinned(at, monster, SIZE) {
   const [x, y] = portraitAt(monster.icon);
-  const SIZE = 52;
   return el('g', { class: 'pinned', transform: fixedSize(at) },
     el('path', { d: 'M-8-20L8-20L0-10Z' }),
     el('rect', { x: -SIZE / 2 - 2, y: -SIZE - 22, width: SIZE + 4, height: SIZE + 4, rx: 7 }),
@@ -85,7 +92,8 @@ function drawMap() {
   const isShown = (spot) => isKnownSpot(spot) || showsAll();
   for (const spot of AREA_SPOTS) {
     spot.shape.style.display = isShown(spot) ? '' : 'none';
-    spot.shape.setAttribute('class', `area${openAt(spot).length ? ' open' : ''}${spot === focus ? ' focus' : ''}`);
+    const state = !current ? '' : openAt(spot).length ? ' open' : lostAt(spot).length ? ' lost' : spot.monsters.some(isWanted) ? ' done' : '';
+    spot.shape.setAttribute('class', `area${state}${spot === focus || selected?.spots.includes(spot) ? ' focus' : ''}`);
   }
   const markers = SPOTS
     .map((spot) => ({ spot, at: spot.monsters.some(isWanted) && isShown(spot) ? positionOf(spot) : null, open: openAt(spot).length }))
@@ -100,7 +108,7 @@ function drawMap() {
     const { place } = spot;
     const name = spotName(spot);
     const label = zoom > (place ? (open ? 0 : 0.9) : 1.8) ? labels.place(at, name, true, radius + 4) : null;
-    const marked = spot === focus || selected?.location.spots.includes(spot);
+    const marked = spot === focus || selected?.spots.includes(spot);
     const marker = (p, r, ...text) => el('g', { class: `marker${open ? ' open' : lostAt(spot).length ? ' lost' : ''}${isKnownSpot(spot) ? '' : ' undiscovered'}${current ? '' : ' neutral'}`, transform: fixedSize(p), [place ? 'data-place' : 'data-spot']: spot.key },
       ...(marked ? [el('circle', { class: 'ring', r: r + 5 })] : []),
       el('circle', { class: 'dot', r }), ...text);
@@ -110,7 +118,10 @@ function drawMap() {
     return place?.second ? [main, marker(place.second, 6), tunnel(place)] : [main]; // the number is only shown once
   });
   $('overlay').append(...drawn.reverse());
-  if (selected && portraits) $('overlay').append(...selected.location.spots.filter(isShown).map(positionOf).filter(Boolean).map((at) => pinned(at, selected)));
+  if (selected && portraits) {
+    const spots = selected.spots.filter(isShown).map(positionOf).filter(Boolean);
+    $('overlay').append(...spots.map((at) => pinned(at, selected, spots.length > 3 ? 32 : 52)));
+  }
 }
 
 function drawPanel() {
@@ -137,8 +148,7 @@ function drawPanel() {
 
   const row = (m) => {
     const state = status(m);
-    // a monster can be met before the location the book names for it is discovered
-    const small = h('small', {}, joined(englishName(DATA.names, m.index), (isKnown(m.location) || showsAll()) && locationTitle(m.location), tr('level', { n: m.level })));
+    const small = h('small', {}, joined(englishName(DATA.names, m.index), homeText(m), tr('level', { n: m.level })));
     const hint = state === 'maybe' ? 'maybe' : isMissable(m) && !['scanned', 'missed'].includes(state) ? 'missable' : '';
     if (hint) small.append(' ', h('span', { className: 'missable' }, tr(hint)));
     // the isle itself is a late discovery
@@ -171,9 +181,14 @@ function drawPanel() {
 
 function select(monster, zoom) {
   selected = monster;
-  const spots = monster ? monster.location.spots.map(positionOf).filter(Boolean) : [];
-  if (zoom && spots.length === 1) setView([spots[0][0] - 130, spots[0][1] - 104, 260]);
-  else if (zoom && spots.length) setView([0, 0, 1000]);
+  const spots = monster ? monster.spots.filter((s) => isKnownSpot(s) || showsAll()).map(positionOf).filter(Boolean) : [];
+  if (zoom && spots.length) {
+    // all of its spots with some room around them
+    const [left, right] = [Math.min, Math.max].map((f) => f(...spots.map((p) => p[0])));
+    const [top, bottom] = [Math.min, Math.max].map((f) => f(...spots.map((p) => p[1])));
+    const width = Math.max(260, right - left + 180, (bottom - top + 160) / 0.8);
+    setView([(left + right - width) / 2, (top + bottom - width * 0.8) / 2, width]);
+  }
   drawMap();
   for (const b of document.querySelectorAll('#list button')) {
     const on = !!monster && +b.dataset.index === monster.index;

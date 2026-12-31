@@ -82,9 +82,12 @@ test('the Monster Book has 481 entries at known locations, 11 of them Giganto Mo
   assert.equal(new Set(monsters.map((m) => m.id)).size, 481);
   assert.equal(monsters.filter((m) => m.giganto).length, 11);
   for (const m of monsters) {
-    assert.ok(known.has(m.at), `unknown location ${m.at}`);
+    for (const at of [m.at, ...(m.also ?? [])]) assert.ok(known.has(at), `unknown location ${at}`);
+    assert.ok(!m.also?.includes(m.at));
     assert.ok(m.id > 0 && m.id < 576 && m.icon > 0 && m.icon < 372 && m.level > 0, `monster ${m.id}`);
   }
+  // no part of the world map is without monsters
+  for (const a of json('data/areas.json').areas) assert.ok(monsters.some((m) => [m.at, ...(m.also ?? [])].includes(a.index + 41)), `area ${a.index}`);
   for (const site of sites) assert.ok(site.places.length && site.places.every((key) => places.some((p) => p.key === key)));
   for (const code of LANGUAGES) {
     assert.equal(names[code].length, 481, code);

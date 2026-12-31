@@ -39,7 +39,7 @@ servers. To use them offline, save a page with Ctrl+S.
 ## Known limits
 
 - Only saves of the PC version can be read.
-- The Monster Book names one location per monster, some also appear elsewhere. Which ones can be missed is worked out from the game files and guides.
+- Which monsters can be missed is worked out from the game files and guides.
 - The Heracles is not shown while it is under way in the story.
 
 ## Development

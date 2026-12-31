@@ -120,6 +120,9 @@ try {
       assert.doesNotMatch(await page.evaluate("$('list').innerText"), /Aersick|Estellise/);
       await page.setFiles('#file', files);
       await page.waitFor("current.scanned.size === 200 && !focus");
+      // a monster with several homes marks all of them and is listed at each; no area is without monsters
+      const treant = await page.evaluate("(() => { const m = ALL.find((x) => DATA.names.en[x.index] === 'Treant'); select(m, true); const r = [m.spots.length, document.querySelectorAll('.area.focus').length, m.spots.every((s) => s.monsters.includes(m)), AREA_SPOTS.every((s) => s.monsters.length > 0)]; select(null); return r; })()");
+      assert.deepEqual(treant, [9, 9, true, true]);
       assert.equal(await page.evaluate(rows), named);
       await page.evaluate("$('only-giganto').click()");
       assert.match(await page.evaluate(text('info')), /of 11 /);

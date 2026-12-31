@@ -139,7 +139,7 @@
     "groupSeen": "Rencontrés, mais pas examinés",
     "groupNew": "Jamais rencontrés",
     "everywhere": "Afficher tous les lieux",
-    "about": "Succès : Monster Nerd. Rencontrer un monstre ne suffit pas, il faut examiner chacun avec une Loupe magique. Le jeu indique un seul lieu par monstre ; certains apparaissent aussi ailleurs. Certains combats ont plusieurs entrées du même nom ; chacune demande sa propre Loupe magique.",
+    "about": "Succès : Monster Nerd. Rencontrer un monstre ne suffit pas, il faut examiner chacun avec une Loupe magique. Un monstre peut vivre dans plusieurs zones, la carte le compte dans chacune. Certains combats ont plusieurs entrées du même nom ; chacune demande sa propre Loupe magique.",
     "arthint": "Facultatif : charge la carte du monde et les portraits des monstres depuis votre propre jeu. Dans Steam, clic droit sur le jeu → Gérer → Parcourir les fichiers locaux, puis choisissez {f}. Une seule fois suffit.",
     "missed": "Manqué",
     "maybe": "probablement manqué",
